@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -71,16 +70,7 @@ export function HomeHero({ content }: HomeHeroProps) {
           aria-hidden="true"
         />
         <div className="layer depth-1" data-depth="1" aria-hidden="true" />
-        <div className="layer depth-2" data-depth="2" aria-hidden="true">
-          <Image
-            src="/round.png"
-            alt=""
-            width={240}
-            height={240}
-            sizes="84px"
-            className="epic-mark float-loop on-dark-bg"
-          />
-        </div>
+        <div className="layer depth-2 homepage-hero__grid" data-depth="2" aria-hidden="true" />
 
         {content.heroBadges.length > 0 && (
           <aside
