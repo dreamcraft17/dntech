@@ -30,7 +30,7 @@ export function HomeContactCta({ settings }: HomeContactCtaProps) {
               href={calendly}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 text-base font-semibold text-[var(--primary)]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-white bg-white px-6 py-3 text-base font-semibold text-[var(--primary)]"
             >
               <Calendar className="h-4 w-4" />
               {t('schedule')}

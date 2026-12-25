@@ -1,21 +1,43 @@
 /**
- * DN Tech homepage v5 — workshop drawing sheet
+ * DN Tech homepage v5 — blue / white hero-first layout
  * Layout/design only. Copy stays in messages + CMS.
- * Techniques: split hero plate, stacked path bands, catalog index,
- * numbered service register, process spine, FAQ ledger, pricing rows.
  * Author: Dozer
  */
 
+.public-shell--v4:has(.homepage-v5) {
+  --background: #f4f7fb;
+  --surface: #ffffff;
+  --surface-inset: #e8eef7;
+  --foreground: #0f274f;
+  --muted: #4b5d78;
+  --border: #d5deea;
+  --border-strong: #b7c6da;
+  --primary: #1e3a8a;
+  --primary-hover: #1e40af;
+  --secondary: #1d4ed8;
+  --accent: #93c5fd;
+}
+
+.public-shell--v4:has(.homepage-v5) main {
+  background: #ffffff;
+}
+
+.public-shell--v4:has(.homepage-v5) .site-header {
+  background: #ffffff;
+  border-bottom-color: #d5deea;
+}
+
 .homepage-story.homepage-v5 {
-  --v5-ink: #0a1628;
-  --v5-paper: #f0ebe3;
-  --v5-sheet: #faf8f4;
-  --v5-rule: #c9c0b2;
-  --v5-rule-strong: #8f8678;
-  --v5-accent: #f5a55c;
-  --v5-navy: #0a1628;
+  --v5-ink: #0f274f;
+  --v5-paper: #ffffff;
+  --v5-sheet: #f4f7fb;
+  --v5-rule: #d5deea;
+  --v5-rule-strong: #8aa0bc;
+  --v5-accent: #93c5fd;
+  --v5-navy: #1e3a8a;
+  --v5-hero: #16357a;
   --v5-gutter: clamp(1rem, 4vw, 2rem);
-  background: var(--v5-paper);
+  background: #ffffff;
   color: var(--v5-ink);
 }
 
@@ -39,109 +61,86 @@
   content: none;
 }
 
-/* —— Hero: paper masthead + illustration plate —— */
+/* —— Hero: full-bleed blue scene, white type —— */
 .public-shell--epic .homepage-v5 .scene-hero {
-  min-height: 0;
+  min-height: min(88vh, 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background: var(--v5-hero);
+  border-bottom: 0;
+}
+
+.homepage-v5 .scene-hero .layer.depth-0 {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  background-size: cover;
+  background-position: 78% center;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1.04);
+}
+
+.homepage-v5 .scene-hero .layer.depth-1 {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(105deg, rgb(22 53 122 / 0.94) 0%, rgb(30 58 138 / 0.82) 46%, rgb(30 64 175 / 0.55) 100%);
+}
+
+.homepage-v5 .scene-hero .layer.depth-1::after {
+  content: none;
+}
+
+.homepage-v5 .scene-hero .homepage-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+}
+
+.homepage-v5 .homepage-hero__inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-top: clamp(3.25rem, 7vw, 5.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.homepage-v5 .homepage-hero__stage {
   display: grid;
-  grid-template-columns: 1fr;
-  color: var(--v5-ink);
-  background: var(--v5-paper);
-  border-bottom: 1px solid var(--v5-rule);
+  gap: 2rem;
+  align-items: end;
 }
 
 @media (min-width: 1024px) {
-  .public-shell--epic .homepage-v5 .scene-hero {
-    grid-template-columns: minmax(0, 1.12fr) minmax(22rem, 0.88fr);
-    min-height: min(88vh, 860px);
+  .homepage-v5 .homepage-hero__stage {
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    gap: 3rem;
   }
 }
 
 .homepage-v5 .homepage-hero__copy {
   position: relative;
   z-index: 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(2.5rem, 6vw, 5.5rem) var(--v5-gutter) clamp(2rem, 4vw, 3.5rem);
-  max-width: 80rem;
-}
-
-@media (min-width: 1024px) {
-  .homepage-v5 .homepage-hero__copy {
-    padding-left: max(var(--v5-gutter), calc((100vw - 80rem) / 2 + var(--v5-gutter)));
-    padding-right: clamp(1.5rem, 3vw, 3rem);
-  }
-}
-
-.homepage-v5 .homepage-hero__plate {
-  position: relative;
-  min-height: 26rem;
-  isolation: isolate;
-  overflow: hidden;
-  background: #06101f;
-}
-
-@media (min-width: 1024px) {
-  .homepage-v5 .homepage-hero__plate {
-    min-height: 100%;
-  }
-}
-
-.homepage-v5 .homepage-hero__plate .layer.depth-0 {
-  position: absolute;
-  inset: -4%;
-  z-index: 0;
-  background-size: cover;
-  background-position: 72% center;
-  filter: none;
-  transform: translate3d(0, 0, 0) scale(1.06);
-}
-
-.homepage-v5 .homepage-hero__plate .layer.depth-1 {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, rgb(6 16 31 / 0.55) 0%, rgb(6 16 31 / 0) 38%),
-    linear-gradient(180deg, rgb(6 16 31 / 0.05) 0%, rgb(6 16 31 / 0.72) 100%);
-}
-
-/* Grid blueprint tipis: menyatukan plate dengan tema "project brief" */
-.homepage-v5 .homepage-hero__plate .homepage-hero__grid {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgb(148 210 255 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 210 255 / 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
-}
-
-.homepage-v5 .homepage-hero__plate .layer.depth-1::after {
-  content: none;
+  max-width: 40rem;
 }
 
 .homepage-v5 .homepage-hero__brief {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  right: clamp(0.75rem, 2vw, 1.5rem);
-  bottom: clamp(0.75rem, 2vw, 1.5rem);
-  left: clamp(0.75rem, 2vw, 1.5rem);
-  border: 1px solid rgb(245 165 92 / 0.45);
-  background: rgb(10 22 40 / 0.92);
-  color: #fff;
-  padding: 1.1rem 1.2rem 1.15rem;
-  backdrop-filter: none;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background: #ffffff;
+  color: var(--v5-ink);
+  padding: 1.15rem 1.25rem 1.2rem;
   box-shadow: none;
-}
-
-@media (min-width: 640px) {
-  .homepage-v5 .homepage-hero__brief {
-    left: auto;
-    width: min(22.5rem, calc(100% - 2rem));
-  }
 }
 
 .homepage-v5 .homepage-hero__mast {
@@ -151,34 +150,35 @@
   gap: 0.5rem 1rem;
   margin-bottom: 1.75rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--v5-rule);
+  border-bottom: 1px solid rgb(255 255 255 / 0.22);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #dbeafe;
 }
 
 .homepage-v5 .homepage-hero__mast strong {
-  color: var(--v5-navy);
+  color: #fff;
   font-weight: 700;
 }
 
 .homepage-v5 .homepage-hero__mast .homepage-hero__loc {
   margin-left: auto;
   letter-spacing: 0.12em;
+  color: #bfdbfe;
 }
 
 .homepage-v5 .home-hero-title {
-  max-width: 11.5ch;
+  max-width: 12ch;
   font-size: clamp(2.35rem, 6.4vw, 4.35rem);
   line-height: 1.02;
-  color: var(--v5-navy);
+  color: #fff;
 }
 
 .public-shell--v4 .homepage-v5 .scene-hero .dn-display,
 .public-shell--v4 .homepage-v5 .scene-hero .home-hero-title {
-  color: var(--v5-navy);
+  color: #fff;
 }
 
 .homepage-v5 .homepage-hero__kicker {
@@ -186,7 +186,7 @@
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--secondary);
+  color: #bfdbfe;
 }
 
 .homepage-v5 .homepage-hero__support {
@@ -194,7 +194,7 @@
   max-width: 38rem;
   font-size: 1.0625rem;
   line-height: 1.7;
-  color: var(--muted);
+  color: #dbeafe;
 }
 
 .homepage-v5 .homepage-hero__actions {
@@ -210,14 +210,14 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v5-rule-strong);
+  color: #bfdbfe;
 }
 
 .homepage-v5 .homepage-hero__facts {
   display: grid;
   gap: 0;
   margin-top: 2.25rem;
-  border-top: 1px solid var(--v5-rule);
+  border-top: 1px solid rgb(255 255 255 / 0.22);
 }
 
 @media (min-width: 640px) {
@@ -229,10 +229,10 @@
 .homepage-v5 .homepage-hero__facts p {
   margin: 0;
   padding: 0.95rem 0;
-  border-bottom: 1px solid var(--v5-rule);
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--v5-navy);
+  color: #fff;
 }
 
 @media (min-width: 640px) {
@@ -243,7 +243,7 @@
 
   .homepage-v5 .homepage-hero__facts p + p {
     padding-left: 1.1rem;
-    border-left: 1px solid var(--v5-rule);
+    border-left: 1px solid rgb(255 255 255 / 0.16);
   }
 }
 
@@ -253,7 +253,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.7rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  border-bottom: 1px solid var(--v5-rule);
 }
 
 .homepage-v5 .homepage-hero__brief-head span:first-child {
@@ -261,27 +261,27 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--v5-accent);
+  color: var(--v5-navy);
 }
 
 .homepage-v5 .homepage-hero__brief-head span:last-child {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
-  color: rgb(255 255 255 / 0.55);
+  color: var(--muted);
 }
 
 .homepage-v5 .homepage-hero__brief p {
   margin: 0.85rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.55;
-  color: #d6deea;
+  color: var(--muted);
 }
 
 .homepage-v5 .homepage-hero__brief ol {
   margin: 0.7rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(255 255 255 / 0.14);
+  border-top: 1px solid var(--v5-rule);
 }
 
 .homepage-v5 .homepage-hero__brief li {
@@ -289,24 +289,24 @@
   grid-template-columns: 1.6rem 1fr;
   gap: 0.55rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  border-bottom: 1px solid var(--v5-rule);
   font-size: 0.9375rem;
   font-weight: 600;
+  color: var(--v5-ink);
 }
 
 .homepage-v5 .homepage-hero__brief li span {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
-  color: var(--v5-accent);
+  color: var(--v5-navy);
 }
 
 .homepage-v5 .homepage-hero__brief .homepage-hero__brief-foot {
-  color: rgb(255 255 255 / 0.58);
+  color: var(--muted);
 }
 
-/* Hero title is navy on paper — keep split words readable. */
 .public-shell--epic .homepage-v5 .home-hero-title.epic-split .epic-word-inner {
-  color: var(--v5-navy);
+  color: #fff;
 }
 
 /* Above-the-fold hero: no wait for observer */
@@ -593,7 +593,7 @@
 
 .homepage-v5 .v5-catalog__row:hover,
 .homepage-v5 .v5-catalog__row:focus-visible {
-  background: var(--v5-paper);
+  background: var(--v5-sheet);
 }
 
 .homepage-v5 .v5-catalog__row:focus-visible {
@@ -1014,7 +1014,7 @@
 
 .homepage-v5 .v5-contact__channels a:hover,
 .homepage-v5 .v5-contact__channels a:focus-visible {
-  color: var(--v5-accent);
+  color: #fff;
 }
 
 .homepage-v5 .v5-contact__foot {
@@ -1042,6 +1042,10 @@
 }
 
 @media (max-width: 767px) {
+  .public-shell--epic .homepage-v5 .scene-hero {
+    min-height: 0;
+  }
+
   .homepage-v5 .home-hero-title {
     max-width: none;
   }
@@ -1095,7 +1099,7 @@
 }
 
 @media (pointer: coarse) {
-  .homepage-v5 .homepage-hero__plate .layer.depth-0 {
+  .homepage-v5 .scene-hero .layer.depth-0 {
     filter: none;
   }
 }
