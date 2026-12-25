@@ -115,7 +115,7 @@ async function initPageIntroParallax(scene: Element, killables: Killable[]) {
 async function initHeroParallax(scene: Element, killables: Killable[]) {
   const depth0 = scene.querySelector('[data-depth="0"]');
   const depth1 = scene.querySelector('[data-depth="1"]');
-  const depth2 = scene.querySelector('[data-depth="2"] .epic-mark');
+  const depth2 = scene.querySelector('[data-depth="2"]');
   const depth3 = scene.querySelector('[data-depth="3"]');
   const depth4 = scene.querySelector('[data-depth="4"]');
   const depth5 = scene.querySelector('[data-depth="5"]');
@@ -153,7 +153,7 @@ async function initHeroParallax(scene: Element, killables: Killable[]) {
     // Depth table: farther layers move less (positive y = lag), near layers counter-scroll
     if (depth0) tl.to(depth0, { y: 48, scale: 1.05, ease: 'none' }, 0);
     if (depth1) tl.to(depth1, { y: 28, ease: 'none' }, 0);
-    if (depth2) tl.to(depth2, { y: -56, rotate: 6, scale: 1.08, ease: 'none' }, 0);
+    if (depth2) tl.to(depth2, { y: -24, ease: 'none' }, 0);
     if (depth3) tl.to(depth3, { y: -36, ease: 'none' }, 0);
     if (depth4) tl.to(depth4, { y: 28, opacity: 0.82, ease: 'none' }, 0);
     if (depth5) tl.to(depth5, { y: -72, opacity: 0.35, ease: 'none' }, 0);
