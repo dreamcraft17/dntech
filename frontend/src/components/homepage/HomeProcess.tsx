@@ -9,19 +9,25 @@ interface HomeProcessProps {
 export function HomeProcess({ steps }: HomeProcessProps) {
   const t = useTranslations('home.process');
   return (
-    <section id="cara-kerja" className="home-section home-section--process epic-section py-section scroll-mt-20">
-      <div className="dn-container">
-        <SectionHeading kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} reveal />
-        <ol className="mx-auto grid max-w-5xl border-y border-slate-300 sm:grid-cols-2 sm:divide-x sm:divide-slate-300">
+    <section id="cara-kerja" className="home-section home-section--process v5-band scroll-mt-20">
+      <div className="dn-container v5-index">
+        <div className="v5-index__rail">
+          <span className="v5-index__num" aria-hidden="true">
+            04
+          </span>
+          <SectionHeading kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} reveal />
+        </div>
+        <ol className="v5-spine">
           {steps.map((step) => {
+            const n = String(step.step).padStart(2, '0');
             return (
-              <li key={step.step} className="border-b border-slate-300 p-6 last:border-b-0 sm:p-7 sm:odd:border-b sm:even:border-b lg:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-3xl font-bold leading-none text-[var(--secondary)]">0{step.step}</span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{t('stepLabel', { step: step.step })}</span>
+              <li key={step.step}>
+                <span className="v5-spine__n">{n}</span>
+                <div>
+                  <span className="v5-spine__step">{t('stepLabel', { step: step.step })}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
                 </div>
-                <h3 className="mt-8 text-lg font-semibold text-gray-900">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-gray-600">{step.description}</p>
               </li>
             );
           })}

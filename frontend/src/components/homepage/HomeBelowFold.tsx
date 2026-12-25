@@ -16,9 +16,9 @@ type HomeContent = ReturnType<typeof resolveHomeContent>;
 export function HomeBelowFoldFallback() {
   const t = useTranslations('home.belowFold');
   return (
-    <div className="bg-surface py-section" aria-busy="true" aria-live="polite">
+    <div className="v5-loading" aria-busy="true" aria-live="polite">
       <div className="dn-container">
-        <p className="text-sm text-gray-600">{t('loading')}</p>
+        <p>{t('loading')}</p>
       </div>
     </div>
   );

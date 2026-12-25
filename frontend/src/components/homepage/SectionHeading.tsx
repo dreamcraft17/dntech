@@ -39,14 +39,14 @@ export function SectionHeading({
       <h2
         id={titleId}
         className={cn(
-          'dn-display dn-h2',
+          'dn-display dn-h2 max-w-xl',
           onDark ? 'text-white' : 'text-[var(--foreground)]',
         )}
       >
         {title}
       </h2>
       {subtitle && (
-        <p className={cn('mt-4 max-w-2xl text-base leading-7 sm:text-lg', onDark ? 'text-blue-100' : 'text-gray-600')}>
+        <p className={cn('mt-4 max-w-2xl text-base leading-7 sm:text-lg', onDark ? 'text-blue-100' : 'text-[var(--muted)]')}>
           {subtitle}
         </p>
       )}

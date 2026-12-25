@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl';
-import { ArrowUpRight, Layers3, Workflow, PackageCheck } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 
 const paths = [
-  { key: 'build', href: '/services', icon: Layers3 },
-  { key: 'workflow', href: '/contact?intent=workflow-integration', icon: Workflow },
-  { key: 'evaluate', href: '/products', icon: PackageCheck },
+  { key: 'build', href: '/services', n: '01' },
+  { key: 'workflow', href: '/contact?intent=workflow-integration', n: '02' },
+  { key: 'evaluate', href: '/products', n: '03' },
 ] as const;
 
 export function HomeJobPaths() {
@@ -13,48 +13,41 @@ export function HomeJobPaths() {
 
   return (
     <section
-      className="home-section-alt home-section--paths epic-section py-section"
+      className="home-section-alt home-section--paths v5-band v5-band--sheet"
       aria-labelledby="job-paths-heading"
     >
-      <div className="dn-container">
-        <div className="dn-split">
-          <header className="epic-reveal">
-            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--secondary)]">
-              <span className="h-px w-8 bg-[var(--accent)]" aria-hidden="true" />
-              {t('kicker')}
-            </p>
-            <h2 id="job-paths-heading" className="dn-display dn-h2 mt-3 max-w-md text-slate-950">
-              {t('title')}
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
-              {t('subtitle')}
-            </p>
-          </header>
+      <div className="dn-container v5-index">
+        <header className="v5-index__rail epic-reveal">
+          <span className="v5-index__num" aria-hidden="true">
+            01
+          </span>
+          <p className="dn-kicker mt-3">{t('kicker')}</p>
+          <h2 id="job-paths-heading" className="dn-display dn-h2 mt-3">
+            {t('title')}
+          </h2>
+          <p className="mt-4 text-base leading-7 text-[var(--muted)]">{t('subtitle')}</p>
+        </header>
 
-          <ul className="epic-stagger grid divide-y divide-slate-300 border-y border-slate-300 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {paths.map(({ key, href, icon: Icon }) => (
-              <li key={key} className="epic-stagger-item">
-                <Link
-                  href={href}
-                  className="group flex h-full min-h-56 flex-col p-5 transition-colors hover:bg-white focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary)] sm:p-6"
-                >
-                  <Icon className="h-5 w-5 text-[var(--secondary)]" aria-hidden="true" />
-                  <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-                    {t(`${key}.label`)}
-                  </p>
-                  <h3 className="mt-2 text-lg font-semibold leading-snug text-slate-950">
-                    {t(`${key}.title`)}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{t(`${key}.description`)}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-[var(--primary)]">
-                    {t('cta')}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="v5-paths epic-stagger">
+          {paths.map(({ key, href, n }) => (
+            <li key={key} className="epic-stagger-item">
+              <Link href={href} className="v5-path">
+                <span className="v5-path__n" aria-hidden="true">
+                  {n}
+                </span>
+                <span>
+                  <span className="v5-path__label">{t(`${key}.label`)}</span>
+                  <h3>{t(`${key}.title`)}</h3>
+                </span>
+                <p className="v5-path__desc">{t(`${key}.description`)}</p>
+                <span className="v5-path__cta">
+                  {t('cta')}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
