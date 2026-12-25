@@ -5,7 +5,7 @@ import { PageTracker } from '@/components/common/PageTracker';
 import { StickyCTA } from '@/components/layout/StickyCTA';
 import { CrispChatLoader } from '@/components/interactive/CrispChatLoader';
 import { ExitIntentModalLoader } from '@/components/interactive/ExitIntentModalLoader';
-import { AIChatbot } from '@/components/interactive/AIChatbot';
+// import { AIChatbot } from '@/components/interactive/AIChatbot';
 import {
   JsonLd,
   buildOrganizationSchema,
@@ -42,7 +42,8 @@ export default async function PublicLayout({ children }: { children: React.React
       <StickyCTA />
       <ExitIntentModalLoader />
       <CrispChatLoader crispWebsiteId={settings.crispWebsiteId} />
-      <AIChatbot />
+      {/* dnMate disembunyikan sementara; aktifkan lagi dengan membuka komentar di bawah */}
+      {/* <AIChatbot /> */}
     </div>
   );
 }
