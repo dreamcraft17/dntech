@@ -17,64 +17,51 @@ export function HomeContactCta({ settings }: HomeContactCtaProps) {
   const calendly = settings.calendlyUrl;
 
   return (
-    <section className="home-section home-section--contact epic-section bg-[var(--primary)] py-section text-white">
-      <div className="dn-container text-center">
-        <h2 className="epic-reveal dn-display dn-h2 mx-auto text-white">{t('title')}</h2>
-        <p className="epic-reveal mx-auto mt-4 max-w-2xl text-blue-100">{t('body')}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+    <section className="home-section home-section--contact v5-band v5-band--navy">
+      <div className="dn-container v5-contact">
+        <div>
+          <h2 className="epic-reveal">{t('title')}</h2>
+          <p className="v5-contact__body epic-reveal">{t('body')}</p>
+        </div>
+
+        <div className="v5-contact__panel">
           {calendly ? (
             <a
               href={calendly}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-blue-900 transition-colors hover:bg-gray-100 min-h-[48px]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 text-base font-semibold text-[var(--primary)]"
             >
               <Calendar className="h-4 w-4" />
               {t('schedule')}
             </a>
           ) : (
-            <Button href="/contact" size="lg" variant="inverse">
+            <Button href="/contact" size="lg" variant="inverse" className="w-full">
               {t('discussScope')}
             </Button>
           )}
-        </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap sm:gap-8">
-          <a
-            href={`mailto:${email}`}
-            className="inline-flex items-center gap-2 text-sm text-blue-100 hover:text-white transition-colors"
-          >
-            <Mail className="h-4 w-4 text-white" />
-            {email}
-          </a>
-          <a
-            href={whatsAppUrl(whatsapp, t('whatsappMessage'))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-blue-100 transition-colors hover:text-white"
-          >
-            <MessageCircle className="h-4 w-4 text-white" aria-hidden="true" />
-            {t('whatsappLabel', { phone: whatsapp })}
-          </a>
-          {linkedin && (
-            <a
-              href={linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-blue-100 hover:text-white transition-colors"
-            >
-              <span className="h-4 w-4 text-white font-bold text-xs">in</span>
-              LinkedIn
+          <div className="v5-contact__channels">
+            <a href={`mailto:${email}`}>
+              <Mail className="h-4 w-4" />
+              {email}
             </a>
-          )}
-        </div>
+            <a href={whatsAppUrl(whatsapp, t('whatsappMessage'))} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t('whatsappLabel', { phone: whatsapp })}
+            </a>
+            {linkedin && (
+              <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                <span className="h-4 w-4 text-xs font-bold">in</span>
+                LinkedIn
+              </a>
+            )}
+          </div>
 
-        <p className="mt-8 text-sm text-blue-200">
-          {t('orGoTo')}{' '}
-          <Link href="/contact" className="font-medium text-white underline underline-offset-2">
-            {t('contactPage')}
-          </Link>
-        </p>
+          <p className="v5-contact__foot">
+            {t('orGoTo')} <Link href="/contact">{t('contactPage')}</Link>
+          </p>
+        </div>
       </div>
     </section>
   );

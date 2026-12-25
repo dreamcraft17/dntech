@@ -13,34 +13,24 @@ export function HomeAdvantages({ advantages }: HomeAdvantagesProps) {
   const [lead, ...rest] = advantages;
 
   return (
-    <section className="home-section home-section--advantages epic-section bg-[var(--primary)] py-section text-white">
+    <section className="home-section home-section--advantages v5-band v5-band--navy">
       <div className="dn-container">
         <SectionHeading kicker={t('kicker')} title={t('title')} onDark reveal />
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
-              {t('leadLabel')}
-            </p>
-            <h3 className="dn-card-title mt-4 font-bold tracking-tight text-white">
-              {lead.title}
-            </h3>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-blue-100">
-              {lead.description}
-            </p>
-          </div>
-          {rest.length > 0 && (
-            <ul className="divide-y divide-white/15">
-              {rest.map((item) => (
-                <li key={item.title} className="grid gap-3 py-8 first:pt-0 sm:grid-cols-[minmax(10rem,0.65fr)_1fr] sm:gap-8">
-                  <div>
-                    <h4 className="text-lg font-semibold text-white">{item.title}</h4>
-                  </div>
-                  <p className="leading-relaxed text-blue-100">{item.description}</p>
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="v5-lead">
+          <p className="v5-lead__label">{t('leadLabel')}</p>
+          <h3>{lead.title}</h3>
+          <p>{lead.description}</p>
         </div>
+        {rest.length > 0 && (
+          <ul className="v5-notes">
+            {rest.map((item) => (
+              <li key={item.title}>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
