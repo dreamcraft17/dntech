@@ -51,10 +51,17 @@
   display: none;
 }
 
-.homepage-story.homepage-v5 .home-section,
+.homepage-story.homepage-v5 .home-section:not(.v5-band--navy),
 .homepage-story.homepage-v5 .home-section-alt {
   border-bottom: 0;
   background: transparent;
+}
+
+/* Navy bands keep their fill. The rule above used to wipe it, so light type sat on white. */
+.homepage-story.homepage-v5 .home-section.v5-band--navy {
+  background: var(--v5-navy);
+  color: #fff;
+  border-bottom-color: rgb(255 255 255 / 0.08);
 }
 
 .homepage-story.homepage-v5 .home-section-alt li a::after {
