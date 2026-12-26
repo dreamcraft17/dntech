@@ -27,6 +27,42 @@
   border-bottom-color: #d5deea;
 }
 
+/* Contact band is navy. Footer uses ink so the close of the page stays a separate plane. */
+.public-shell--v4:has(.homepage-v5) .site-footer {
+  border-top: 1px solid #93c5fd;
+  background: #0f274f;
+  color: #e8eef7;
+}
+
+.public-shell--v4:has(.homepage-v5) .site-footer a {
+  color: #e8eef7;
+}
+
+.public-shell--v4:has(.homepage-v5) .site-footer a:hover {
+  color: #ffffff;
+}
+
+.public-shell--v4:has(.homepage-v5) .site-footer__cta {
+  border-color: #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.public-shell--v4:has(.homepage-v5) .site-footer__cta:hover {
+  background: #ffffff;
+  color: #0f274f;
+}
+
+.public-shell--v4:has(.homepage-v5) .site-footer__rule {
+  border-color: rgb(255 255 255 / 0.18);
+}
+
+.public-shell--v4:has(.homepage-v5) .site-footer__tagline,
+.public-shell--v4:has(.homepage-v5) .site-footer__contact,
+.public-shell--v4:has(.homepage-v5) .site-footer__copy {
+  color: #d5deea;
+}
+
 .homepage-story.homepage-v5 {
   --v5-ink: #0f274f;
   --v5-paper: #ffffff;
@@ -51,10 +87,17 @@
   display: none;
 }
 
-.homepage-story.homepage-v5 .home-section:not(.v5-band--navy),
-.homepage-story.homepage-v5 .home-section-alt {
+.homepage-story.homepage-v5 .home-section:not(.v5-band--navy):not(.v5-band--sheet),
+.homepage-story.homepage-v5 .home-section-alt:not(.v5-band--sheet) {
   border-bottom: 0;
-  background: transparent;
+  background: var(--v5-paper);
+}
+
+/* Sheet bands keep the pale field so catalog sections do not collapse into one white list. */
+.homepage-story.homepage-v5 .home-section.v5-band--sheet,
+.homepage-story.homepage-v5 .home-section-alt.v5-band--sheet {
+  background: var(--v5-sheet);
+  border-bottom-color: var(--v5-rule);
 }
 
 /* Navy bands keep their fill. The rule above used to wipe it, so light type sat on white. */
@@ -70,7 +113,7 @@
 
 /* —— Hero: full-bleed blue scene, white type —— */
 .public-shell--epic .homepage-v5 .scene-hero {
-  min-height: min(88vh, 860px);
+  min-height: min(78vh, 760px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -117,8 +160,8 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  padding-top: clamp(3.25rem, 7vw, 5.5rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
 }
 
 .homepage-v5 .homepage-hero__stage {
@@ -197,10 +240,10 @@
 }
 
 .homepage-v5 .homepage-hero__support {
-  margin-top: 1.35rem;
-  max-width: 38rem;
+  margin-top: 1.1rem;
+  max-width: 34rem;
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: #dbeafe;
 }
 
@@ -208,7 +251,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.35rem;
 }
 
 .homepage-v5 .homepage-hero__promise {
@@ -324,8 +367,34 @@
 
 /* —— Shared section chrome —— */
 .homepage-v5 .v5-band {
-  padding: clamp(3rem, 6.5vw, 5.5rem) 0;
+  padding: clamp(2.35rem, 5vw, 4rem) 0;
   border-bottom: 1px solid var(--v5-rule);
+}
+
+.homepage-v5 .home-section--products,
+.homepage-v5 .home-section--advantages {
+  padding-block: clamp(2.85rem, 5.5vw, 4.75rem);
+}
+
+.homepage-v5 .home-section--services,
+.homepage-v5 .home-section--faq,
+.homepage-v5 .home-section--pricing {
+  padding-block: clamp(2.15rem, 4.4vw, 3.5rem);
+}
+
+.homepage-v5 .dn-h2 {
+  max-width: 18ch;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.12;
+}
+
+.homepage-v5 .dn-section-head {
+  margin-bottom: clamp(1.25rem, 2.6vw, 1.85rem);
+}
+
+.homepage-v5 .dn-section-head .mt-4,
+.homepage-v5 .v5-index__rail > p.mt-4 {
+  max-width: 36rem;
 }
 
 .homepage-v5 .v5-band--sheet {
@@ -345,13 +414,18 @@
 
 @media (min-width: 900px) {
   .homepage-v5 .v5-index {
-    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
     align-items: start;
   }
 
   .homepage-v5 .v5-index__rail {
     position: sticky;
     top: calc(var(--header-h, 4.25rem) + 1.25rem);
+  }
+
+  .homepage-v5 .v5-index__rail.dn-section-head,
+  .homepage-v5 .v5-index__rail .dn-section-head {
+    margin-bottom: 0;
   }
 }
 
@@ -412,9 +486,10 @@
 
 .homepage-v5 .v5-path__n {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 700;
-  color: var(--secondary);
+  line-height: 1;
+  color: var(--v5-navy);
 }
 
 .homepage-v5 .v5-path__label {
@@ -427,10 +502,10 @@
 }
 
 .homepage-v5 .v5-path h3 {
-  margin: 0.3rem 0 0;
-  font-size: 1.125rem;
+  margin: 0.25rem 0 0;
+  font-size: 1.2rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.28;
   color: var(--v5-navy);
 }
 
@@ -457,7 +532,7 @@
   margin-top: 0.15rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--v5-navy);
+  color: var(--secondary);
 }
 
 @media (min-width: 768px) {
@@ -470,6 +545,10 @@
 }
 
 /* —— Products: catalog plate + index —— */
+.homepage-v5 .home-section--products .dn-section-head {
+  margin-bottom: clamp(1.5rem, 3vw, 2.15rem);
+}
+
 .homepage-v5 .v5-catalog {
   display: grid;
   gap: 0;
@@ -626,8 +705,8 @@
 
 .homepage-v5 .v5-register__row {
   display: grid;
-  gap: 0.65rem 1.5rem;
-  padding: 1.35rem 0;
+  gap: 0.45rem 1.25rem;
+  padding: 1rem 0;
   color: inherit;
   text-decoration: none;
 }
@@ -701,8 +780,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.85rem 1.15rem;
-  padding: 0 0 1.85rem;
+  gap: 0.75rem 1.15rem;
+  padding: 0 0 1.45rem;
 }
 
 .homepage-v5 .v5-spine li:last-child {
@@ -755,7 +834,7 @@
 /* —— Advantages: lead quote + two-column notes —— */
 .homepage-v5 .v5-lead {
   max-width: 42rem;
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.85rem;
   padding: 0 0 0 1.15rem;
   border-left: 3px solid var(--v5-accent);
 }
@@ -800,7 +879,7 @@
 }
 
 .homepage-v5 .v5-notes li {
-  padding: 1.35rem 0;
+  padding: 1.1rem 0;
   border-bottom: 1px solid rgb(255 255 255 / 0.16);
 }
 
@@ -852,7 +931,7 @@
   gap: 0.75rem;
   align-items: center;
   min-height: 3.25rem;
-  padding: 0.95rem 0;
+  padding: 0.8rem 0;
   cursor: pointer;
   list-style: none;
 }
@@ -907,8 +986,8 @@
 
 .homepage-v5 .v5-plan {
   display: grid;
-  gap: 0.85rem 1.5rem;
-  padding: 1.45rem 0;
+  gap: 0.7rem 1.5rem;
+  padding: 1.15rem 0;
   border-bottom: 1px solid var(--v5-rule);
 }
 
@@ -970,7 +1049,7 @@
 /* —— Contact split —— */
 .homepage-v5 .v5-contact {
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 900px) {
@@ -983,15 +1062,15 @@
 
 .homepage-v5 .v5-contact h2 {
   margin: 0;
-  max-width: 14ch;
+  max-width: 16ch;
   font-family: var(--font-display-dn), Georgia, serif;
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  line-height: 1.08;
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.1;
   color: #fff;
 }
 
 .homepage-v5 .v5-contact__body {
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
   max-width: 36rem;
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -1053,8 +1132,33 @@
     min-height: 0;
   }
 
+  .homepage-v5 .homepage-hero__inner {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .homepage-v5 .homepage-hero__mast {
+    margin-bottom: 1.1rem;
+  }
+
   .homepage-v5 .home-hero-title {
     max-width: none;
+    font-size: clamp(2rem, 9vw, 2.55rem);
+  }
+
+  .homepage-v5 .homepage-hero__support {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .homepage-v5 .homepage-hero__actions {
+    margin-top: 1.15rem;
+  }
+
+  .homepage-v5 .homepage-hero__actions .inline-flex,
+  .homepage-v5 .homepage-hero__actions a {
+    min-height: 2.75rem;
   }
 
   .homepage-v5 .v5-faq__a {

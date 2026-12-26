@@ -404,9 +404,15 @@
 
 /* —— Footer —— */
 .public-shell--v4 .site-footer {
-  border-top: 1px solid rgb(255 255 255 / 0.06);
+  border-top: 1px solid rgb(255 255 255 / 0.14);
   background: var(--primary);
-  color: var(--on-primary-muted);
+  color: #e8eef7;
+}
+
+.public-shell--v4 .site-footer__tagline,
+.public-shell--v4 .site-footer__contact,
+.public-shell--v4 .site-footer__copy {
+  color: #d5deea;
 }
 
 .public-shell--v4 .site-footer__inner {
@@ -424,7 +430,7 @@
 }
 
 .public-shell--v4 .site-footer a {
-  color: #94a3b8;
+  color: #e8eef7;
   transition: color 0.15s ease;
 }
 

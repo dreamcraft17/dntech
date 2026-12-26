@@ -93,7 +93,7 @@ export function Footer({
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-md">
             <FooterBrand />
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <p className="site-footer__tagline mt-3 text-sm leading-relaxed">
               {tagline || t('defaultTagline')}
             </p>
           </div>
@@ -154,7 +154,7 @@ export function Footer({
             <ul className="mt-2 flex flex-col">
               {contactItems.map(({ icon: Icon, value, href, external }) => (
                 <li key={value}>
-                  <div className="flex min-h-11 items-center gap-2 text-sm text-slate-400">
+                  <div className="site-footer__contact flex min-h-11 items-center gap-2 text-sm">
                     <Icon className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                     {href ? (
                       <a
@@ -177,7 +177,7 @@ export function Footer({
         </nav>
 
         <div className="site-footer__rule mt-10 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
-          <p className="text-sm text-slate-500">
+          <p className="site-footer__copy text-sm">
             {t('copyright', { year: String(new Date().getFullYear()) })}
           </p>
           <div className="flex flex-wrap gap-4">

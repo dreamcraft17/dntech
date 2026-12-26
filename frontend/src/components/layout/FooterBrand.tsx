@@ -13,8 +13,8 @@ export function FooterBrand() {
       aria-label={t('homeAria')}
     >
       <Logo href={null} size="sm" />
-      <span className="font-bold text-gray-900 text-base leading-tight tracking-tight">
-        DN Tech<span className="text-blue-900">.id</span>
+      <span className="font-bold text-white text-base leading-tight tracking-tight">
+        DN Tech<span className="text-[var(--accent)]">.id</span>
       </span>
     </Link>
   );
