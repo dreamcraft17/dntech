@@ -39,7 +39,7 @@ function splitTitle(el: HTMLElement | null) {
 
 function initRevealObserver(root: ParentNode): IntersectionObserver | null {
   const targets = root.querySelectorAll('.epic-reveal:not(.is-visible), .epic-stagger:not(.is-visible)');
-  if (!targets.length) return null;
+  // Tetap dibuat walau belum ada target: konten Suspense baru datang belakangan.
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -67,7 +67,6 @@ function bindStaggerItems(root: ParentNode) {
 
 function initClipBirthObserver(root: ParentNode): IntersectionObserver | null {
   const births = root.querySelectorAll('.epic-birth:not(.is-born):not(.epic-birth--live)');
-  if (!births.length) return null;
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -182,6 +181,31 @@ export function initSiteEpic(): (() => void) | undefined {
   const io = initRevealObserver(shell);
   const birthIo = initClipBirthObserver(shell);
 
+  // Konten di-stream lewat Suspense (HomeBelowFold, halaman dengan loading.tsx):
+  // elemen .epic-reveal/.epic-stagger/.epic-birth baru muncul SETELAH scan awal.
+  // Tanpa ini mereka tetap opacity 0 / clip-path tertutup dan menyisakan celah kosong.
+  // observe() pada elemen yang sudah di-observe tidak berefek, jadi aman dipanggil ulang.
+  let adoptQueued = false;
+  const adoptLateNodes = () => {
+    adoptQueued = false;
+    bindStaggerItems(shell);
+    const reveals = shell.querySelectorAll('.epic-reveal:not(.is-visible), .epic-stagger:not(.is-visible)');
+    const births = shell.querySelectorAll('.epic-birth:not(.is-born):not(.epic-birth--live)');
+    if (!motionAllowed()) {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+      shell.querySelectorAll('.epic-birth').forEach((el) => el.classList.add('is-born'));
+      return;
+    }
+    reveals.forEach((el) => io?.observe(el));
+    births.forEach((el) => birthIo?.observe(el));
+  };
+  const mutations = new MutationObserver(() => {
+    if (adoptQueued) return;
+    adoptQueued = true;
+    window.requestAnimationFrame(adoptLateNodes);
+  });
+  mutations.observe(shell, { childList: true, subtree: true });
+
   // Safety net: never leave content invisible if the observer misses an
   // element (hidden tab, HMR re-render, odd scroll containers).
   const fallback = window.setTimeout(() => {
@@ -207,6 +231,7 @@ export function initSiteEpic(): (() => void) | undefined {
   }
 
   return () => {
+    mutations.disconnect();
     io?.disconnect();
     birthIo?.disconnect();
     window.clearTimeout(fallback);
