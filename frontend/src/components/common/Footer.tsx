@@ -46,16 +46,24 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="inline-flex min-h-8 items-center rounded-sm text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1628]"
+      className="inline-flex min-h-7 items-center rounded-sm text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1628]"
     >
       {children}
     </Link>
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({
+  title,
+  children,
+  className,
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <div>
+    <div className={className}>
       <h2>{title}</h2>
       {children}
     </div>
@@ -107,11 +115,11 @@ export function Footer({
         </div>
 
         <nav
-          className="site-footer__rule mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-5 lg:grid-cols-5"
+          className="site-footer__rule mt-3 grid grid-cols-2 gap-x-6 gap-y-3 border-t pt-3 sm:grid-cols-3 lg:grid-cols-5"
           aria-label={t('navAria')}
         >
           <FooterColumn title={t('columns.company')}>
-            <ul className="mt-2 flex flex-col">
+            <ul className="mt-1 flex flex-col">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{t(`links.${link.key}`)}</FooterLink>
@@ -121,7 +129,7 @@ export function Footer({
           </FooterColumn>
 
           <FooterColumn title={t('columns.offer')}>
-            <ul className="mt-2 flex flex-col">
+            <ul className="mt-1 flex flex-col">
               {offerLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{t(`links.${link.key}`)}</FooterLink>
@@ -131,7 +139,7 @@ export function Footer({
           </FooterColumn>
 
           <FooterColumn title={t('columns.proof')}>
-            <ul className="mt-2 flex flex-col">
+            <ul className="mt-1 flex flex-col">
               {proofLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{t(`links.${link.key}`)}</FooterLink>
@@ -141,7 +149,7 @@ export function Footer({
           </FooterColumn>
 
           <FooterColumn title={t('columns.resources')}>
-            <ul className="mt-2 flex flex-col">
+            <ul className="mt-1 flex flex-col">
               {resourceLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{t(`links.${link.key}`)}</FooterLink>
@@ -150,11 +158,11 @@ export function Footer({
             </ul>
           </FooterColumn>
 
-          <FooterColumn title={t('columns.contact')}>
-            <ul className="mt-2 flex flex-col">
+          <FooterColumn title={t('columns.contact')} className="col-span-2 lg:col-span-1">
+            <ul className="mt-1 flex flex-col">
               {contactItems.map(({ icon: Icon, value, href, external }) => (
                 <li key={value}>
-                  <div className="site-footer__contact flex min-h-8 items-center gap-2 text-sm">
+                  <div className="site-footer__contact flex min-h-7 items-center gap-2 text-sm">
                     <Icon className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                     {href ? (
                       <a
@@ -176,7 +184,7 @@ export function Footer({
           </FooterColumn>
         </nav>
 
-        <div className="site-footer__rule mt-5 flex flex-col items-start justify-between gap-3 border-t pt-3 sm:flex-row sm:items-center">
+        <div className="site-footer__rule mt-3 flex flex-col items-start justify-between gap-2 border-t pt-3 sm:flex-row sm:items-center">
           <p className="site-footer__copy text-sm">
             {t('copyright', { year: String(new Date().getFullYear()) })}
           </p>
