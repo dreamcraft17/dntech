@@ -46,7 +46,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center rounded-sm text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1628]"
+      className="inline-flex min-h-8 items-center rounded-sm text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1628]"
     >
       {children}
     </Link>
@@ -90,24 +90,24 @@ export function Footer({
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-md">
             <FooterBrand />
-            <p className="site-footer__tagline mt-3 text-sm leading-relaxed">
+            <p className="site-footer__tagline mt-2 text-sm leading-relaxed">
               {tagline || t('defaultTagline')}
             </p>
           </div>
 
           <Link
             href="/contact"
-            className="site-footer__cta inline-flex min-h-[44px] shrink-0 items-center justify-center self-start px-5 py-2.5 text-sm font-semibold transition-colors"
+            className="site-footer__cta inline-flex min-h-9 shrink-0 items-center justify-center self-start px-4 py-1.5 text-sm font-semibold transition-colors"
           >
             {t('cta')}
           </Link>
         </div>
 
         <nav
-          className="site-footer__rule mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t pt-10 lg:grid-cols-5"
+          className="site-footer__rule mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-5 lg:grid-cols-5"
           aria-label={t('navAria')}
         >
           <FooterColumn title={t('columns.company')}>
@@ -154,7 +154,7 @@ export function Footer({
             <ul className="mt-2 flex flex-col">
               {contactItems.map(({ icon: Icon, value, href, external }) => (
                 <li key={value}>
-                  <div className="site-footer__contact flex min-h-11 items-center gap-2 text-sm">
+                  <div className="site-footer__contact flex min-h-8 items-center gap-2 text-sm">
                     <Icon className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                     {href ? (
                       <a
@@ -176,7 +176,7 @@ export function Footer({
           </FooterColumn>
         </nav>
 
-        <div className="site-footer__rule mt-10 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
+        <div className="site-footer__rule mt-5 flex flex-col items-start justify-between gap-3 border-t pt-3 sm:flex-row sm:items-center">
           <p className="site-footer__copy text-sm">
             {t('copyright', { year: String(new Date().getFullYear()) })}
           </p>

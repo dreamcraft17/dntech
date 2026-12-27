@@ -418,7 +418,7 @@
 .public-shell--v4 .site-footer__inner {
   margin-inline: auto;
   max-width: var(--container-max);
-  padding: 3rem var(--gutter) 2rem;
+  padding: 1.35rem var(--gutter) 1rem;
 }
 
 .public-shell--v4 .site-footer h2 {
