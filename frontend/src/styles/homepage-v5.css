@@ -355,7 +355,7 @@
 }
 
 .homepage-v5 .homepage-hero__brief li span {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   color: var(--v5-navy);
 }
@@ -440,7 +440,7 @@
 
 .homepage-v5 .v5-index__num {
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--v5-rule-strong);
@@ -494,7 +494,7 @@
 }
 
 .homepage-v5 .v5-path__n {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 1.55rem;
   font-weight: 700;
   line-height: 1;
@@ -596,7 +596,7 @@
 
 .homepage-v5 .v5-catalog__feature h3 {
   margin: 1.35rem 0 0;
-  font-family: var(--font-display-dn), Georgia, serif;
+  font-family: var(--font-display-dn);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.1;
   color: #fff;
@@ -739,7 +739,7 @@
 }
 
 .homepage-v5 .v5-register__n {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--secondary);
@@ -807,7 +807,7 @@
   justify-content: center;
   border: 1px solid var(--v5-navy);
   background: var(--v5-paper);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--v5-navy);
@@ -859,8 +859,10 @@
 
 .homepage-v5 .v5-lead h3 {
   margin: 0.65rem 0 0;
-  font-family: var(--font-display-dn), Georgia, serif;
+  font-family: var(--font-display-dn);
   font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   color: #fff;
 }
@@ -955,7 +957,7 @@
 }
 
 .homepage-v5 .v5-faq__n {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--secondary);
@@ -1016,7 +1018,7 @@
 
 .homepage-v5 .v5-plan__price {
   margin: 0;
-  font-family: var(--font-display-dn), Georgia, serif;
+  font-family: var(--font-display-dn);
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--v5-navy);
@@ -1087,8 +1089,10 @@
 .homepage-v5 .v5-contact h2 {
   margin: 0;
   max-width: 19ch;
-  font-family: var(--font-display-dn), Georgia, serif;
+  font-family: var(--font-display-dn);
   font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.04;
   color: #fff;
 }

@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
           <div className="mb-4 flex justify-center">
             <Logo href={null} size="xl" priority />
           </div>
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-teal-300">DN Tech workspace</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">DN Tech workspace</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">Dasbor Admin</h1>
           <p className="mt-2 text-gray-400">Masuk untuk mengelola situs, produk, dan leads.</p>
         </div>
