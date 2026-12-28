@@ -1,12 +1,11 @@
 {
   "home": {
     "hero": {
-      "brandRole": "Indonesian Software House",
-      "locationIndex": "Indonesia · 01",
+      "brandRole": "Software House Indonesia",
+      "locationIndex": "Jakarta, Indonesia",
       "promise": "Scope jelas · timeline tertulis · komunikasi langsung",
       "asideLabel": "Fokus layanan",
       "briefLabel": "Project brief",
-      "briefRef": "DN / 01",
       "briefIntro": "Bantuan yang biasanya dibutuhkan sebelum software benar-benar dipakai:",
       "briefFootnote": "Mulai dari masalah operasionalnya, bukan dari daftar fitur."
     },

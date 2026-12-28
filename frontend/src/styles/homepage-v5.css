@@ -16,6 +16,17 @@
   --primary-hover: #1e40af;
   --secondary: #1d4ed8;
   --accent: #93c5fd;
+  /* Edge to edge with the footer's gutter, so header, sections, and footer share one left edge. */
+  --container-max: none;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+}
+
+/* Past 1440px the homepage scales instead of stretching: type, spacing, and text measures are rem-based,
+   so growing the root keeps the 1440px proportions on full-bleed layouts. Capped at 22px (≈1980px wide). */
+@media (min-width: 1440px) {
+  html:has(.homepage-v5) {
+    font-size: clamp(100%, 1.1111vw, 137.5%);
+  }
 }
 
 .public-shell--v4:has(.homepage-v5) main {
@@ -310,18 +321,12 @@
   border-bottom: 1px solid var(--v5-rule);
 }
 
-.homepage-v5 .homepage-hero__brief-head span:first-child {
+.homepage-v5 .homepage-hero__brief-head span {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--v5-navy);
-}
-
-.homepage-v5 .homepage-hero__brief-head span:last-child {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
 }
 
 .homepage-v5 .homepage-hero__brief p {
@@ -1250,6 +1255,11 @@
 
 .homepage-story.homepage-v5 .home-section--process li {
   border: 0;
+}
+
+.homepage-story.homepage-v5 .home-section--process ol {
+  border: 0;
+  box-shadow: none;
 }
 
 .homepage-story.homepage-v5 .home-section--process li:nth-child(2n),

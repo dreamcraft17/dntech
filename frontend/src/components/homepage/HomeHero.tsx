@@ -71,7 +71,6 @@ export function HomeHero({ content }: HomeHeroProps) {
             >
               <div className="homepage-hero__brief-head">
                 <span>{t('briefLabel')}</span>
-                <span>{t('briefRef')}</span>
               </div>
               <p>{t('briefIntro')}</p>
               <ol className="epic-stagger epic-reveal">
