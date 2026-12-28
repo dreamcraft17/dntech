@@ -9,7 +9,7 @@ export function ContentPillars() {
     <section className="mb-12">
       <div className="mb-5 flex items-end justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{t('pillars.kicker')}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{t('pillars.kicker')}</p>
           <h2 className="mt-2 text-lg font-semibold text-slate-950">{t('pillars.heading')}</h2>
         </div>
         <span className="hidden text-sm text-slate-500 sm:block">{t('pillars.hint')}</span>

@@ -113,7 +113,7 @@ export default async function ContactPage({
           <SaasPanel>
             <div className="mb-6 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-teal-700">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">
                   {t('contact.briefKicker')}
                 </p>
                 <h2 className="mt-2 text-xl font-semibold text-slate-950">{t('contact.briefHeading')}</h2>
