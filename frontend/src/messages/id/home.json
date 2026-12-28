@@ -76,10 +76,12 @@
       "body": "Ceritakan masalah, target, dan sistem yang sudah dipakai. Kami bantu memetakan opsi, scope, timeline, dan budget tanpa sales pitch panjang.",
       "schedule": "Schedule Konsultasi",
       "discussScope": "Bahas Scope Anda",
-      "whatsappLabel": "WhatsApp {phone}",
-      "whatsappMessage": "Halo DN Tech, saya ingin konsultasi.",
-      "orGoTo": "Atau langsung ke",
-      "contactPage": "halaman kontak"
+      "kicker": "Konsultasi pertama 30 menit, gratis",
+      "channelsLabel": "Kontak langsung",
+      "emailLabel": "Email",
+      "whatsappLabel": "WhatsApp",
+      "linkedinLabel": "LinkedIn",
+      "whatsappMessage": "Halo DN Tech, saya ingin konsultasi."
     },
     "portfolio": {
       "title": "Portfolio",
