@@ -76,10 +76,12 @@
       "body": "Tell us the problem, the goal, and the systems you already run. We will help map the options, scope, timeline, and budget — no drawn-out sales pitch.",
       "schedule": "Schedule a consultation",
       "discussScope": "Discuss your scope",
-      "whatsappLabel": "WhatsApp {phone}",
-      "whatsappMessage": "Hello DN Tech, I would like a consultation.",
-      "orGoTo": "Or go straight to the",
-      "contactPage": "contact page"
+      "kicker": "First 30-minute consultation is free",
+      "channelsLabel": "Direct contact",
+      "emailLabel": "Email",
+      "whatsappLabel": "WhatsApp",
+      "linkedinLabel": "LinkedIn",
+      "whatsappMessage": "Hello DN Tech, I would like a consultation."
     },
     "portfolio": {
       "title": "Portfolio",
