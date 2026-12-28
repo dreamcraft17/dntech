@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
   return (
     <div>
       <div className="mb-8 border-b border-slate-200 pb-5">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Workspace</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Workspace</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Dasbor</h1>
         <p className="mt-1 text-sm text-slate-500">Pantau pekerjaan konten, lead, dan performa situs dari satu tempat.</p>
       </div>

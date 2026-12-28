@@ -49,7 +49,7 @@ export async function CaseStudyCard({
             {!industries?.length && <FolderOpen className="h-8 w-8 text-blue-900" />}
           </div>
         )}
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
           {t('cards.caseStudy.kicker')}
         </p>
         <h3 className="mt-2 font-semibold text-slate-950">{title}</h3>
