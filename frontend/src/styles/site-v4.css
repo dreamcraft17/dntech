@@ -415,18 +415,86 @@
   color: #d5deea;
 }
 
+/* Room for the fixed mobile CTA sits under the footer, not as a white gap above it. */
+@media (max-width: 767px) {
+  .public-shell--v4 .site-footer {
+    padding-bottom: 4rem;
+  }
+}
+
+/* Full-bleed and left-aligned: on wide screens a centred container left the footer floating mid-page. */
 .public-shell--v4 .site-footer__inner {
-  margin-inline: auto;
-  max-width: var(--container-max);
-  padding: 1rem var(--gutter) 0.75rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 0.85rem;
+}
+
+.public-shell--v4 .site-footer__main {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1280px) {
+  .public-shell--v4 .site-footer__main {
+    grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.public-shell--v4 .site-footer__brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem 1rem;
+  align-items: start;
+}
+
+.public-shell--v4 .site-footer__brand > :first-child,
+.public-shell--v4 .site-footer__tagline {
+  grid-column: 1;
+}
+
+.public-shell--v4 .site-footer__tagline {
+  max-width: 22rem;
+}
+
+.public-shell--v4 .site-footer__brand .site-footer__cta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+@media (min-width: 1280px) {
+  .public-shell--v4 .site-footer__brand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .public-shell--v4 .site-footer__brand .site-footer__cta {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 0.4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .public-shell--v4 .site-footer__nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) max-content;
+  }
+
+  .public-shell--v4 .site-footer__contact {
+    white-space: nowrap;
+  }
+}
+
+.public-shell--v4 .site-footer__bar {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
 }
 
 .public-shell--v4 .site-footer h2 {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--on-primary-subtle);
 }
 
 .public-shell--v4 .site-footer a {
