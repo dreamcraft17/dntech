@@ -1,12 +1,11 @@
 {
   "home": {
     "hero": {
-      "brandRole": "Software house Indonesia",
-      "locationIndex": "Indonesia · 01",
+      "brandRole": "Indonesian Software House",
+      "locationIndex": "Jakarta, Indonesia",
       "promise": "Clear scope · written timeline · direct communication",
       "asideLabel": "What we focus on",
       "briefLabel": "Project brief",
-      "briefRef": "DN / 01",
       "briefIntro": "The work that usually has to happen before software actually gets used:",
       "briefFootnote": "We start from the operational problem, not from a feature list."
     },
