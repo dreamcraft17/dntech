@@ -53,6 +53,10 @@
   color: #0f274f;
 }
 
+.public-shell--v4:has(.homepage-v5) .site-footer h2 {
+  color: #93c5fd;
+}
+
 .public-shell--v4:has(.homepage-v5) .site-footer__rule {
   border-color: rgb(255 255 255 / 0.18);
 }
