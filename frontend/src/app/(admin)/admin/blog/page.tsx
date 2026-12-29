@@ -20,6 +20,7 @@ interface AdminBlogListItem {
   slug?: string;
   status?: string;
   availableLocales?: string[];
+  translations?: BlogTranslation[];
 }
 
 interface BlogTranslation {
@@ -97,15 +98,15 @@ function BlogTranslationsPanel() {
       const data = await apiFetch<AdminBlogListItem[]>('/admin/blog');
       const list = Array.isArray(data) ? data : [];
       setPosts(list);
-      await Promise.all(
-        list.map((post) => loadTranslations(post.id).catch(() => undefined)),
-      );
+      // One list request carries the translation summary for every post.
+      // Fetching /translations per post tripped the API rate limit.
+      setTranslations(Object.fromEntries(list.map((post) => [post.id, post.translations ?? []])));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Gagal memuat daftar terjemahan');
     } finally {
       setInitialLoading(false);
     }
-  }, [loadTranslations]);
+  }, []);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -175,13 +176,25 @@ function BlogTranslationsPanel() {
     }
   }
 
-  function startEdit(post: AdminBlogListItem) {
-    const existing = translationFor(post.id);
-    setEditing({
-      postId: post.id,
-      postTitle: post.title,
-      draft: { ...EMPTY_TRANSLATION, ...(existing ?? {}), locale: TARGET_LOCALE },
-    });
+  async function startEdit(post: AdminBlogListItem) {
+    setError('');
+    setBusyId(post.id);
+    try {
+      // The list only carries slug and review status. The editor needs the full row.
+      const payload = await apiFetch<unknown>(`/admin/blog/${post.id}/translations`);
+      const list = toTranslationList(payload);
+      setTranslations((prev) => ({ ...prev, [post.id]: list }));
+      const existing = list.find((item) => item.locale === TARGET_LOCALE);
+      setEditing({
+        postId: post.id,
+        postTitle: post.title,
+        draft: { ...EMPTY_TRANSLATION, ...(existing ?? {}), locale: TARGET_LOCALE },
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal memuat terjemahan');
+    } finally {
+      setBusyId(null);
+    }
   }
 
   function patchDraft(patch: Partial<BlogTranslation>) {
