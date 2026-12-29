@@ -35,7 +35,9 @@
       "description": "Find out how our services and products work, how we run projects, what things cost, and how to get started with DN Tech.",
       "searchPlaceholder": "Search the FAQ...",
       "searchLabel": "Search frequently asked questions",
+      "topicsLabel": "Choose a topic",
       "allCategories": "All",
+      "loadFailed": "The questions could not be loaded. Try reloading this page.",
       "empty": "No FAQs matched your search.",
       "emptyLink": "Contact us"
     },

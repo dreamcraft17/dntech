@@ -2,24 +2,26 @@
 
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ChevronDown, Search } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { cn } from '@/lib/utils';
 import { getApiUrl } from '@/lib/api';
 import type { Faq } from '@/types';
 import { Link } from '@/i18n/navigation';
-import { PageIntro } from '@/components/layout/PageIntro';
-import { PublicPageShell, SaasPanel } from '@/components/layout/PublicPageShell';
 import { PageEndCta } from '@/components/layout/PageEndCta';
+
+interface FaqResult {
+  faqs: Faq[];
+  failed: boolean;
+}
 
 export default function FaqPage() {
   const t = useTranslations('pages');
   const searchParams = useSearchParams();
-  const [faqs, setFaqs] = useState<Faq[]>([]);
+  // null until the first response, so the empty message never flashes while loading.
+  const [result, setResult] = useState<FaqResult | null>(null);
   const urlQuery = searchParams.get('search')?.trim() ?? '';
   const [search, setSearch] = useState(urlQuery);
   const [category, setCategory] = useState('');
-  const [openId, setOpenId] = useState<string | null>(null);
 
   // Re-sync when ?search= changes (e.g. header search while already on /faq).
   // Adjusting state during render, not in an effect: no extra render pass.
@@ -30,94 +32,111 @@ export default function FaqPage() {
   }
 
   useEffect(() => {
+    // A slow response for an older term must not replace a newer one.
+    let current = true;
     const params = new URLSearchParams();
     if (search) params.set('search', search);
-    if (category) params.set('category', category);
     fetch(getApiUrl(`/faq?${params}`))
       .then((r) => r.json())
-      .then((json) => setFaqs(json.data || []))
-      .catch(() => setFaqs([]));
-  }, [search, category]);
+      .then((json) => {
+        if (!current) return;
+        const ok = Array.isArray(json.data);
+        setResult({ faqs: ok ? json.data : [], failed: !ok });
+      })
+      .catch(() => {
+        if (current) setResult({ faqs: [], failed: true });
+      });
+    return () => {
+      current = false;
+    };
+  }, [search]);
 
-  const categories = [...new Set(faqs.map((f) => f.category))];
+  // Site search links to /faq#<id>. The entry only exists once the list has loaded.
+  const loaded = result !== null;
+  useEffect(() => {
+    if (!loaded || !window.location.hash) return;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }, [loaded]);
+
+  const faqs = result?.faqs ?? [];
+  // Topics come from every match, so picking one never hides the others.
+  const topics = [...new Set(faqs.map((faq) => faq.category))].map((name) => ({
+    name,
+    items: faqs.filter((faq) => faq.category === name),
+  }));
+  const activeTopic = topics.find((topic) => topic.name === category);
+  const groups = activeTopic ? [activeTopic] : topics;
 
   return (
-    <PublicPageShell width="3xl">
-      <PageIntro
-        kicker={t('faq.kicker')}
-        title={t('faq.title')}
-        description={t('faq.description')}
-      />
+    <div className="dn-catalog">
+      <header className="dn-catalog__intro">
+        <p className="dn-kicker">{t('faq.kicker')}</p>
+        <h1 className="dn-display">{t('faq.title')}</h1>
+        <p className="dn-lead">{t('faq.description')}</p>
+      </header>
 
-      <SaasPanel className="mb-8">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
-          <input
-            type="search"
-            placeholder={t('faq.searchPlaceholder')}
-            aria-label={t('faq.searchLabel')}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-white py-3 pl-10 pr-4 text-sm focus:border-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-          />
-        </div>
-        {categories.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setCategory('')}
-              className={cn(
-                'min-h-9 rounded-[var(--radius-card)] border px-3 text-sm font-medium',
-                !category ? 'border-blue-900 bg-blue-900 text-white' : 'border-[var(--border)] text-gray-600'
-              )}
-            >
-              {t('faq.allCategories')}
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={cn(
-                  'min-h-9 rounded-[var(--radius-card)] border px-3 text-sm font-medium',
-                  category === cat ? 'border-blue-900 bg-blue-900 text-white' : 'border-[var(--border)] text-gray-600'
-                )}
-              >
-                {cat}
-              </button>
-            ))}
+      <section className="dn-catalog__body dn-help" aria-label={t('faq.kicker')}>
+        <div className="dn-help__tools">
+          <div className="dn-help__search">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              placeholder={t('faq.searchPlaceholder')}
+              aria-label={t('faq.searchLabel')}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
-        )}
-      </SaasPanel>
 
-      <div className="space-y-3">
-        {faqs.map((faq) => (
-          <SaasPanel key={faq.id} className="!p-0 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-              aria-expanded={openId === faq.id}
-            >
-              <span className="font-semibold text-gray-900">{faq.question}</span>
-              <ChevronDown className={cn('h-5 w-5 shrink-0 text-gray-500 transition-transform', openId === faq.id && 'rotate-180')} />
-            </button>
-            {openId === faq.id && (
-              <div className="border-t border-[var(--border)] px-5 py-4 text-sm leading-relaxed text-gray-600">{faq.answer}</div>
-            )}
-          </SaasPanel>
-        ))}
-        {faqs.length === 0 && (
-          <p className="py-8 text-center text-gray-500">
-            {t('faq.empty')}{' '}
-            <Link href="/contact" className="font-medium text-blue-900 hover:underline">
-              {t('faq.emptyLink')}
-            </Link>
-          </p>
-        )}
-      </div>
+          {topics.length > 1 && (
+            <div className="dn-help__topics" role="group" aria-label={t('faq.topicsLabel')}>
+              <button type="button" aria-pressed={!activeTopic} onClick={() => setCategory('')}>
+                <span>{t('faq.allCategories')}</span> <small>{faqs.length}</small>
+              </button>
+              {topics.map((topic) => (
+                <button
+                  key={topic.name}
+                  type="button"
+                  aria-pressed={topic === activeTopic}
+                  onClick={() => setCategory(topic.name)}
+                >
+                  <span>{topic.name}</span> <small>{topic.items.length}</small>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="dn-help__answers" aria-busy={!loaded}>
+          {groups.map((group) => (
+            <div key={group.name} className="dn-help__group">
+              {topics.length > 1 && <h2>{group.name}</h2>}
+              {group.items.map((faq) => (
+                <details key={faq.id} id={faq.id}>
+                  <summary>
+                    {faq.question}
+                    <Plus aria-hidden="true" />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          ))}
+
+          {loaded && faqs.length === 0 && (
+            <p className="dn-help__empty" role="status">
+              {result.failed ? t('faq.loadFailed') : t('faq.empty')}{' '}
+              <Link href="/contact">{t('faq.emptyLink')}</Link>
+            </p>
+          )}
+        </div>
+      </section>
 
       <PageEndCta />
-    </PublicPageShell>
+    </div>
   );
 }
