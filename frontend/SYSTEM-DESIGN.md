@@ -64,6 +64,7 @@ Urutan yang dipakai berulang:
 - **Pembuka halaman.** `.dn-page-intro` atau `.dn-catalog__intro`. Satu `h1`, deskripsi paling lebar sekitar 38–42rem.
 - **Filter.** `.dn-filter`. Tautan teks dengan garis bawah saat aktif.
 - **Daftar.** `.dn-register`. Nomor, nama, deskripsi, aksi. Baris penuh, tanpa kartu.
+- **Daftar artikel.** `.dn-posts`. Thumbnail 3:2, meta satu baris, judul, dan ringkasan paling banyak dua baris.
 - **Penutup.** `.dn-convert-band`. Navy, rata kiri, satu tombol utama dan satu tautan kedua.
 - **Footer.** Ink, judul kolom warna aksen.
 
@@ -73,6 +74,7 @@ Urutan yang dipakai berulang:
 | --- | --- |
 | `/` | Sudah memakai sistem ini |
 | `/services` | Sudah memakai sistem ini |
+| `/blog` | Filter dan daftar artikel sudah memakai sistem ini. Kategori dikelompokkan API ke daftar tetap di `backend/src/utils/blog-category.ts` |
 | Halaman publik lain | Token, header, footer, gutter, dan band penutup sudah ikut. Isi halaman masih layout lama dan akan diselaraskan berikutnya |
 
 Halaman detail `/services/[slug]` masih memakai pembuka dan panel lama. Warnanya sudah mengikuti token baru.

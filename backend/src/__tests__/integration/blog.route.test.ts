@@ -82,7 +82,7 @@ describe('blog route locale behaviour', () => {
       expect(res.body.data[0]).toMatchObject({
         title: 'Automated payroll',
         slug: 'automated-payroll',
-        category: 'Technology',
+        category: 'AI & Technology',
         locale: 'en',
         requestedLocale: 'en',
         isMachineTranslated: true,
@@ -116,7 +116,7 @@ describe('blog route locale behaviour', () => {
       expect(cacheService.set).toHaveBeenCalledWith('blog:list:en:all:1:20', expect.anything(), 900);
 
       await request(buildApp()).get('/api/v1/blog?locale=id&category=Teknologi&page=2');
-      expect(cacheService.get).toHaveBeenCalledWith('blog:list:id:Teknologi:2:20');
+      expect(cacheService.get).toHaveBeenCalledWith('blog:list:id:technology:2:20');
     });
 
     it('never serves an id cache entry to an en visitor', async () => {
@@ -146,42 +146,52 @@ describe('blog route locale behaviour', () => {
       expect(cacheService.set).not.toHaveBeenCalled();
     });
 
-    it('filters by the category as it reads in the requested locale', async () => {
-      prisma.blogPost.findMany.mockResolvedValueOnce([indonesianPost]);
+    it('filters by every stored category in the requested group', async () => {
+      prisma.blogPost.findMany
+        .mockResolvedValueOnce([{ category: 'Teknologi' }, { category: '科技' }, { category: 'HRIS' }])
+        .mockResolvedValueOnce([indonesianPost]);
       prisma.blogPost.count.mockResolvedValueOnce(1);
 
-      await request(buildApp()).get('/api/v1/blog?locale=en&category=Technology');
+      await request(buildApp()).get('/api/v1/blog?locale=en&category=AI%20%26%20Technology');
 
-      const where = whereText(prisma.blogPost.findMany.mock.calls[0][0].where);
-      expect(where).toContain('"category":"Technology"');
-      expect(where).toContain('translations');
+      const { where } = prisma.blogPost.findMany.mock.calls[1][0];
+      expect(where.AND).toEqual([{ category: { in: ['Teknologi', '科技'] } }]);
+    });
+
+    it('matches an unknown category exactly', async () => {
+      prisma.blogPost.findMany.mockResolvedValueOnce([]);
+      prisma.blogPost.count.mockResolvedValueOnce(0);
+
+      await request(buildApp()).get('/api/v1/blog?category=Kuliner');
+
+      expect(prisma.blogPost.findMany.mock.calls[0][0].where.AND).toEqual([{ category: 'Kuliner' }]);
     });
   });
 
   describe('GET /categories', () => {
-    it('returns categories as they read in the requested locale', async () => {
-      prisma.blogPost.findMany.mockResolvedValueOnce([
-        { locale: 'id', category: 'Teknologi', translations: [{ locale: 'en', category: 'Technology' }] },
-        { locale: 'id', category: 'Bisnis', translations: [] },
-        { locale: 'en', category: 'Marketing', translations: [] },
-      ]);
+    const stored = [
+      { category: 'Teknologi' },
+      { category: 'business' },
+      { category: 'Bisnis' },
+      { category: 'HR Technology' },
+    ];
+
+    it('merges stored categories into the fixed list, in the requested locale', async () => {
+      prisma.blogPost.findMany.mockResolvedValueOnce(stored);
 
       const res = await request(buildApp()).get('/api/v1/blog/categories?locale=en');
 
       expect(res.status).toBe(200);
-      expect(res.body.data).toEqual(['Bisnis', 'Marketing', 'Technology']);
-      expect(cacheService.get).toHaveBeenCalledWith('blog:categories:en');
+      expect(res.body.data).toEqual(['Business Strategy', 'HR & People', 'AI & Technology']);
       expect(cacheService.set).toHaveBeenCalledWith('blog:categories:en', expect.anything(), 900);
     });
 
     it('keeps the id categories on a separate cache key', async () => {
-      prisma.blogPost.findMany.mockResolvedValueOnce([
-        { locale: 'id', category: 'Teknologi', translations: [{ locale: 'en', category: 'Technology' }] },
-      ]);
+      prisma.blogPost.findMany.mockResolvedValueOnce(stored);
 
       const res = await request(buildApp()).get('/api/v1/blog/categories');
 
-      expect(res.body.data).toEqual(['Teknologi']);
+      expect(res.body.data).toEqual(['Strategi Bisnis', 'HR & Karyawan', 'AI & Teknologi']);
       expect(cacheService.get).toHaveBeenCalledWith('blog:categories:id');
     });
   });

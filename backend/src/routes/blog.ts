@@ -3,6 +3,7 @@ import prisma from '../config/database';
 import { asyncHandler, successResponse, getPagination, paginatedResponse, param, slugify } from '../utils/helpers';
 import { cacheService } from '../services/CacheService';
 import { normalizeLocale, resolveBlogPost, ResolvedBlogPost, SiteLocale } from '../utils/blog-locale';
+import { BLOG_CATEGORIES, blogCategoryKey, blogCategoryLabel, matchBlogCategory } from '../utils/blog-category';
 
 const router = Router();
 
@@ -43,23 +44,14 @@ function textMatches(search: string, locale: SiteLocale) {
   };
 }
 
-/**
- * Mirrors how `resolveBlogPost` picks a category: the base column when the base
- * row is already in the requested locale, otherwise the translation's category
- * when it has one, otherwise the base column again.
- */
-function categoryMatches(category: string, locale: SiteLocale) {
-  return {
-    OR: [
-      { locale, category },
-      { locale: { not: locale }, translations: { some: { locale, category } } },
-      {
-        locale: { not: locale },
-        category,
-        translations: { none: { locale, category: { not: null } } },
-      },
-    ],
-  };
+/** Distinct stored categories of published posts, as written in the base row. */
+async function storedCategories(): Promise<string[]> {
+  const rows = await prisma.blogPost.findMany({
+    where: { ...PUBLISHED, publishedAt: { lte: new Date() }, category: { not: null } },
+    distinct: ['category'],
+    select: { category: true },
+  });
+  return rows.map((row) => row.category).filter((category): category is string => Boolean(category?.trim()));
 }
 
 const LIST_INCLUDE = {
@@ -74,20 +66,38 @@ function withSlugFallback(post: ResolvedBlogPost): ResolvedBlogPost {
   return { ...post, slug: slugify(String(post.title ?? '')) };
 }
 
+/**
+ * Resolves a post for the public site. The category group comes from the base
+ * row, so a post sits in the same group in every language.
+ */
+function presentPost(post: Parameters<typeof resolveBlogPost>[0], locale: SiteLocale): ResolvedBlogPost {
+  const key = blogCategoryKey(post.category);
+  return {
+    ...withSlugFallback(resolveBlogPost(post, locale)),
+    category: key ? blogCategoryLabel(key, locale) : null,
+  };
+}
+
 router.get(
   '/',
   asyncHandler(async (req, res) => {
     const { category, search } = req.query;
     const locale = requestLocale(req);
     const { page, pageSize, skip } = getPagination(req.query as Record<string, unknown>);
-    const cacheKey = `blog:list:${locale}:${category || 'all'}:${page}:${pageSize}`;
+    const group = matchBlogCategory(category ? String(category) : null);
+    const cacheKey = `blog:list:${locale}:${group || category || 'all'}:${page}:${pageSize}`;
     if (!search) {
       const cached = cacheService.get<{ posts: unknown[]; total: number }>(cacheKey);
       if (cached) return paginatedResponse(res, cached.posts, { page, pageSize, total: cached.total });
     }
 
     const and: Record<string, unknown>[] = [];
-    if (category) and.push(categoryMatches(String(category), locale));
+    if (group) {
+      const stored = await storedCategories();
+      and.push({ category: { in: stored.filter((value) => blogCategoryKey(value) === group) } });
+    } else if (category) {
+      and.push({ category: String(category) });
+    }
     if (search) and.push(textMatches(String(search), locale));
 
     const where: Record<string, unknown> = {
@@ -106,7 +116,7 @@ router.get(
       }),
       prisma.blogPost.count({ where }),
     ]);
-    const posts = rawPosts.map((post) => withSlugFallback(resolveBlogPost(post, locale)));
+    const posts = rawPosts.map((post) => presentPost(post, locale));
 
     if (!search) cacheService.set(cacheKey, { posts, total }, 900);
     paginatedResponse(res, posts, { page, pageSize, total });
@@ -121,31 +131,8 @@ router.get(
     const cached = cacheService.get<string[]>(cacheKey);
     if (cached) return successResponse(res, cached);
 
-    const rows = await prisma.blogPost.findMany({
-      where: {
-        ...PUBLISHED,
-        publishedAt: { lte: new Date() },
-        OR: [
-          { category: { not: null } },
-          { translations: { some: { locale, category: { not: null } } } },
-        ],
-      },
-      select: {
-        locale: true,
-        category: true,
-        translations: { where: { locale }, select: { locale: true, category: true } },
-      },
-    });
-
-    const categories = [...new Set(
-      rows
-        .map((row) => {
-          if (row.locale === locale) return row.category?.trim();
-          const translated = row.translations[0]?.category?.trim();
-          return translated || row.category?.trim();
-        })
-        .filter((category): category is string => Boolean(category)),
-    )].sort((a, b) => a.localeCompare(b, locale));
+    const used = new Set((await storedCategories()).map(blogCategoryKey));
+    const categories = BLOG_CATEGORIES.filter(({ key }) => used.has(key)).map((category) => category[locale]);
 
     cacheService.set(cacheKey, categories, 900);
     successResponse(res, categories);
@@ -172,7 +159,7 @@ router.get(
       },
     });
 
-    successResponse(res, posts.map((post) => withSlugFallback(resolveBlogPost(post, locale))));
+    successResponse(res, posts.map((post) => presentPost(post, locale)));
   })
 );
 
@@ -233,8 +220,8 @@ router.get(
     });
 
     successResponse(res, {
-      ...withSlugFallback(resolveBlogPost(post, locale)),
-      relatedPosts: related.map((item) => withSlugFallback(resolveBlogPost(item, locale))),
+      ...presentPost(post, locale),
+      relatedPosts: related.map((item) => presentPost(item, locale)),
     });
   })
 );

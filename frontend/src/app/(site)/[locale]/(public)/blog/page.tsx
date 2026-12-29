@@ -62,6 +62,10 @@ export default async function BlogPage({
     getPosts(locale, page, query.category),
     getCategories(locale),
   ]);
+  // Old links carry a stored category; the API answers with its group, so highlight that.
+  const activeCategory = query.category && !categories.includes(query.category)
+    ? posts[0]?.category
+    : query.category;
   const base = `${SITE_URL}${localePath('/blog', locale)}`;
 
   return (
@@ -84,24 +88,15 @@ export default async function BlogPage({
             description={t('blog.description')}
           />
 
-          <nav className="mb-10 mt-8 flex flex-wrap gap-x-6 gap-y-3 border-b border-slate-200" aria-label={t('blog.filterAria')}>
-            <Link
-              href="/blog"
-              className={`border-b-2 pb-3 text-sm font-semibold ${
-                !query.category ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-900'
-              }`}
-            >
+          <nav className="dn-filter" aria-label={t('blog.filterAria')}>
+            <Link href="/blog" aria-current={!query.category ? 'page' : undefined}>
               {t('common.all')}
             </Link>
             {categories.map((category) => (
               <Link
                 key={category}
                 href={`/blog?category=${encodeURIComponent(category)}`}
-                className={`border-b-2 pb-3 text-sm font-semibold ${
-                  query.category === category
-                    ? 'border-blue-900 text-blue-900'
-                    : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}
+                aria-current={activeCategory === category ? 'page' : undefined}
               >
                 {category}
               </Link>
@@ -109,56 +104,50 @@ export default async function BlogPage({
           </nav>
 
           {posts.length > 0 ? (
-            <div className="border-t border-slate-300">
+            <ul className="dn-posts">
               {posts.map((post) => {
                 const readMin = estimateReadTime(post.content || post.excerpt);
                 return (
-                  <Link key={post.id} href={`/blog/${post.slug}`} className="group grid gap-6 border-b border-slate-300 py-7 transition-colors hover:bg-slate-50 sm:grid-cols-[12rem_1fr] sm:px-3 lg:grid-cols-[16rem_1fr_12rem]">
-                      {post.featuredImage?.url ? (
-                        <div className="relative sm:row-span-2">
+                  <li key={post.id}>
+                    <Link href={`/blog/${post.slug}`} className="dn-posts__row">
+                      <div className="dn-posts__media">
+                        {post.featuredImage?.url ? (
                           <Image
                             src={getUploadUrl(post.featuredImage.url)}
                             alt={post.featuredImage.altText || post.title}
-                            width={1536}
-                            height={1024}
-                            className="h-auto w-full object-contain"
-                            sizes="(min-width: 1024px) 16rem, 12rem"
+                            fill
+                            sizes="(min-width: 640px) 12rem, 6rem"
                           />
-                          <Image
-                            src="/apple-icon.png"
-                            alt=""
-                            width={40}
-                            height={40}
-                            aria-hidden="true"
-                            className="pointer-events-none absolute bottom-3 right-3 h-9 w-9 rounded-full shadow-lg ring-2 ring-white/80"
-                          />
-                        </div>
-                      ) : <div className="hidden border-l-2 border-teal-600 sm:block" aria-hidden="true" />}
+                        ) : (
+                          <Image src="/apple-icon.png" alt="" width={32} height={32} aria-hidden="true" className="dn-posts__mark" />
+                        )}
+                      </div>
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
-                          <span>{post.category}</span>
+                        <p className="dn-posts__meta">
+                          {post.category && <strong>{post.category}</strong>}
+                          {post.publishedAt && (
+                            <span>{format.dateTime(new Date(post.publishedAt), { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                          )}
+                          <span>{t('common.readTime', { minutes: readMin })}</span>
+                          {post.author && <span>{post.author.name}</span>}
                           {post.isFallback && post.locale && (
-                            <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold tracking-normal text-slate-600 normal-case">
+                            <span>
                               {t('blog.fallback.badge', { language: t(`blog.fallback.language.${post.locale === 'en' ? 'en' : 'id'}`) })}
                             </span>
                           )}
-                        </div>
-                        <h2 className="mt-2 text-xl font-semibold leading-snug text-slate-950 sm:text-2xl">{post.title}</h2>
-                        <p className="mt-3 text-sm leading-6 text-slate-600">{post.excerpt}</p>
+                        </p>
+                        <h2>{post.title}</h2>
+                        {post.excerpt && <p className="dn-posts__excerpt">{post.excerpt}</p>}
                       </div>
-                      <div className="text-xs text-slate-500 sm:text-right">
-                        {t('common.readTime', { minutes: readMin })}
-                        {post.publishedAt && ` · ${format.dateTime(new Date(post.publishedAt), { year: 'numeric', month: 'long', day: 'numeric' })}`}
-                        {post.author && ` · ${post.author.name}`}
-                      </div>
-                  </Link>
+                    </Link>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           ) : (
-            <p className="border-y border-slate-300 py-12 text-slate-500">
+            <p className="dn-empty">
               {query.category
-                ? t('blog.emptyForCategory', { category: query.category })
+                ? t('blog.emptyForCategory', { category: activeCategory || query.category })
                 : t('blog.empty')}
             </p>
           )}
