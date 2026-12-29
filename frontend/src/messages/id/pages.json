@@ -70,13 +70,17 @@
       "emptyContact": "Hubungi Kami"
     },
     "resources": {
-      "kicker": "Sumber daya",
+      "kicker": "Panduan",
       "title": "Panduan yang bisa langsung dipakai",
       "description": "Panduan dan wawasan untuk mendukung transformasi digital Anda.",
+      "filterAria": "Filter panduan",
+      "allTypes": "Semua",
       "download": "Unduh",
-      "requestAccess": "Minta Akses",
-      "empty": "Belum ada sumber daya tersedia. Hubungi kami untuk informasi lebih lanjut.",
-      "emptyAction": "Hubungi Kami"
+      "downloadAria": "Unduh {title}",
+      "requestAccess": "Minta akses",
+      "requestAria": "Minta akses {title}",
+      "empty": "Belum ada panduan tersedia.",
+      "emptyAction": "Hubungi kami"
     },
     "quiz": {
       "kicker": "Solution finder",
