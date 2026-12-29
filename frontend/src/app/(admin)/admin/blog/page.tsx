@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bot, Languages, Pencil, RefreshCw, Trash2, UserCheck, X } from 'lucide-react';
 import AdminCrudPage from '@/components/admin/AdminCrudPage';
+import { BlogAutomationToggle } from '@/components/admin/BlogAutomationToggle';
 import { BlogGenerator } from '@/components/admin/BlogGenerator';
 import { apiFetch } from '@/lib/api';
 import { Alert } from '@/components/ui/Alert';
@@ -322,7 +323,10 @@ export default function AdminBlogPage() {
           { key: 'seoDescription', label: 'Meta Description', type: 'textarea' },
         ]}
         renderExtraActions={({ setEditing, defaultItem }) => (
-          <BlogGenerator onGenerated={(draft) => setEditing({ ...defaultItem, ...draft, featuredImageIdUrl: draft.featuredImageUrl })} />
+          <>
+            <BlogAutomationToggle />
+            <BlogGenerator onGenerated={(draft) => setEditing({ ...defaultItem, ...draft, featuredImageIdUrl: draft.featuredImageUrl })} />
+          </>
         )}
         publishable
       />

@@ -3,6 +3,7 @@ import { UserRole } from '@prisma/client';
 import prisma from '../config/database';
 import logger from '../config/logger';
 import { BLOG_MIN_WORDS, generateBlogDraft, translateBlogPost } from '../services/GeminiContentService';
+import { getBlogAutomationSetting } from '../services/BlogAutomationSettings';
 import { cacheService } from '../services/CacheService';
 import { uniqueTranslationSlug } from '../utils/blog-locale';
 import { slugify } from '../utils/helpers';
@@ -440,7 +441,8 @@ export async function createEnglishTranslation(
 }
 
 export async function runBlogAutomationOnce(now = new Date()): Promise<WorkerResult> {
-  if (process.env.BLOG_AUTOMATION_ENABLED !== 'true') {
+  const automation = await getBlogAutomationSetting();
+  if (!automation.enabled) {
     return { created: false, published: false, reason: 'disabled' };
   }
 

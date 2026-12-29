@@ -19,6 +19,7 @@ jest.mock('../../config/database', () => ({
     blogPost: { findMany: jest.fn(), findFirst: jest.fn(), create: jest.fn(), updateMany: jest.fn() },
     blogPostTranslation: { findFirst: jest.fn(), create: jest.fn() },
     blogAutomationState: { findUnique: jest.fn(), upsert: jest.fn() },
+    siteSettings: { findUnique: jest.fn() },
   },
 }));
 
@@ -42,6 +43,7 @@ const db = prisma as unknown as {
   blogPost: { findMany: jest.Mock; findFirst: jest.Mock; create: jest.Mock; updateMany: jest.Mock };
   blogPostTranslation: { findFirst: jest.Mock; create: jest.Mock };
   blogAutomationState: { findUnique: jest.Mock; upsert: jest.Mock };
+  siteSettings: { findUnique: jest.Mock };
 };
 const log = logger as unknown as { info: jest.Mock; warn: jest.Mock; error: jest.Mock };
 const generateBlogDraftMock = generateBlogDraft as unknown as jest.Mock;
@@ -166,6 +168,7 @@ describe('runBlogAutomationOnce dual-language creation', () => {
     db.blogPostTranslation.create.mockResolvedValue({ id: 'translation-1' });
     db.blogAutomationState.findUnique.mockResolvedValue(null);
     db.blogAutomationState.upsert.mockResolvedValue({});
+    db.siteSettings.findUnique.mockResolvedValue(null);
     db.user.findFirst.mockResolvedValue({ id: 'author-1' });
 
     generateBlogDraftMock.mockResolvedValue(indonesianDraft);
@@ -249,5 +252,23 @@ describe('runBlogAutomationOnce dual-language creation', () => {
       expect.objectContaining({ postId: 'post-1', locale: 'en' }),
       expect.stringContaining('translation failed'),
     );
+  });
+
+  it('stops when the admin toggle is off, even if the env flag is on', async () => {
+    db.siteSettings.findUnique.mockResolvedValue({ blogAutomationEnabled: false });
+
+    const result = await runBlogAutomationOnce(now);
+
+    expect(result).toEqual({ created: false, published: false, reason: 'disabled' });
+    expect(generateBlogDraftMock).not.toHaveBeenCalled();
+  });
+
+  it('runs when the admin toggle is on, even if the env flag is off', async () => {
+    process.env.BLOG_AUTOMATION_ENABLED = 'false';
+    db.siteSettings.findUnique.mockResolvedValue({ blogAutomationEnabled: true });
+
+    const result = await runBlogAutomationOnce(now);
+
+    expect(result.created).toBe(true);
   });
 });
