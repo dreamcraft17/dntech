@@ -1,0 +1,176 @@
+/**
+ * DN Tech public system — catalog and shared page pieces.
+ * Tokens live on .public-shell--v4 in site-v4.css.
+ * Author: Dozer
+ */
+
+.public-shell--v4 .dn-catalog {
+  background: var(--surface);
+}
+
+.public-shell--v4 .dn-catalog__intro,
+.public-shell--v4 .dn-catalog__body {
+  padding-inline: var(--gutter);
+}
+
+.public-shell--v4 .dn-catalog__intro {
+  padding-top: clamp(2.25rem, 5vw, 3.75rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.public-shell--v4 .dn-catalog__intro .dn-display {
+  margin: 0.75rem 0 0;
+  max-width: 16ch;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+}
+
+.public-shell--v4 .dn-catalog__intro .dn-lead {
+  max-width: 38rem;
+}
+
+.public-shell--v4 .dn-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0 0 0.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.public-shell--v4 .dn-filter a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.public-shell--v4 .dn-filter a:hover {
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-filter a[aria-current='page'] {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-filter a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.public-shell--v4 .dn-catalog__body {
+  padding-top: 0.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background: var(--background);
+}
+
+.public-shell--v4 .dn-register {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--primary);
+}
+
+.public-shell--v4 .dn-register > li {
+  border-bottom: 1px solid var(--border);
+}
+
+.public-shell--v4 .dn-register__row {
+  display: grid;
+  gap: 0.45rem 1.25rem;
+  padding: 1.15rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  .public-shell--v4 .dn-register__row {
+    grid-template-columns: 3.25rem minmax(12rem, 0.42fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+.public-shell--v4 .dn-register__n {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.public-shell--v4 .dn-register__meta {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-register h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-register p {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-register__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-register__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.public-shell--v4 a.dn-register__row:hover h2,
+.public-shell--v4 a.dn-register__row:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.public-shell--v4 a.dn-register__row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.public-shell--v4 .dn-empty {
+  margin: 1.5rem 0 0;
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* Closing band sits flush under the catalog, full bleed, same gutter as the footer. */
+.public-shell--v4 .dn-catalog .dn-convert-band {
+  margin-top: 0;
+  margin-inline: 0;
+  width: auto;
+  max-width: none;
+}

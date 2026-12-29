@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { PageIntro } from '@/components/layout/PageIntro';
 import { JsonLd, breadcrumbSchema, itemListSchema } from '@/components/seo/JsonLd';
 import { buildMetadata, getPageSeo, localePath, SITE_URL } from '@/lib/seo';
 import { fetchPublicApiList } from '@/lib/server-api';
@@ -8,7 +7,6 @@ import { withLocale } from '@/lib/api';
 import type { Service } from '@/types';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { PublicPageShell } from '@/components/layout/PublicPageShell';
 import { PageEndCta } from '@/components/layout/PageEndCta';
 
 export async function generateMetadata({
@@ -63,55 +61,75 @@ export default async function ServicesPage({
         })))} />
       )}
 
-      <PublicPageShell>
-          <PageIntro
-            kicker={t('services.kicker')}
-            title={t('services.title')}
-            description={t('services.description')}
-          />
+      <div className="dn-catalog">
+        <header className="dn-catalog__intro">
+          <p className="dn-kicker">{t('services.kicker')}</p>
+          <h1 className="dn-display">{t('services.title')}</h1>
+          <p className="dn-lead">{t('services.description')}</p>
+        </header>
 
+        <section className="dn-catalog__body" aria-label={t('services.title')}>
           {categories.length > 0 && (
-            <nav className="mb-10 mt-8 flex flex-wrap gap-x-6 gap-y-3 border-b border-slate-200" aria-label={t('services.filterAria')}>
-              <Link href="/services" className={`border-b-2 pb-3 text-sm font-semibold ${!query.category ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-900'}`}>{t('common.all')}</Link>
+            <nav className="dn-filter" aria-label={t('services.filterAria')}>
+              <Link href="/services" aria-current={!query.category ? 'page' : undefined}>
+                {t('common.all')}
+              </Link>
               {categories.map((cat) => (
-                <Link key={cat} href={`/services?category=${encodeURIComponent(cat!)}`}
-                  className={`border-b-2 pb-3 text-sm font-semibold ${
-                    query.category === cat ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-900'
-                  }`}>{cat}</Link>
+                <Link
+                  key={cat}
+                  href={`/services?category=${encodeURIComponent(cat!)}`}
+                  aria-current={query.category === cat ? 'page' : undefined}
+                >
+                  {cat}
+                </Link>
               ))}
             </nav>
           )}
 
-          <div className="mt-10 border-t border-slate-300">
-            {services.map((service) => (
-              <Link key={service.id} href={`/services/${service.slug}`} className="group grid gap-6 border-b border-slate-300 py-8 transition-colors hover:bg-slate-50 sm:px-3 lg:grid-cols-[0.8fr_1.3fr_auto] lg:items-start">
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{service.category}</div>
-                  <h2 className="mt-2 text-xl font-semibold text-slate-950 sm:text-2xl">{service.name}</h2>
-                </div>
-                <div>
-                  <p className="leading-7 text-slate-600">{service.description}</p>
-                  {service.features && Array.isArray(service.features) && (
-                    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                      {(service.features as { title: string }[]).slice(0, 3).map((f, i) => (
-                        <li key={i} className="text-sm text-slate-500">— {f.title}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 lg:pt-7">
-                  {t('common.viewDetail')} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          {services.length === 0 && (
-            <p className="border-y border-slate-300 py-12 text-slate-500">{t('services.empty')}</p>
+          {services.length > 0 ? (
+            <ol className="dn-register">
+              {services.map((service, index) => {
+                const features = Array.isArray(service.features)
+                  ? service.features.slice(0, 3)
+                  : [];
+                return (
+                  <li key={service.id}>
+                    <Link href={`/services/${service.slug}`} className="dn-register__row">
+                      <span className="dn-register__n" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>
+                        {service.category && (
+                          <span className="dn-register__meta">{service.category}</span>
+                        )}
+                        <h2>{service.name}</h2>
+                      </span>
+                      <span>
+                        <p>{service.description}</p>
+                        {features.length > 0 && (
+                          <ul className="dn-register__features">
+                            {features.map((feature) => (
+                              <li key={feature.title}>{feature.title}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </span>
+                      <span className="dn-register__go">
+                        {t('common.viewDetail')}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p className="dn-empty">{t('services.empty')}</p>
           )}
+        </section>
 
-          <PageEndCta />
-      </PublicPageShell>
+        <PageEndCta />
+      </div>
     </>
   );
 }
