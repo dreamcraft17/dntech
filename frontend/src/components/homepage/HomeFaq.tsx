@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { SectionHeading } from '@/components/homepage/SectionHeading';
 
 interface FaqItem {
   id: string;
@@ -15,33 +14,37 @@ interface HomeFaqProps {
 
 export function HomeFaq({ items }: HomeFaqProps) {
   const t = useTranslations('home.faq');
+  const half = Math.ceil(items.length / 2);
+  // Two independent stacks, so opening an answer never moves the other column.
+  const columns = [items.slice(0, half), items.slice(half)].filter((column) => column.length > 0);
+
   return (
-    <section className="home-section-alt home-section--faq v5-band v5-band--sheet" id="faq">
-      <div className="dn-container v5-index">
-        <SectionHeading
-          kicker={t('kicker')}
-          title={t('title')}
-          reveal
-          className="v5-index__rail"
-        />
-        <div>
-          <div className="v5-faq">
-            {items.map((faq, index) => (
-              <details key={faq.id} className="group">
-                <summary>
-                  <span className="v5-faq__n">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="v5-faq__q">{faq.question}</span>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-[var(--muted)] transition-transform group-open:rotate-180" />
-                </summary>
-                <div className="v5-faq__a">{faq.answer}</div>
-              </details>
-            ))}
+    <section className="hm-faq scroll-mt-20" id="faq" aria-labelledby="faq-heading">
+      <div className="dn-container">
+        <header className="hm-head">
+          <h2 id="faq-heading">{t('title')}</h2>
+          <div className="hm-head__aside">
+            <p>
+              {t('moreQuestions')} <Link href="/faq">{t('allFaqLink')}</Link> {t('or')}{' '}
+              <Link href="/contact">{t('contactLink')}</Link>.
+            </p>
           </div>
-          <p className="v5-faq-foot">
-            {t('moreQuestions')}{' '}
-            <Link href="/faq">{t('allFaqLink')}</Link> {t('or')}{' '}
-            <Link href="/contact">{t('contactLink')}</Link>.
-          </p>
+        </header>
+
+        <div className="hm-faq__columns">
+          {columns.map((column) => (
+            <div key={column[0].id}>
+              {column.map((faq) => (
+                <details key={faq.id}>
+                  <summary>
+                    {faq.question}
+                    <Plus className="h-5 w-5" aria-hidden="true" />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

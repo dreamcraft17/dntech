@@ -1,7 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { SectionHeading } from '@/components/homepage/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import type { Service } from '@/types';
 import type { HomeServiceCard } from '@/lib/homepage-content';
@@ -11,72 +9,45 @@ interface HomeServicesProps {
   defaults: HomeServiceCard[];
 }
 
+const MAX_SERVICES = 6;
+
+/** Services as running text: the name leads the sentence that explains it. */
 export function HomeServices({ services, defaults }: HomeServicesProps) {
   const t = useTranslations('home.services');
-  const apiItems = services.slice(0, 4).map((s) => ({
-    name: s.name,
-    description: s.description,
-    slug: s.slug,
-    category: s.category,
-  }));
-
-  const items = (apiItems.length > 0 ? apiItems : defaults).slice(0, 4);
+  const items: HomeServiceCard[] = (services.length > 0 ? services : defaults).slice(0, MAX_SERVICES);
   if (items.length === 0) return null;
 
   return (
-    <section className="home-section home-section--services v5-band v5-band--sheet" aria-labelledby="services-heading">
-      <div className="dn-container">
-        <SectionHeading
-          kicker={t('kicker')}
-          titleId="services-heading"
-          title={t('title')}
-          subtitle={t('subtitle')}
-          reveal
-        />
+    <section className="hm-services" aria-labelledby="services-heading">
+      <div className="dn-container hm-services__grid">
+        <header className="hm-services__head">
+          <h2 id="services-heading">{t('title')}</h2>
+          <p>{t('subtitle')}</p>
+          <Button href="/services" variant="outline">
+            {t('viewAll')}
+          </Button>
+        </header>
 
-        <ul className="v5-register">
-          {items.map((item, index) => {
-            const n = String(index + 1).padStart(2, '0');
-            const row = (
-              <>
-                <span className="v5-register__n" aria-hidden="true">
-                  {n}
-                </span>
-                <span>
-                  {item.category && <span className="v5-register__meta">{item.category}</span>}
-                  <h3>{item.name}</h3>
-                </span>
-                {item.description ? <p>{item.description}</p> : <p />}
-                {item.slug ? (
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)]">
-                    {t('viewService')}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                ) : (
-                  <span />
-                )}
-              </>
+        <ul className="hm-services__list">
+          {items.map((item) => {
+            const text = (
+              <div>
+                <h3>{item.name}</h3> <p>{item.description}</p>
+              </div>
             );
-
             return (
               <li key={item.slug || item.name}>
                 {item.slug ? (
-                  <Link href={`/services/${item.slug}`} className="v5-register__row">
-                    {row}
+                  <Link href={`/services/${item.slug}`} className="hm-service">
+                    {text}
                   </Link>
                 ) : (
-                  <div className="v5-register__row">{row}</div>
+                  <div className="hm-service">{text}</div>
                 )}
               </li>
             );
           })}
         </ul>
-
-        <div className="v5-more">
-          <Button href="/services" variant="outline">
-            {t('viewAll')}
-          </Button>
-        </div>
       </div>
     </section>
   );

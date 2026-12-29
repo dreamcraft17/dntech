@@ -16,7 +16,7 @@ type HomeContent = ReturnType<typeof resolveHomeContent>;
 export function HomeBelowFoldFallback() {
   const t = useTranslations('home.belowFold');
   return (
-    <div className="v5-loading" aria-busy="true" aria-live="polite">
+    <div className="hm-loading" aria-busy="true" aria-live="polite">
       <div className="dn-container">
         <p>{t('loading')}</p>
       </div>
@@ -56,8 +56,8 @@ export async function HomeBelowFold({
       <HomeServices services={services} defaults={content.defaultServices} />
       <HomeProcess steps={content.processSteps} />
       <HomeAdvantages advantages={content.advantages} />
-      <HomeFaq items={faqItems} />
       <HomePricing plans={content.pricing} />
+      <HomeFaq items={faqItems} />
       <HomeContactCta settings={settings} />
     </>
   );

@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl';
-import { SectionHeading } from '@/components/homepage/SectionHeading';
 import type { HomeAdvantage } from '@/lib/homepage-content';
 
 interface HomeAdvantagesProps {
   advantages: HomeAdvantage[];
 }
 
+/** One promise at poster size, the rest as footnotes. Pricing follows directly after it. */
 export function HomeAdvantages({ advantages }: HomeAdvantagesProps) {
   const t = useTranslations('home.advantages');
   if (advantages.length === 0) return null;
@@ -13,19 +13,17 @@ export function HomeAdvantages({ advantages }: HomeAdvantagesProps) {
   const [lead, ...rest] = advantages;
 
   return (
-    <section className="home-section home-section--advantages v5-band v5-band--navy">
+    <section className="hm-why" aria-labelledby="why-heading">
       <div className="dn-container">
-        <SectionHeading kicker={t('kicker')} title={t('title')} onDark reveal />
-        <div className="v5-lead">
-          <p className="v5-lead__label">{t('leadLabel')}</p>
-          <h3>{lead.title}</h3>
-          <p>{lead.description}</p>
-        </div>
+        <h2 id="why-heading">{t('title')}</h2>
+        <h3 className="hm-why__lead">{lead.title}</h3>
+        <p className="hm-why__text">{lead.description}</p>
+
         {rest.length > 0 && (
-          <ul className="v5-notes">
+          <ul className="hm-why__rest">
             {rest.map((item) => (
               <li key={item.title}>
-                <h4>{item.title}</h4>
+                <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </li>
             ))}
