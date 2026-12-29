@@ -98,6 +98,7 @@ Posisi keluar benang di `HomeStrands.tsx` (`RAILS`) harus sama dengan `.hm-path_
 | `/blog/[slug]` | Sudah memakai sistem ini. Judul di kiri dan gambar di kanan. Isi dan daftar isi mulai dari gutter yang sama. Artikel terkait dan tautan lain di kolom kanan |
 | `/faq` | Sudah memakai sistem ini. Pencarian dan topik di kiri (`.dn-help`), jawaban di kanan. Topik hanya tampil kalau ada lebih dari satu kategori |
 | `/resources` | Sudah memakai sistem ini. Daftar `.dn-register` tanpa nomor. Filter jenis hanya tampil kalau ada lebih dari satu jenis. Newsletter tetap di bawah daftar |
+| `/contact` | Sudah memakai sistem ini. Kanal di kiri, brief di kanan. Tombol langsung di bawah isian. Tidak ada band yang menaut lagi ke halaman ini |
 | Halaman publik lain | Token, header, footer, gutter, dan band penutup sudah ikut. Isi halaman masih layout lama dan akan diselaraskan berikutnya |
 
 Halaman detail `/services/[slug]` masih memakai pembuka dan panel lama. Warnanya sudah mengikuti token baru.

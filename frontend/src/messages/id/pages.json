@@ -27,7 +27,8 @@
       "whatsappPrefill": "Halo DN Tech, saya ingin konsultasi.",
       "briefKicker": "Project brief",
       "briefHeading": "Bahas scope dan workflow Anda",
-      "briefDuration": "± 3 menit"
+      "briefDuration": "± 3 menit",
+      "stepsLabel": "Langkah brief"
     },
     "faq": {
       "kicker": "Pusat bantuan",

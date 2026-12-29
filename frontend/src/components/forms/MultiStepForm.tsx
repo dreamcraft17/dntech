@@ -6,9 +6,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { Input, Textarea, Select } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
-import { cn } from '@/lib/utils';
 import { getApiUrl } from '@/lib/api';
-import { Check } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
 
 const PROJECT_TYPE_KEYS = [
@@ -173,28 +171,21 @@ export function MultiStepForm({ source = 'contact-form', pageSource, defaultServ
   const budgetLabel = budgetOptions.find((o) => o.value === values.budgetRange)?.label || t('forms.multiStep.budgetUnset');
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
+    <div className="dn-brief">
+      <ol className="dn-brief__steps" aria-label={t('contact.stepsLabel')}>
         {steps.map((label, i) => (
-          <div key={label} className="flex items-center flex-1">
-            <div className={cn(
-              'flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium shrink-0',
-              i < step ? 'bg-green-600 text-white' : i === step ? 'bg-blue-900 text-white' : 'bg-gray-200 text-gray-500'
-            )}>
-              {i < step ? <Check className="h-4 w-4" /> : i + 1}
-            </div>
-            <span className={cn('ml-2 text-xs font-medium hidden sm:block', i === step ? 'text-blue-900' : 'text-gray-500')}>{label}</span>
-            {i < steps.length - 1 && <div className={cn('flex-1 h-0.5 mx-2', i < step ? 'bg-green-600' : 'bg-gray-200')} />}
-          </div>
+          <li key={label} aria-current={i === step ? 'step' : undefined}>
+            {label}
+          </li>
         ))}
-      </div>
+      </ol>
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <input type="text" {...register('honeypot')} className="hidden" tabIndex={-1} autoComplete="off" />
 
         {step === 0 && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="dn-brief__fields">
+            <div className="dn-brief__pair">
               <Input
                 label={t('forms.multiStep.nameLabel')}
                 {...register('name', { required: t('forms.multiStep.errors.nameRequired') })}
@@ -209,7 +200,7 @@ export function MultiStepForm({ source = 'contact-form', pageSource, defaultServ
                 required
               />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="dn-brief__pair">
               <Input label={t('forms.multiStep.phoneLabel')} type="tel" {...register('phone')} />
               <Input label={t('forms.multiStep.companyLabel')} {...register('companyName')} />
             </div>
@@ -217,7 +208,7 @@ export function MultiStepForm({ source = 'contact-form', pageSource, defaultServ
         )}
 
         {step === 1 && (
-          <div className="space-y-4">
+          <div className="dn-brief__fields">
             <Select
               label={t('forms.multiStep.projectTypeLabel')}
               options={projectTypes}
@@ -260,22 +251,52 @@ export function MultiStepForm({ source = 'contact-form', pageSource, defaultServ
         )}
 
         {step === 2 && (
-          <div className="space-y-4">
-            <div className="rounded-lg border border-gray-200 p-4 space-y-2 text-sm">
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.name')}</span> {values.name}</p>
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.email')}</span> {values.email}</p>
-              {values.phone && <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.phone')}</span> {values.phone}</p>}
-              {values.companyName && <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.company')}</span> {values.companyName}</p>}
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.projectType')}</span> {projectLabel}</p>
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.service')}</span> {serviceLabel}</p>
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.budget')}</span> {budgetLabel}</p>
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.timeline')}</span> {timelineLabel}</p>
-              <p><span className="font-medium text-gray-900">{t('forms.multiStep.summary.message')}</span> {values.message}</p>
-            </div>
-            <label className="flex items-start gap-3 text-sm text-gray-700 cursor-pointer">
+          <div className="dn-brief__fields">
+            <dl className="dn-brief__summary">
+              <div>
+                <dt>{t('forms.multiStep.summary.name')}</dt>
+                <dd>{values.name}</dd>
+              </div>
+              <div>
+                <dt>{t('forms.multiStep.summary.email')}</dt>
+                <dd>{values.email}</dd>
+              </div>
+              {values.phone && (
+                <div>
+                  <dt>{t('forms.multiStep.summary.phone')}</dt>
+                  <dd>{values.phone}</dd>
+                </div>
+              )}
+              {values.companyName && (
+                <div>
+                  <dt>{t('forms.multiStep.summary.company')}</dt>
+                  <dd>{values.companyName}</dd>
+                </div>
+              )}
+              <div>
+                <dt>{t('forms.multiStep.summary.projectType')}</dt>
+                <dd>{projectLabel}</dd>
+              </div>
+              <div>
+                <dt>{t('forms.multiStep.summary.service')}</dt>
+                <dd>{serviceLabel}</dd>
+              </div>
+              <div>
+                <dt>{t('forms.multiStep.summary.budget')}</dt>
+                <dd>{budgetLabel}</dd>
+              </div>
+              <div>
+                <dt>{t('forms.multiStep.summary.timeline')}</dt>
+                <dd>{timelineLabel}</dd>
+              </div>
+              <div>
+                <dt>{t('forms.multiStep.summary.message')}</dt>
+                <dd>{values.message}</dd>
+              </div>
+            </dl>
+            <label className="dn-brief__consent">
               <input
                 type="checkbox"
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-900 focus:ring-blue-900"
                 aria-invalid={errors.consent ? true : undefined}
                 aria-describedby={errors.consent ? 'consent-error' : undefined}
                 {...register('consent', { required: t('forms.multiStep.errors.consentRequired') })}
@@ -283,15 +304,13 @@ export function MultiStepForm({ source = 'contact-form', pageSource, defaultServ
               <span>
                 {t.rich('forms.multiStep.consent', {
                   link: (chunks) => (
-                    <Link href="/privacy" className="text-blue-900 underline">
-                      {chunks}
-                    </Link>
+                    <Link href="/privacy">{chunks}</Link>
                   ),
                 })}
               </span>
             </label>
             {errors.consent && (
-              <p id="consent-error" className="text-sm text-red-600" role="alert">
+              <p id="consent-error" className="dn-brief__error" role="alert">
                 {errors.consent.message}
               </p>
             )}
@@ -299,12 +318,12 @@ export function MultiStepForm({ source = 'contact-form', pageSource, defaultServ
           </div>
         )}
 
-        <div className="flex justify-between mt-6">
+        <div className="dn-brief__actions">
           {step > 0 ? (
             <Button type="button" variant="ghost" onClick={() => setStep((s) => s - 1)}>
               {t('forms.multiStep.back')}
             </Button>
-          ) : <div />}
+          ) : <span />}
           {step < 2 ? (
             <Button type="button" onClick={nextStep}>{t('forms.multiStep.next')}</Button>
           ) : (
