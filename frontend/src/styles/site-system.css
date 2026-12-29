@@ -259,6 +259,201 @@
   color: var(--muted);
 }
 
+/* Help centre: search and topics on the left, answers on the right. */
+.public-shell--v4 .dn-help {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+  padding-top: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.public-shell--v4 .dn-help__search {
+  position: relative;
+}
+
+.public-shell--v4 .dn-help__search svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.public-shell--v4 .dn-help__search input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 1rem 0 2.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-help__search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.public-shell--v4 .dn-help :is(input, button, summary, a):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.public-shell--v4 .dn-help__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.public-shell--v4 .dn-help__topics button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.public-shell--v4 .dn-help__topics button small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.public-shell--v4 .dn-help__topics button:hover {
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-help__topics button[aria-pressed='true'] {
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-help__topics button[aria-pressed='true'] span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4rem;
+}
+
+.public-shell--v4 .dn-help__group + .dn-help__group {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.public-shell--v4 .dn-help__group h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-help details {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  border-top: 1px solid var(--border-strong);
+}
+
+.public-shell--v4 .dn-help details:last-child {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.public-shell--v4 .dn-help summary {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  cursor: pointer;
+  list-style: none;
+}
+
+.public-shell--v4 .dn-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.public-shell--v4 .dn-help summary:hover {
+  color: var(--secondary);
+}
+
+.public-shell--v4 .dn-help summary svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--secondary);
+  transition: transform 0.2s ease;
+}
+
+.public-shell--v4 .dn-help details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.public-shell--v4 .dn-help details p {
+  max-width: 44rem;
+  margin: 0;
+  padding: 0 2.75rem 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.public-shell--v4 .dn-help__empty {
+  margin: 0;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--border-strong);
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-help__empty a {
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .public-shell--v4 .dn-help {
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.6fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .public-shell--v4 .dn-help__tools {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .public-shell--v4 .dn-help__topics {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-top: 1.25rem;
+  }
+
+  .public-shell--v4 .dn-help__topics button {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-shell--v4 .dn-help summary svg {
+    transition: none;
+  }
+}
+
 /* Guides: type and title, description, then the action. No index numbers. */
 @media (min-width: 900px) {
   .public-shell--v4 .dn-guides .dn-register__row {

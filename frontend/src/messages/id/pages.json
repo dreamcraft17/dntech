@@ -30,12 +30,14 @@
       "briefDuration": "± 3 menit"
     },
     "faq": {
-      "kicker": "Bantuan",
+      "kicker": "Pusat bantuan",
       "title": "Jawaban sebelum Anda memutuskan.",
       "description": "Cari informasi tentang layanan, produk, proses kerja, pricing, dan cara memulai bersama DN Tech.",
       "searchPlaceholder": "Cari FAQ...",
       "searchLabel": "Cari pertanyaan umum",
+      "topicsLabel": "Pilih topik",
       "allCategories": "Semua",
+      "loadFailed": "Pertanyaan gagal dimuat. Coba muat ulang halaman ini.",
       "empty": "Tidak ada FAQ ditemukan.",
       "emptyLink": "Hubungi kami"
     },

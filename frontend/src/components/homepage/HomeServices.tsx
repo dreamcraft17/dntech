@@ -11,7 +11,12 @@ interface HomeServicesProps {
 
 const MAX_SERVICES = 6;
 
-/** Services as running text: the name leads the sentence that explains it. */
+/** CMS descriptions run to several paragraphs; the homepage only needs the opening sentence. */
+export function firstSentence(text: string): string {
+  return text.trim().split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0];
+}
+
+/** A ruled two-column index: service name, then one sentence about it. */
 export function HomeServices({ services, defaults }: HomeServicesProps) {
   const t = useTranslations('home.services');
   const items: HomeServiceCard[] = (services.length > 0 ? services : defaults).slice(0, MAX_SERVICES);
@@ -31,9 +36,10 @@ export function HomeServices({ services, defaults }: HomeServicesProps) {
         <ul className="hm-services__list">
           {items.map((item) => {
             const text = (
-              <div>
-                <h3>{item.name}</h3> <p>{item.description}</p>
-              </div>
+              <>
+                <h3>{item.name}</h3>
+                <p>{firstSentence(item.description)}</p>
+              </>
             );
             return (
               <li key={item.slug || item.name}>

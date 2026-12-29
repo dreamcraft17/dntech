@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { HomeServices } from '@/components/homepage/HomeServices';
+import { HomeServices, firstSentence } from '@/components/homepage/HomeServices';
 import type { Service } from '@/types';
 import type { HomeServiceCard } from '@/lib/homepage-content';
 
@@ -26,6 +26,18 @@ const defaults: HomeServiceCard[] = [
   { name: 'Web App Development', description: 'Dashboard dan web application.' },
   { name: 'Mobile App Development', description: 'Aplikasi iOS & Android.' },
 ];
+
+describe('firstSentence', () => {
+  it('keeps only the opening sentence of a long CMS description', () => {
+    expect(
+      firstSentence('Kami membuat aplikasi Point of Sale (PoS) v2.0 untuk kafe. Sebagai penyedia jasa, kami paham.'),
+    ).toBe('Kami membuat aplikasi Point of Sale (PoS) v2.0 untuk kafe.');
+  });
+
+  it('returns text without a sentence break unchanged', () => {
+    expect(firstSentence(' Dashboard dan portal ')).toBe('Dashboard dan portal');
+  });
+});
 
 describe('HomeServices', () => {
   it('renders services from real API data and links each card to its slug', () => {

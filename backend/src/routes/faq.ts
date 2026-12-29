@@ -14,8 +14,8 @@ router.get(
     if (category) where.category = String(category);
     if (search) {
       where.OR = [
-        { question: { contains: String(search) } },
-        { answer: { contains: String(search) } },
+        { question: { contains: String(search), mode: 'insensitive' } },
+        { answer: { contains: String(search), mode: 'insensitive' } },
       ];
     }
 

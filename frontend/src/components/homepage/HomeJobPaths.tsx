@@ -26,7 +26,7 @@ export function HomeJobPaths() {
         <div className="hm-stage__sources" aria-hidden="true">
           {SOURCES.map((source) => (
             <span key={source} className={`hm-stage__source hm-stage__source--${source}`}>
-              {t(`sources.${source}`)}
+              <span>{t(`sources.${source}`)}</span>
             </span>
           ))}
         </div>

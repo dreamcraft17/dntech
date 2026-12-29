@@ -45,7 +45,7 @@ Plus Jakarta Sans untuk semua teks, termasuk judul. Angka urut memakai `tabular-
 - Semua halaman publik full-bleed dan rata kiri.
 - Gutter bersama: `clamp(1rem, 4vw, 3.5rem)`. Header, halaman, band penutup, dan footer memakai gutter ini.
 - Di atas 1440px, ukuran dasar huruf ikut lebar layar, maksimal 22px (sekitar 1980px). Proporsi tetap seperti di 1440px.
-- Halaman baca (FAQ, privasi, syarat) boleh dibatasi lebar teks, tetapi tetap menempel ke gutter kiri.
+- Halaman baca (privasi, syarat) boleh dibatasi lebar teks, tetapi tetap menempel ke gutter kiri.
 - Halaman katalog memakai lebar penuh di dalam gutter.
 
 ## Bidang
@@ -77,7 +77,7 @@ Judul "Bisnis Makin Tumbuh, Sistem Jangan Ikut Berantakan" digambar langsung: be
 | 1 | Hero | Putih | Judul besar dua baris, teks dan tombol di bawahnya |
 | 2 | Jalur masalah | `--hero` | Benang SVG (`HomeStrands`) yang turun ke tiga kolom tautan |
 | 3 | Produk | Putih, panel warna | Panel selebar layar. Produk unggulan terbuka, panel lain terbuka saat disorot |
-| 4 | Layanan | Sheet | Nama layanan menyambung ke penjelasannya |
+| 4 | Layanan | Sheet | Daftar dua kolom bergaris: nama layanan dan kalimat pertama deskripsinya |
 | 5 | Proses | Navy | Jadwal 12 kolom, satu batang per langkah |
 | 6 | Keunggulan | Putih | Satu alasan seukuran poster, sisanya kecil |
 | 7 | Harga | Sheet | Paket pertama lebar dan navy, lainnya putih |
@@ -95,6 +95,7 @@ Posisi keluar benang di `HomeStrands.tsx` (`RAILS`) harus sama dengan `.hm-path_
 | `/` | Sudah memakai sistem ini |
 | `/services` | Sudah memakai sistem ini |
 | `/blog` | Filter dan daftar artikel sudah memakai sistem ini. Kategori dikelompokkan API ke daftar tetap di `backend/src/utils/blog-category.ts` |
+| `/faq` | Sudah memakai sistem ini. Pencarian dan topik di kiri (`.dn-help`), jawaban di kanan. Topik hanya tampil kalau ada lebih dari satu kategori |
 | `/resources` | Sudah memakai sistem ini. Daftar `.dn-register` tanpa nomor. Filter jenis hanya tampil kalau ada lebih dari satu jenis. Newsletter tetap di bawah daftar |
 | Halaman publik lain | Token, header, footer, gutter, dan band penutup sudah ikut. Isi halaman masih layout lama dan akan diselaraskan berikutnya |
 
