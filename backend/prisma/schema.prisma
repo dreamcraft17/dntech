@@ -549,6 +549,9 @@ model SiteSettings {
   leadMagnetUrl          String?  @map("lead_magnet_url")
   crispWebsiteId         String?  @map("crisp_website_id")
   isMaintenanceMode      Boolean  @default(false) @map("is_maintenance_mode")
+  // Null means the admin has not chosen yet, so the worker still follows
+  // BLOG_AUTOMATION_ENABLED. A boolean is the admin override from /admin/blog.
+  blogAutomationEnabled  Boolean? @map("blog_automation_enabled")
   updatedAt              DateTime @updatedAt @map("updated_at")
 
   logo    Media? @relation("SiteLogo", fields: [logoId], references: [id], onDelete: SetNull)

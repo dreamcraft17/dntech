@@ -16,6 +16,7 @@ import * as users from '../services/AdminUserService';
 import * as analytics from '../services/AdminAnalyticsService';
 import * as leads from '../services/LeadService';
 import { generateBlogCoverImage, generateBlogDraft, generateServiceDraft } from '../services/GeminiContentService';
+import { getBlogAutomationSetting, setBlogAutomationEnabled } from '../services/BlogAutomationSettings';
 
 const router = Router();
 router.use(authenticate);
@@ -142,6 +143,14 @@ router.delete('/portfolio/:id', requireWrite('portfolio'), asyncHandler(async (r
 // --- Blog ---
 router.get('/blog', asyncHandler(async (req, res) => {
   successResponse(res, await content.listBlogPosts(req.query as Record<string, unknown>));
+}));
+
+router.get('/blog/automation', asyncHandler(async (_req, res) => {
+  successResponse(res, await getBlogAutomationSetting());
+}));
+
+router.patch('/blog/automation', requireWrite('blog'), asyncHandler(async (req: AuthRequest, res) => {
+  successResponse(res, await setBlogAutomationEnabled(req.body, req.user!.id, req.ip));
 }));
 
 router.post('/blog/generate', requireWrite('blog'), asyncHandler(async (req: AuthRequest, res) => {
