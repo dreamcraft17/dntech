@@ -5,7 +5,7 @@ import { apiFetch } from '@/lib/api';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea, Select } from '@/components/ui/Input';
 import { Card } from '@/components/ui/Card';
-import { ImageUploadField } from '@/components/admin/ImageUploadField';
+import { ImageUploadField, type ImageProvider } from '@/components/admin/ImageUploadField';
 import { EyeOff, Globe, Plus, Pencil, Trash2, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -152,7 +152,7 @@ export default function AdminCrudPage({
     load();
   }
 
-  async function generateImage(fieldKey: string) {
+  async function generateImage(fieldKey: string, imageProvider: ImageProvider) {
     if (!editing) return;
     setGeneratingImage(true);
     try {
@@ -162,7 +162,7 @@ export default function AdminCrudPage({
           title: editing.title || editing.name || '',
           excerpt: editing.excerpt || '',
           content: editing.content || '',
-          imageProvider: 'openai',
+          imageProvider,
         }),
       });
       setEditing({
@@ -171,7 +171,7 @@ export default function AdminCrudPage({
         [`${fieldKey}Url`]: generated.featuredImageUrl,
       });
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Gagal membuat gambar dengan Gemini');
+      alert(err instanceof Error ? err.message : 'Gagal membuat gambar');
     } finally {
       setGeneratingImage(false);
     }
@@ -266,7 +266,7 @@ export default function AdminCrudPage({
                       [f.key]: media.id,
                       [urlKey]: media.url,
                     })}
-                    onGenerate={f.aiGenerate ? () => generateImage(f.key) : undefined}
+                    onGenerate={f.aiGenerate ? (provider) => generateImage(f.key, provider) : undefined}
                     generating={generatingImage}
                     className="md:col-span-2"
                   />

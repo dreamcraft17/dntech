@@ -4,6 +4,8 @@ import { AppError, slugify } from '../utils/helpers';
 import { createMediaFromBuffer } from './AdminMediaService';
 import { BLOG_CATEGORIES } from '../utils/blog-category';
 
+type ImageProvider = 'openai' | 'gemini';
+
 const generateBlogSchema = z.object({
   topic: z.string().min(3).max(240),
   audience: z.string().max(160).optional(),
@@ -11,14 +13,14 @@ const generateBlogSchema = z.object({
   keywords: z.string().max(300).optional(),
   language: z.string().max(40).optional(),
   generateImage: z.boolean().optional().default(true),
-  imageProvider: z.literal('openai').default('openai'),
+  imageProvider: z.enum(['openai', 'gemini']).default('openai'),
 });
 
 const generateBlogImageSchema = z.object({
   title: z.string().min(3).max(240),
   excerpt: z.string().max(1_000).optional().default(''),
   content: z.string().min(100),
-  imageProvider: z.literal('openai').default('openai'),
+  imageProvider: z.enum(['openai', 'gemini']).default('openai'),
 });
 
 const generateServiceSchema = z.object({
@@ -60,7 +62,7 @@ type OpenAIResponse = {
 };
 
 type OpenAIImageResponse = {
-  data?: Array<{ b64_json?: string; url?: string }>;
+  data?: Array<{ b64_json?: string; url?: string; media_type?: string }>;
   error?: { message?: string };
 };
 
@@ -140,6 +142,24 @@ function openAIModel(apiKey: string) {
 export function openAIImageModel(apiKey: string) {
   return process.env.OPENAI_IMAGE_MODEL?.trim()
     || (openAIBaseUrl(apiKey).includes('openrouter') ? 'openai/gpt-image-2' : 'gpt-image-1');
+}
+
+/**
+ * Model and sizing for a cover image. Gemini goes through OpenRouter's image
+ * endpoint with the same key as GPT, and takes a ratio instead of pixels.
+ */
+export function blogImageRequest(provider: ImageProvider, apiKey: string) {
+  if (provider === 'openai') {
+    return { model: openAIImageModel(apiKey), size: resolveOpenAIImageSize() };
+  }
+  if (!openAIBaseUrl(apiKey).includes('openrouter')) {
+    throw new AppError(503, 'AI_IMAGE_NOT_CONFIGURED', 'Gambar Gemini membutuhkan OpenRouter. Atur OPENAI_BASE_URL dan OPENAI_API_KEY ke OpenRouter.');
+  }
+  return {
+    model: process.env.GEMINI_IMAGE_MODEL?.trim() || 'google/gemini-3.1-flash-image',
+    resolution: '1K',
+    aspect_ratio: '3:2',
+  };
 }
 
 function extractText(response: GeminiResponse) {
@@ -334,7 +354,11 @@ function blogCoverImagePrompt(title: string, excerpt: string, content: string) {
   return `Buat gambar hero editorial landscape (rasio 3:2) untuk artikel blog DN Tech. Judul: ${title}. Ringkasan: ${excerpt}. Konteks isi artikel: ${articleContext}. Gambarkan ide utama artikel, bukan stock image generik laptop atau orang tersenyum. Gaya modern, profesional, hangat, bersih, relevan untuk pemilik bisnis dan tim operasional di Indonesia. Jangan gunakan teks, logo, watermark, wajah orang nyata, atau merek pihak lain.`;
 }
 
-async function generateOpenAIBlogImage(title: string, excerpt: string, content: string, apiKey: string, userId: string) {
+const IMAGE_EXTENSIONS: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
+
+async function requestBlogImage(title: string, excerpt: string, content: string, apiKey: string, userId: string, provider: ImageProvider) {
+  const imageRequest = blogImageRequest(provider, apiKey);
+  const providerName = provider === 'gemini' ? 'Gemini' : 'OpenAI';
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), AI_IMAGE_TIMEOUT_MS);
   let response: Response;
@@ -344,8 +368,7 @@ async function generateOpenAIBlogImage(title: string, excerpt: string, content: 
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: openAIImageModel(apiKey),
-        size: resolveOpenAIImageSize(),
+        ...imageRequest,
         response_format: 'b64_json',
         prompt: blogCoverImagePrompt(title, excerpt, content),
       }),
@@ -359,24 +382,25 @@ async function generateOpenAIBlogImage(title: string, excerpt: string, content: 
     clearTimeout(timeout);
   }
   const result = await response.json() as OpenAIImageResponse;
-  if (!response.ok) throw new AppError(502, 'AI_IMAGE_REQUEST_FAILED', result.error?.message || 'OpenAI gagal membuat gambar');
+  if (!response.ok) throw new AppError(502, 'AI_IMAGE_REQUEST_FAILED', result.error?.message || `${providerName} gagal membuat gambar`);
   const image = result.data?.[0];
-  if (!image?.b64_json) throw new AppError(502, 'AI_IMAGE_EMPTY_RESPONSE', 'OpenAI tidak mengembalikan gambar base64');
+  if (!image?.b64_json) throw new AppError(502, 'AI_IMAGE_EMPTY_RESPONSE', `${providerName} tidak mengembalikan gambar base64`);
+  const mimeType = image.media_type && IMAGE_EXTENSIONS[image.media_type] ? image.media_type : 'image/png';
 
   return createMediaFromBuffer(
     Buffer.from(image.b64_json, 'base64'),
-    'image/png',
-    `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'blog-cover'}.png`,
+    mimeType,
+    `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'blog-cover'}.${IMAGE_EXTENSIONS[mimeType]}`,
     userId,
   );
 }
 
-async function generateBlogImage(title: string, excerpt: string, content: string, userId: string) {
+async function generateBlogImage(title: string, excerpt: string, content: string, userId: string, provider: ImageProvider) {
   const openAI = openAIKey();
   if (!openAI) {
     throw new AppError(503, 'AI_IMAGE_NOT_CONFIGURED', 'OPENAI_API_KEY belum dikonfigurasi untuk cover blog');
   }
-  return { media: await generateOpenAIBlogImage(title, excerpt, content, openAI, userId), provider: 'openai' as const };
+  return { media: await requestBlogImage(title, excerpt, content, openAI, userId, provider), provider };
 }
 
 export async function generateBlogDraft(input: unknown, userId: string) {
@@ -448,10 +472,10 @@ Aturan:
   }
 
   let featuredImage = null;
-  let imageProvider: 'openai' | null = null;
+  let imageProvider: ImageProvider | null = null;
   if (data.generateImage) {
     try {
-      const generatedImage = await generateBlogImage(draft.title, draft.excerpt, draft.content, userId);
+      const generatedImage = await generateBlogImage(draft.title, draft.excerpt, draft.content, userId, data.imageProvider);
       featuredImage = generatedImage.media;
       imageProvider = generatedImage.provider;
     } catch (error) {
@@ -471,7 +495,7 @@ Aturan:
 
 export async function generateBlogCoverImage(input: unknown, userId: string) {
   const data = generateBlogImageSchema.parse(input);
-  const generatedImage = await generateBlogImage(data.title, data.excerpt, data.content, userId);
+  const generatedImage = await generateBlogImage(data.title, data.excerpt, data.content, userId, data.imageProvider);
 
   return {
     featuredImageId: generatedImage.media.id,
