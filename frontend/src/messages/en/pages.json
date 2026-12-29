@@ -72,13 +72,17 @@
       "emptyContact": "Contact Us"
     },
     "resources": {
-      "kicker": "Resources",
+      "kicker": "Guides",
       "title": "Guides you can put to work today",
       "description": "Practical guides and insights to support your digital transformation.",
+      "filterAria": "Filter guides",
+      "allTypes": "All",
       "download": "Download",
-      "requestAccess": "Request Access",
-      "empty": "No resources are available yet. Get in touch and we'll point you in the right direction.",
-      "emptyAction": "Contact Us"
+      "downloadAria": "Download {title}",
+      "requestAccess": "Request access",
+      "requestAria": "Request access to {title}",
+      "empty": "No guides are available yet.",
+      "emptyAction": "Contact us"
     },
     "quiz": {
       "kicker": "Solution finder",

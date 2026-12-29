@@ -454,6 +454,26 @@
   }
 }
 
+/* Guides: type and title, description, then the action. No index numbers. */
+@media (min-width: 900px) {
+  .public-shell--v4 .dn-guides .dn-register__row {
+    grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1fr) auto;
+  }
+}
+
+.public-shell--v4 .dn-guides a.dn-register__go:hover,
+.public-shell--v4 .dn-guides a.dn-register__go:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.public-shell--v4 .dn-guides__news {
+  max-width: 28rem;
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Closing band sits flush under the catalog, full bleed, same gutter as the footer. */
 .public-shell--v4 .dn-catalog .dn-convert-band {
   margin-top: 0;
