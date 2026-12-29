@@ -5,7 +5,7 @@ export default async function NotFound() {
   const t = await getTranslations('layout.notFound');
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--background,#f0ebe3)] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--background,#f4f7fb)] px-4">
       <div className="text-center">
         <p className="dn-kicker justify-center text-[var(--secondary)]">DN Tech</p>
         <h1 className="dn-display mt-3 text-6xl">404</h1>

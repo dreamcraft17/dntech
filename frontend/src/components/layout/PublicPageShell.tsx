@@ -15,16 +15,16 @@ export function PublicPageShell({
   children,
   width = '7xl',
   className,
-  centered,
 }: {
   children: ReactNode;
   width?: ShellWidth;
   className?: string;
+  /** Kept so existing pages compile. Public pages stay left-aligned. */
   centered?: boolean;
 }) {
   return (
-    <div className={cn('dn-page saas-page', centered && 'text-center', className)}>
-      <div className={cn('dn-page__inner mx-auto', widthMap[width])}>{children}</div>
+    <div className={cn('dn-page saas-page', className)}>
+      <div className={cn('dn-page__inner', widthMap[width])}>{children}</div>
     </div>
   );
 }
