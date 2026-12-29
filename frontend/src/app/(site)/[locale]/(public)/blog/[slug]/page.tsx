@@ -215,16 +215,6 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
 
         <div className="dn-article__read">
           <div className="dn-article__main">
-            {articleContent.headings.length >= 2 && (
-              <aside className="dn-article__toc" aria-label={t('blog.detail.tocAria')}>
-                <p>{t('blog.detail.tocTitle')}</p>
-                <nav>
-                  {articleContent.headings.map((heading) => (
-                    <a key={heading.id} href={`#${heading.id}`}>{heading.label}</a>
-                  ))}
-                </nav>
-              </aside>
-            )}
             <div
               className="dn-article__body"
               itemProp="articleBody"
@@ -232,37 +222,52 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
             />
           </div>
 
-          {(internalLinks.length > 0 || (post.relatedPosts && post.relatedPosts.length > 0)) && (
-            <aside className="dn-article__rail">
-              {post.relatedPosts && post.relatedPosts.length > 0 && (
-                <section aria-labelledby="related-articles">
-                  <h2 id="related-articles">{t('common.relatedArticles')}</h2>
-                  <ul>
-                    {post.relatedPosts.map((related) => (
-                      <li key={related.id}>
-                        <Link href={`/blog/${related.slug}`}>
-                          {related.category && <span>{related.category}</span>}
-                          <strong>{related.title}</strong>
-                        </Link>
-                      </li>
+          {(articleContent.headings.length >= 2 || internalLinks.length > 0 || (post.relatedPosts && post.relatedPosts.length > 0)) && (
+            <div className="dn-article__side">
+              {articleContent.headings.length >= 2 && (
+                <aside className="dn-article__toc" aria-label={t('blog.detail.tocAria')}>
+                  <p>{t('blog.detail.tocTitle')}</p>
+                  <nav>
+                    {articleContent.headings.map((heading) => (
+                      <a key={heading.id} href={`#${heading.id}`}>{heading.label}</a>
                     ))}
-                  </ul>
-                </section>
+                  </nav>
+                </aside>
               )}
 
-              {internalLinks.length > 0 && (
-                <nav aria-label={t('blog.detail.exploreTitle')}>
-                  <h2>{t('blog.detail.exploreTitle')}</h2>
-                  <ul>
-                    {internalLinks.map((link) => (
-                      <li key={link.href}>
-                        <Link href={link.href}>{link.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+              {(internalLinks.length > 0 || (post.relatedPosts && post.relatedPosts.length > 0)) && (
+                <aside className="dn-article__rail">
+                  {post.relatedPosts && post.relatedPosts.length > 0 && (
+                    <section aria-labelledby="related-articles">
+                      <h2 id="related-articles">{t('common.relatedArticles')}</h2>
+                      <ul>
+                        {post.relatedPosts.map((related) => (
+                          <li key={related.id}>
+                            <Link href={`/blog/${related.slug}`}>
+                              {related.category && <span>{related.category}</span>}
+                              <strong>{related.title}</strong>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {internalLinks.length > 0 && (
+                    <nav aria-label={t('blog.detail.exploreTitle')}>
+                      <h2>{t('blog.detail.exploreTitle')}</h2>
+                      <ul>
+                        {internalLinks.map((link) => (
+                          <li key={link.href}>
+                            <Link href={link.href}>{link.label}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+                  )}
+                </aside>
               )}
-            </aside>
+            </div>
           )}
         </div>
 
