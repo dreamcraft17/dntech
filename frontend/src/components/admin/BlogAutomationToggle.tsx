@@ -17,7 +17,7 @@ export function BlogAutomationToggle() {
   useEffect(() => {
     apiFetch<AutomationState>('/admin/blog/automation')
       .then(setState)
-      .catch(() => setError('Status blog otomatis gagal dimuat.'));
+      .catch((err) => setError(err instanceof Error ? err.message : 'Status blog otomatis gagal dimuat.'));
   }, []);
 
   async function toggle() {
@@ -30,8 +30,8 @@ export function BlogAutomationToggle() {
         body: JSON.stringify({ enabled: !state.enabled }),
       });
       setState(next);
-    } catch {
-      setError('Gagal mengubah blog otomatis.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal mengubah blog otomatis.');
     } finally {
       setBusy(false);
     }
