@@ -176,106 +176,95 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
             </p>
           )}
 
-          <p className="dn-article__meta">
-            {post.category && (
-              <Link href={`/blog?category=${encodeURIComponent(post.category)}`}>{post.category}</Link>
-            )}
-            <span>{t('common.readTime', { minutes: readMin })}</span>
-          </p>
-          <h1 className="dn-display" itemProp="headline">{post.title}</h1>
-          {post.excerpt && <p className="dn-lead" itemProp="description">{post.excerpt}</p>}
-          <p className="dn-article__byline">
-            {post.publishedAt && (
-              <time itemProp="datePublished" dateTime={post.publishedAt}>
-                {format.dateTime(new Date(post.publishedAt), { year: 'numeric', month: 'long', day: 'numeric' })}
-              </time>
-            )}
-            {post.author && <span itemProp="author">{t('blog.detail.byAuthor', { name: post.author.name })}</span>}
-          </p>
+          <div className={post.featuredImage?.url ? 'dn-article__head dn-article__head--media' : 'dn-article__head'}>
+            <div>
+              <p className="dn-article__meta">
+                {post.category && (
+                  <Link href={`/blog?category=${encodeURIComponent(post.category)}`}>{post.category}</Link>
+                )}
+                <span>{t('common.readTime', { minutes: readMin })}</span>
+              </p>
+              <h1 className="dn-display" itemProp="headline">{post.title}</h1>
+              {post.excerpt && <p className="dn-lead" itemProp="description">{post.excerpt}</p>}
+              <p className="dn-article__byline">
+                {post.publishedAt && (
+                  <time itemProp="datePublished" dateTime={post.publishedAt}>
+                    {format.dateTime(new Date(post.publishedAt), { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </time>
+                )}
+                {post.author && <span itemProp="author">{t('blog.detail.byAuthor', { name: post.author.name })}</span>}
+              </p>
+            </div>
 
-          {post.featuredImage?.url && (
-            <figure className="dn-article__media">
-              <Image
-                src={getUploadUrl(post.featuredImage.url)}
-                alt={post.featuredImage.altText || post.title}
-                width={1536}
-                height={1024}
-                quality={85}
-                priority
-                sizes="(min-width: 900px) 60vw, 100vw"
-                itemProp="image"
-              />
-            </figure>
-          )}
+            {post.featuredImage?.url && (
+              <figure className="dn-article__media">
+                <Image
+                  src={getUploadUrl(post.featuredImage.url)}
+                  alt={post.featuredImage.altText || post.title}
+                  width={1536}
+                  height={1024}
+                  quality={85}
+                  priority
+                  sizes="(min-width: 900px) 40vw, 100vw"
+                  itemProp="image"
+                />
+              </figure>
+            )}
+          </div>
         </header>
 
         <div className="dn-article__read">
-          {articleContent.headings.length >= 2 && (
-            <aside className="dn-article__toc" aria-label={t('blog.detail.tocAria')}>
-              <p>{t('blog.detail.tocTitle')}</p>
-              <nav>
-                {articleContent.headings.map((heading) => (
-                  <a key={heading.id} href={`#${heading.id}`}>{heading.label}</a>
-                ))}
-              </nav>
+          <div className="dn-article__main">
+            {articleContent.headings.length >= 2 && (
+              <aside className="dn-article__toc" aria-label={t('blog.detail.tocAria')}>
+                <p>{t('blog.detail.tocTitle')}</p>
+                <nav>
+                  {articleContent.headings.map((heading) => (
+                    <a key={heading.id} href={`#${heading.id}`}>{heading.label}</a>
+                  ))}
+                </nav>
+              </aside>
+            )}
+            <div
+              className="dn-article__body"
+              itemProp="articleBody"
+              dangerouslySetInnerHTML={{ __html: articleContent.html }}
+            />
+          </div>
+
+          {(internalLinks.length > 0 || (post.relatedPosts && post.relatedPosts.length > 0)) && (
+            <aside className="dn-article__rail">
+              {post.relatedPosts && post.relatedPosts.length > 0 && (
+                <section aria-labelledby="related-articles">
+                  <h2 id="related-articles">{t('common.relatedArticles')}</h2>
+                  <ul>
+                    {post.relatedPosts.map((related) => (
+                      <li key={related.id}>
+                        <Link href={`/blog/${related.slug}`}>
+                          {related.category && <span>{related.category}</span>}
+                          <strong>{related.title}</strong>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {internalLinks.length > 0 && (
+                <nav aria-label={t('blog.detail.exploreTitle')}>
+                  <h2>{t('blog.detail.exploreTitle')}</h2>
+                  <ul>
+                    {internalLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </aside>
           )}
-          <div
-            className="dn-article__body"
-            itemProp="articleBody"
-            dangerouslySetInnerHTML={{ __html: articleContent.html }}
-          />
         </div>
-
-        {(internalLinks.length > 0 || (post.relatedPosts && post.relatedPosts.length > 0)) && (
-          <div className="dn-article__more">
-            {internalLinks.length > 0 && (
-              <nav className="dn-article__links" aria-label={t('blog.detail.exploreTitle')}>
-                <h2>{t('blog.detail.exploreTitle')}</h2>
-                <p>{t('blog.detail.exploreDescription')}</p>
-                <ul>
-                  {internalLinks.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href}>{link.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-
-            {post.relatedPosts && post.relatedPosts.length > 0 && (
-              <section aria-labelledby="related-articles">
-                <h2 id="related-articles">{t('common.relatedArticles')}</h2>
-                <ul className="dn-posts">
-                  {post.relatedPosts.map((related) => (
-                    <li key={related.id}>
-                      <Link href={`/blog/${related.slug}`} className="dn-posts__row">
-                        <div className="dn-posts__media">
-                          {related.featuredImage?.url ? (
-                            <Image
-                              src={getUploadUrl(related.featuredImage.url)}
-                              alt={related.featuredImage.altText || related.title}
-                              fill
-                              sizes="(min-width: 640px) 12rem, 6rem"
-                            />
-                          ) : (
-                            <Image src="/apple-icon.png" alt="" width={32} height={32} aria-hidden="true" className="dn-posts__mark" />
-                          )}
-                        </div>
-                        <div>
-                          {related.category && (
-                            <p className="dn-posts__meta"><strong>{related.category}</strong></p>
-                          )}
-                          <h3>{related.title}</h3>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-        )}
 
         <section className="dn-convert-band" aria-labelledby="article-cta-title">
           <div className="dn-convert-band__inner">
