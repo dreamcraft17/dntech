@@ -10,6 +10,8 @@
   overflow-x: clip;
   background: var(--surface);
   color: var(--foreground);
+  /* body is fixed at 16px; rem keeps inherited text in step with the root scaling above 1440px. */
+  font-size: 1rem;
 }
 
 .hm :is(h1, h2, h3, p, ul, ol) {
@@ -178,49 +180,48 @@
 }
 
 @media (min-width: 1024px) {
+  /* 3:2 puts the subtitle on the fourth source column below. */
   .hm-stage__head {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 0;
+    align-items: baseline;
   }
 }
 
+/* Five equal columns. HomeStrands starts its strands at the same fifths. */
 .hm-stage__sources {
-  position: relative;
-  height: 1.75rem;
-  font-size: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--accent);
 }
 
-/* Each label sits on the start of one strand in HomeStrands (x / 1200). */
 .hm-stage__source {
-  position: absolute;
-  bottom: 0.35rem;
-  left: var(--x);
+  position: relative;
+  padding-bottom: 0.75rem;
   white-space: nowrap;
 }
 
-.hm-stage__source::before {
+.hm-stage__source::after {
   content: '';
   position: absolute;
-  bottom: -0.35rem;
+  bottom: 0;
   left: 0;
   width: 0.4rem;
   height: 0.4rem;
   background: currentColor;
-  transform: translate(-50%, 50%);
 }
 
-.hm-stage__source--spreadsheet { --x: 3.333%; }
-.hm-stage__source--chat { --x: 20.833%; }
-.hm-stage__source--receipts { --x: 50.833%; }
-.hm-stage__source--attendance { --x: 73.333%; }
-.hm-stage__source--legacy { --x: 88.333%; }
+/* No room for five labels: name every other source, keep every dot. */
+@media (max-width: 639px) {
+  .hm-stage__sources {
+    font-size: 0.75rem;
+  }
 
-@media (max-width: 767px) {
-  .hm-stage__source--chat,
-  .hm-stage__source--legacy {
-    display: none;
+  .hm-stage__source:nth-child(even) span {
+    visibility: hidden;
   }
 }
 
@@ -502,7 +503,7 @@
   }
 }
 
-/* —— Services: names that run into their own explanation —— */
+/* —— Services: ruled two-column index —— */
 .hm-services {
   padding-block: var(--hm-band);
   background: var(--background);
@@ -528,29 +529,36 @@
 
 .hm-services__list {
   display: grid;
-  gap: 2rem 3rem;
+  gap: 0 3rem;
+}
+
+.hm-services__list li {
+  border-top: 1px solid var(--border-strong);
 }
 
 .hm-service {
-  display: -webkit-box;
-  overflow: hidden;
+  display: block;
+  height: 100%;
+  padding-block: 1.35rem 1.75rem;
   color: var(--muted);
-  font-size: clamp(1.125rem, 1.5vw, 1.35rem);
-  letter-spacing: -0.012em;
-  line-height: 1.45;
   text-decoration: none;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 7;
-}
-
-.hm-service :is(h3, p) {
-  display: inline;
 }
 
 .hm-service h3 {
-  font-size: inherit;
+  font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--primary);
+}
+
+.hm-service p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
 }
 
 a.hm-service:hover h3 {
@@ -562,7 +570,6 @@ a.hm-service:hover h3 {
 @media (min-width: 700px) {
   .hm-services__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2.75rem;
   }
 }
 

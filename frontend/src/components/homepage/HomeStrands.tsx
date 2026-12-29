@@ -2,6 +2,7 @@
  * The homepage's signature drawing: nine loose strands tangle, then leave as
  * three straight bundles. Each bundle lands on one column of HomeJobPaths, so
  * the exits must stay at 0, 1/3 and 2/3 of the width (see `.hm-path__rails`).
+ * Every strand starts at one of five labelled sources, spaced a fifth apart.
  */
 
 type Point = readonly [x: number, y: number];
@@ -9,6 +10,13 @@ type Point = readonly [x: number, y: number];
 const WIDTH = 1200;
 const HEIGHT = 320;
 const EXIT_Y = 262;
+
+/** Starting points: the centre of each source's dot in `.hm-stage__source`. */
+const SPREADSHEET: Point = [3, 0];
+const CHAT: Point = [243, 0];
+const RECEIPTS: Point = [483, 0];
+const ATTENDANCE: Point = [723, 0];
+const LEGACY: Point = [963, 0];
 
 /** Rail offsets inside a 400-unit column: 1.5%, 4% and 6.5% in homepage.css. */
 const RAILS = [6, 16, 26] as const;
@@ -18,27 +26,27 @@ const BUNDLES: { key: 'build' | 'workflow' | 'evaluate'; column: number; strands
     key: 'build',
     column: 0,
     strands: [
-      [[1060, 0], [820, 60], [560, 190], [430, 90], [640, 50], [690, 160], [330, 185]],
-      [[610, 0], [760, 90], [900, 170], [1010, 80], [800, 40], [470, 140], [170, 170]],
-      [[250, 0], [380, 60], [620, 110], [560, 200], [400, 150], [520, 70], [240, 120]],
+      [LEGACY, [820, 60], [560, 190], [430, 90], [640, 50], [690, 160], [330, 185]],
+      [RECEIPTS, [760, 90], [900, 170], [1010, 80], [800, 40], [470, 140], [170, 170]],
+      [CHAT, [380, 60], [620, 110], [560, 200], [400, 150], [520, 70], [240, 120]],
     ],
   },
   {
     key: 'workflow',
     column: 400,
     strands: [
-      [[40, 0], [210, 70], [520, 60], [780, 150], [700, 210], [540, 130], [600, 60], [440, 175]],
-      [[880, 0], [700, 50], [450, 110], [300, 190], [240, 90], [480, 80], [560, 175]],
-      [[1160, 0], [1040, 120], [760, 190], [620, 80], [860, 70], [800, 180], [520, 190]],
+      [SPREADSHEET, [210, 70], [520, 60], [780, 150], [700, 210], [540, 130], [600, 60], [440, 175]],
+      [ATTENDANCE, [700, 50], [450, 110], [300, 190], [240, 90], [480, 80], [560, 175]],
+      [LEGACY, [1040, 120], [760, 190], [620, 80], [860, 70], [800, 180], [520, 190]],
     ],
   },
   {
     key: 'evaluate',
     column: 800,
     strands: [
-      [[140, 0], [330, 140], [640, 170], [910, 90], [980, 180], [760, 200], [700, 100], [800, 160]],
-      [[430, 0], [320, 50], [270, 150], [560, 195], [880, 120], [1050, 60], [990, 190]],
-      [[740, 0], [980, 50], [1090, 150], [900, 200], [690, 120], [820, 60], [930, 170]],
+      [SPREADSHEET, [330, 140], [640, 170], [910, 90], [980, 180], [760, 200], [700, 100], [800, 160]],
+      [RECEIPTS, [320, 50], [270, 150], [560, 195], [880, 120], [1050, 60], [990, 190]],
+      [ATTENDANCE, [980, 50], [1090, 150], [900, 200], [690, 120], [820, 60], [930, 170]],
     ],
   },
 ];
