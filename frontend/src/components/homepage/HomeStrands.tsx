@@ -85,7 +85,6 @@ export function HomeStrands() {
           {paths.map((d) => (
             <path key={d} d={d} />
           ))}
-          <path className="hm-strands__pulse" d={paths[1]} />
         </g>
       ))}
     </svg>

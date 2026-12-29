@@ -84,6 +84,8 @@ Judul "Bisnis Makin Tumbuh, Sistem Jangan Ikut Berantakan" digambar langsung: be
 | 8 | FAQ | Putih | Dua kolom yang membuka sendiri-sendiri |
 | 9 | Kontak | Navy | Judul besar dan satu bar kanal kontak |
 
+Gerak masuk hanya satu: benang tergambar sekali dari atas ke bawah. Animasi lain hanya untuk hover, fokus, dan buka-tutup. Panel produk melebar hanya di perangkat dengan hover. Di layar sentuh semuanya bertumpuk dan terbuka.
+
 Posisi keluar benang di `HomeStrands.tsx` (`RAILS`) harus sama dengan `.hm-path__rails` di `homepage.css`.
 
 ## Status halaman

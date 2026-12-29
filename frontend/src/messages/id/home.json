@@ -6,7 +6,6 @@
     "jobPaths": {
       "title": "Anda sedang mencoba menyelesaikan yang mana?",
       "subtitle": "Tidak perlu memilih layanan dari daftar panjang. Pilih konteks yang paling dekat dengan situasi Anda.",
-      "cta": "Lihat jalurnya",
       "sources": {
         "spreadsheet": "Spreadsheet",
         "chat": "Chat WhatsApp",
@@ -15,19 +14,19 @@
         "legacy": "Aplikasi lama"
       },
       "build": {
-        "label": "Bangun produk",
         "title": "Punya MVP atau fitur penting yang harus jalan?",
-        "description": "Mulai dari scope, trade-off, dan milestone yang bisa dibicarakan dengan jelas."
+        "description": "Mulai dari scope, trade-off, dan milestone yang bisa dibicarakan dengan jelas.",
+        "cta": "Lihat layanan kami"
       },
       "workflow": {
-        "label": "Rapikan workflow",
         "title": "Sistem dan proses kerja masih terpisah-pisah?",
-        "description": "Petakan alur, approval, dan integrasi sebelum memutuskan apa yang perlu dibangun."
+        "description": "Petakan alur, approval, dan integrasi sebelum memutuskan apa yang perlu dibangun.",
+        "cta": "Ceritakan alur kerja Anda"
       },
       "evaluate": {
-        "label": "Evaluasi produk",
-        "title": "Butuh software yang sudah punya bentuk nyata?",
-        "description": "Lihat produk first-party DN Tech, status rilis, fitur, dan cara kerjanya."
+        "title": "Cari software yang sudah ada, tanpa bangun dari nol?",
+        "description": "Lihat produk buatan DN Tech: fitur, cara kerja, dan status rilisnya.",
+        "cta": "Lihat produk kami"
       }
     },
     "products": {
@@ -40,33 +39,32 @@
       "viewAll": "Lihat seluruh layanan"
     },
     "process": {
-      "title": "Gimana Cara Kerjanya?",
-      "subtitle": "Proses kerja yang jelas — dari konsultasi awal hingga launch & support",
+      "title": "Dari obrolan pertama sampai sistemnya dipakai tim Anda",
+      "subtitle": "Biaya dan durasi tertulis di proposal, progres dikirim tiap minggu, dan Anda yang memberi lampu hijau sebelum go live.",
       "stepLabel": "Langkah {step}"
     },
     "advantages": {
-      "title": "Kenapa Pilih DN Tech?",
-      "leadLabel": "Alasan utama"
+      "title": "Yang bisa Anda pegang dari kami"
     },
     "faq": {
-      "title": "Pertanyaan yang Sering Ditanyakan",
+      "title": "Yang biasa ditanyakan sebelum mulai",
       "moreQuestions": "Masih ada pertanyaan?",
       "allFaqLink": "Lihat semua FAQ",
       "or": "atau",
       "contactLink": "hubungi kami"
     },
     "pricing": {
-      "title": "Paket Layanan Kami",
-      "subtitle": "Harga transparan — detail akurat setelah diskusi scope di konsultasi gratis",
+      "title": "Bayar per\u00a0proyek, per\u00a0jam, atau\u00a0per\u00a0bulan",
+      "subtitle": "Angka pastinya kami tulis di proposal setelah scope dibahas di konsultasi gratis.",
       "scopeNote": "Paket Custom Project (1–4 bulan) untuk scope sudah terkunci (mis. landing, satu modul, integrasi). MVP multi-modul biasanya 3–6 bulan — penjelasan di FAQ timeline.",
       "timeline": "Timeline: {value}",
-      "cta": "Konsultasi untuk Quote Akurat"
+      "cta": "Minta penawaran harga"
     },
     "contactCta": {
       "title": "Bahas workflow yang ingin Anda perbaiki",
       "body": "Ceritakan masalah, target, dan sistem yang sudah dipakai. Kami bantu memetakan opsi, scope, timeline, dan budget tanpa sales pitch panjang.",
-      "schedule": "Schedule Konsultasi",
-      "discussScope": "Bahas Scope Anda",
+      "schedule": "Jadwalkan konsultasi",
+      "discussScope": "Bahas scope Anda",
       "kicker": "Konsultasi pertama 30 menit, gratis",
       "channelsLabel": "Kontak langsung",
       "emailLabel": "Email",
@@ -105,11 +103,11 @@
       "heroTitle": "Bisnis Makin Tumbuh, Sistem Jangan Ikut Berantakan",
       "heroSubtitle": "DN Tech.id",
       "heroBadges": ["Website & Company Profile", "Aplikasi Custom", "Integrasi Sistem"],
-      "heroSupporting": "DN Tech adalah software house Indonesia: custom software (website, web app, mobile, integrasi sistem) dan produk SaaS first-party yang kami bangun sendiri. Kami bantu bisnis merapikan operasional lewat software — dengan scope, harga, dan timeline yang disepakati sebelum development.",
+      "heroSupporting": "DN Tech membangun website, aplikasi, dan integrasi sistem untuk merapikan operasional bisnis, plus produk SaaS buatan sendiri. Scope, harga, dan timeline disepakati sebelum development dimulai.",
       "heroPrimaryCta": { "label": "Konsultasi Gratis — 30 Menit", "href": "/contact" },
       "heroSecondaryCta": { "label": "Lihat Produk", "href": "/products" },
-      "productsTitle": "Produk yang Membuktikan Cara Kami Bekerja",
-      "productsSubtitle": "Produk first-party — dnPeople (HRIS), dnCore (ERP), dnShop Finance (seller Shopee + pembukuan), dnFinance (cloud accounting SME) — dibangun dari workflow nyata. Nama resmi, status rilis, fitur, dan harga ada di halaman masing-masing produk.",
+      "productsTitle": "Software yang kami bangun sendiri",
+      "productsSubtitle": "HRIS, ERP, operasional toko online, dan pembukuan. Fitur, harga, dan status rilisnya ada di halaman tiap produk.",
       "services": [
         {
           "name": "Website & Company Profile",
@@ -216,7 +214,7 @@
       "pricing": [
         {
           "name": "Custom Project",
-          "price": "Tergantung Scope",
+          "price": "Mulai Rp 25 juta",
           "timeline": "1–4 bulan · scope terdefinisi (bukan full MVP)",
           "included": ["Design", "Development", "Testing", "30 hari support pasca-launch"]
         },

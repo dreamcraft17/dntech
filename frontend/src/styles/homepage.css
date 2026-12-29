@@ -47,7 +47,7 @@
 
 .hm-head h2,
 .hm-services__head h2 {
-  max-width: 17ch;
+  max-width: 22ch;
   font-size: clamp(2rem, 4.1vw, 3.6rem);
   line-height: 1.04;
 }
@@ -243,13 +243,16 @@
   transition: stroke 0.2s ease;
 }
 
-.hm-strands__bundle--build { --strand: #ffffff; }
-.hm-strands__bundle--workflow { --strand: #93c5fd; }
-.hm-strands__bundle--evaluate { --strand: rgb(147 197 253 / 0.5); }
+.hm-strands__bundle--build,
+.hm-path--build { --strand: #fff; }
+.hm-strands__bundle--workflow,
+.hm-path--workflow { --strand: var(--accent); }
+.hm-strands__bundle--evaluate,
+.hm-path--evaluate { --strand: color-mix(in srgb, var(--accent) 50%, transparent); }
 
 /* Pointing at an exit traces its bundle back through the tangle. */
 .hm-stage:has(.hm-path__link:is(:hover, :focus-visible)) .hm-strands__bundle {
-  stroke: rgb(147 197 253 / 0.2);
+  stroke: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .hm-stage:has(.hm-path--build .hm-path__link:is(:hover, :focus-visible)) .hm-strands__bundle--build,
@@ -258,21 +261,10 @@
   stroke: #fff;
 }
 
-.hm-strands .hm-strands__pulse {
-  stroke: #fff;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 0 520;
-  animation: hm-pulse 7s linear infinite;
-}
-
+/* The page's only entrance motion: the tangle draws downwards once and resolves into the exits. */
 @keyframes hm-pour {
   from { clip-path: inset(-1% -1% 100% -1%); }
   to { clip-path: inset(-1%); }
-}
-
-@keyframes hm-pulse {
-  to { stroke-dashoffset: -520; }
 }
 
 .hm-path {
@@ -294,14 +286,7 @@
   text-decoration: none;
 }
 
-.hm-path__label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
 .hm-path h3 {
-  margin-top: 0.4rem;
   max-width: 20ch;
   font-size: clamp(1.25rem, 1.75vw, 1.6rem);
   font-weight: 700;
@@ -367,10 +352,6 @@
   .hm-path__rails i:nth-child(2) { left: 4%; }
   .hm-path__rails i:nth-child(3) { left: 6.5%; }
 
-  .hm-path--build { --strand: #ffffff; }
-  .hm-path--workflow { --strand: #93c5fd; }
-  .hm-path--evaluate { --strand: rgb(147 197 253 / 0.5); }
-
   .hm-path:has(.hm-path__link:is(:hover, :focus-visible)) {
     --strand: #fff;
   }
@@ -409,10 +390,6 @@
 
 .hm .hm-panel:is(:nth-child(3), :nth-child(5)) .hm-panel__link:focus-visible {
   outline-color: var(--ink);
-}
-
-.hm-panel__mark {
-  display: none;
 }
 
 .hm-panel__name p {
@@ -473,13 +450,15 @@
   font-weight: 700;
 }
 
-@media (min-width: 1024px) {
+/* Only where a pointer can open the panels. Touch screens keep the stacked, fully open list. */
+@media (min-width: 1024px) and (hover: hover) {
   .hm-panels {
     display: flex;
-    height: clamp(25rem, 40vw, 34rem);
+    min-height: clamp(21rem, 29vw, 25rem);
   }
 
   .hm-panel {
+    display: flex;
     flex: 1 1 0;
     min-width: 0;
     overflow: hidden;
@@ -487,7 +466,9 @@
   }
 
   .hm-panel__link {
-    position: relative;
+    flex: 1 1 0;
+    height: auto;
+    min-width: 0;
     padding: 1.75rem 1.5rem;
   }
 
@@ -499,24 +480,11 @@
     padding-left: var(--gutter);
   }
 
-  .hm-panel__mark {
-    display: block;
-    font-size: clamp(4rem, 6.4vw, 5.75rem);
-    font-weight: 800;
-    letter-spacing: -0.08em;
-    line-height: 0.85;
-    opacity: 0.22;
-  }
-
-  .hm-panel__name {
-    order: 3;
-  }
-
   .hm-panel__detail {
-    order: 2;
     /* Fixed measure: the text is uncovered as the panel widens instead of reflowing. */
     width: clamp(22rem, 33vw, 30rem);
-    margin-block: auto 1.75rem;
+    margin-top: auto;
+    padding-top: 2rem;
     opacity: 0;
     transition: opacity 0.2s ease;
   }
@@ -685,13 +653,6 @@ a.hm-service:hover h3 {
     grid-column: var(--bar) / span 3;
     grid-row: 1;
     min-height: 4.25rem;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.7s var(--hm-ease);
-    transition-delay: calc(var(--row) * 0.12s);
-  }
-
-  .hm-chart.is-visible .hm-chart__bar {
-    clip-path: inset(0);
   }
 
   .hm-chart__note {
@@ -706,23 +667,9 @@ a.hm-service:hover h3 {
   padding-block: var(--hm-band);
 }
 
-.hm-why__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-}
-
-.hm-why__top h2 {
+.hm-why h2 {
   font-size: clamp(1.35rem, 2vw, 1.75rem);
   letter-spacing: -0.02em;
-}
-
-.hm-why__top p {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--secondary);
 }
 
 .hm-why__lead {
@@ -819,15 +766,8 @@ a.hm-service:hover h3 {
 }
 
 .hm-plan li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-}
-
-.hm-plan li svg {
-  flex-shrink: 0;
-  color: var(--secondary);
-  transform: translateY(0.15rem);
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
 }
 
 .hm-plan:first-child {
@@ -848,8 +788,8 @@ a.hm-service:hover h3 {
   color: var(--on-primary-muted);
 }
 
-.hm-plan:first-child li svg {
-  color: var(--accent);
+.hm-plan:first-child li {
+  border-color: rgb(255 255 255 / 0.25);
 }
 
 @media (min-width: 640px) {
@@ -1064,20 +1004,4 @@ a.hm-service:hover h3 {
 .hm-loading {
   padding-block: var(--hm-band);
   color: var(--muted);
-}
-
-@media (pointer: coarse) {
-  .hm-strands .hm-strands__pulse {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hm-strands .hm-strands__pulse {
-    display: none;
-  }
-
-  .hm-chart__bar {
-    clip-path: none;
-  }
 }

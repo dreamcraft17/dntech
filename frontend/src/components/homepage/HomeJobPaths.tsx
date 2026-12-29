@@ -41,11 +41,10 @@ export function HomeJobPaths() {
                 <i />
               </span>
               <Link href={href} className="hm-path__link">
-                <span className="hm-path__label">{t(`${key}.label`)}</span>
                 <h3>{t(`${key}.title`)}</h3>
                 <p>{t(`${key}.description`)}</p>
                 <span className="hm-path__cta">
-                  {t('cta')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {t(`${key}.cta`)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
             </li>

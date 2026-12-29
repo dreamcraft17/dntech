@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import type { HomePricingPlan } from '@/lib/homepage-content';
 
@@ -30,10 +29,7 @@ export function HomePricing({ plans }: HomePricingProps) {
               {plan.timeline && <p className="hm-plan__time">{t('timeline', { value: plan.timeline })}</p>}
               <ul>
                 {plan.included.map((line) => (
-                  <li key={line}>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    {line}
-                  </li>
+                  <li key={line}>{line}</li>
                 ))}
               </ul>
             </article>

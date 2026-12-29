@@ -6,7 +6,6 @@
     "jobPaths": {
       "title": "Which one are you trying to solve?",
       "subtitle": "No need to pick from a long service menu. Choose the situation closest to yours.",
-      "cta": "See this path",
       "sources": {
         "spreadsheet": "Spreadsheets",
         "chat": "WhatsApp chats",
@@ -15,19 +14,19 @@
         "legacy": "Old apps"
       },
       "build": {
-        "label": "Build a product",
         "title": "Got an MVP or a critical feature that has to ship?",
-        "description": "We start with scope, trade-offs, and milestones you can actually talk through."
+        "description": "We start with scope, trade-offs, and milestones you can actually talk through.",
+        "cta": "See our services"
       },
       "workflow": {
-        "label": "Fix the workflow",
         "title": "Are your systems and processes still scattered?",
-        "description": "Map the flow, the approvals, and the integrations before deciding what to build."
+        "description": "Map the flow, the approvals, and the integrations before deciding what to build.",
+        "cta": "Describe your workflow"
       },
       "evaluate": {
-        "label": "Evaluate a product",
-        "title": "Need software that already exists and works?",
-        "description": "Explore DN Tech's own products — release status, features, and how they work."
+        "title": "Want existing software instead of building from scratch?",
+        "description": "Look through DN Tech's own products: features, how they work, and release status.",
+        "cta": "See our products"
       }
     },
     "products": {
@@ -40,27 +39,26 @@
       "viewAll": "See all services"
     },
     "process": {
-      "title": "What does working with us look like?",
-      "subtitle": "A clear process — from the first conversation through launch and support",
+      "title": "From the first conversation to a system your team uses",
+      "subtitle": "Cost and duration are written in the proposal, progress updates come weekly, and you give the green light before go-live.",
       "stepLabel": "Step {step}"
     },
     "advantages": {
-      "title": "Why choose DN Tech?",
-      "leadLabel": "The main reason"
+      "title": "What you can hold us to"
     },
     "faq": {
-      "title": "Frequently asked questions",
+      "title": "What people ask before they start",
       "moreQuestions": "Still have questions?",
       "allFaqLink": "See the full FAQ",
       "or": "or",
       "contactLink": "get in touch"
     },
     "pricing": {
-      "title": "Our service packages",
-      "subtitle": "Transparent pricing — exact numbers once we scope your project in a free consultation",
+      "title": "Pay per\u00a0project, per\u00a0hour, or\u00a0per\u00a0month",
+      "subtitle": "The exact figure goes into your proposal once we scope the work in a free consultation.",
       "scopeNote": "Custom Project (1–4 months) applies to locked scope (e.g. a landing page, one module, a single integration). A multi-module MVP is usually 3–6 months — see the timeline FAQ.",
       "timeline": "Timeline: {value}",
-      "cta": "Book a call for an exact quote"
+      "cta": "Request a quote"
     },
     "contactCta": {
       "title": "Let's talk about the workflow you want to fix",
@@ -105,11 +103,11 @@
       "heroTitle": "Grow the Business Without Breaking the Systems Behind It",
       "heroSubtitle": "DN Tech.id",
       "heroBadges": ["Websites & Company Profiles", "Custom Applications", "System Integration"],
-      "heroSupporting": "DN Tech is an Indonesian software house: custom software (websites, web apps, mobile, integrations) and first-party SaaS products we build and operate. We help businesses fix operational workflows through software — with scope, pricing, and timeline agreed before development starts.",
+      "heroSupporting": "DN Tech builds websites, apps, and system integrations that untangle business operations, plus SaaS products of our own. Scope, price, and timeline are agreed before development starts.",
       "heroPrimaryCta": { "label": "Free 30-Minute Consultation", "href": "/contact" },
       "heroSecondaryCta": { "label": "See Our Products", "href": "/products" },
-      "productsTitle": "Products That Show How We Work",
-      "productsSubtitle": "First-party products — dnPeople (HRIS), dnCore (ERP), dnShop Finance (Shopee seller ops + bookkeeping), dnFinance (SME cloud accounting) — built from real workflows. Official names, release status, features, and pricing live on each product page.",
+      "productsTitle": "Software we build ourselves",
+      "productsSubtitle": "HRIS, ERP, online shop operations, and bookkeeping. Features, pricing, and release status are on each product page.",
       "services": [
         {
           "name": "Website & Company Profile",
@@ -216,7 +214,7 @@
       "pricing": [
         {
           "name": "Custom Project",
-          "price": "Scope-based",
+          "price": "From Rp 25 million",
           "timeline": "1–4 months · locked scope (not a full MVP)",
           "included": ["Design", "Development", "Testing", "30 days of post-launch support"]
         },

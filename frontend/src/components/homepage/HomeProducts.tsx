@@ -20,17 +20,6 @@ export function pickHomepageProducts(products: Product[]) {
   return { featured, rest };
 }
 
-export function productMark(name: string): string {
-  // dn* first: dnShop Finance is DS, so it never collides with dnFinance (DF).
-  const sibling = name.trim().match(/^dn(\S)/i);
-  if (sibling) return `D${sibling[1]}`.toUpperCase();
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length >= 2) {
-    return `${words[0][0]}${words[1][0]}`.toUpperCase();
-  }
-  return name.slice(0, 2).toUpperCase();
-}
-
 /**
  * Edge-to-edge colour panels. The featured product is open at rest; hovering or
  * focusing another panel opens that one instead (CSS only, see homepage.css).
@@ -62,9 +51,6 @@ export function HomeProducts({ products, title, subtitle }: HomeProductsProps) {
           return (
             <li key={product.id} className="hm-panel">
               <Link href={`/products/${product.slug}`} className="hm-panel__link">
-                <span className="hm-panel__mark" aria-hidden="true">
-                  {productMark(product.name)}
-                </span>
                 <div className="hm-panel__name">
                   {product.category && <p>{product.category}</p>}
                   <h3>{product.name}</h3>

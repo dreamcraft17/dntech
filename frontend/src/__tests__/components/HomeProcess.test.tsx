@@ -63,7 +63,7 @@ describe('HomeProcess', () => {
 
     expect(screen.queryAllByRole('heading', { level: 3 })).toHaveLength(0);
     expect(
-      screen.getByRole('heading', { name: 'Gimana Cara Kerjanya?' }),
+      screen.getByRole('heading', { name: 'Dari obrolan pertama sampai sistemnya dipakai tim Anda' }),
     ).toBeInTheDocument();
   });
 });

@@ -18,11 +18,14 @@ describe('HomeJobPaths', () => {
     renderIntl(<HomeJobPaths />);
 
     expect(screen.getByRole('heading', { name: /Anda sedang mencoba/ })).toBeInTheDocument();
-    const links = screen.getAllByRole('link', { name: /Lihat jalurnya/ });
-    expect(links).toHaveLength(3);
-    expect(links[0]).toHaveAttribute('href', '/id/services');
-    expect(links[1]).toHaveAttribute('href', '/id/contact?intent=workflow-integration');
-    expect(links[2]).toHaveAttribute('href', '/id/products');
+    // Each path names where it leads instead of repeating one generic label.
+    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getByRole('link', { name: /Lihat layanan kami/ })).toHaveAttribute('href', '/id/services');
+    expect(screen.getByRole('link', { name: /Ceritakan alur kerja Anda/ })).toHaveAttribute(
+      'href',
+      '/id/contact?intent=workflow-integration',
+    );
+    expect(screen.getByRole('link', { name: /Lihat produk kami/ })).toHaveAttribute('href', '/id/products');
   });
 
   it('draws one bundle of strands per path and hides the drawing from assistive tech', () => {

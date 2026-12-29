@@ -15,15 +15,12 @@ export function HomeAdvantages({ advantages }: HomeAdvantagesProps) {
   return (
     <section className="hm-why" aria-labelledby="why-heading">
       <div className="dn-container">
-        <div className="hm-why__top">
-          <h2 id="why-heading">{t('title')}</h2>
-          <p>{t('leadLabel')}</p>
-        </div>
+        <h2 id="why-heading">{t('title')}</h2>
         <h3 className="hm-why__lead">{lead.title}</h3>
         <p className="hm-why__text">{lead.description}</p>
 
         {rest.length > 0 && (
-          <ul className="hm-why__rest epic-reveal">
+          <ul className="hm-why__rest">
             {rest.map((item) => (
               <li key={item.title}>
                 <h3>{item.title}</h3>

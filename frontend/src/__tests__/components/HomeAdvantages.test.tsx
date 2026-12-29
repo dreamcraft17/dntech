@@ -24,9 +24,9 @@ describe('HomeAdvantages', () => {
   it('renders every advantage, with the first one called out as the lead reason', () => {
     renderIntl(<HomeAdvantages advantages={advantages} />);
 
-    // The lead advantage is distinguishable as a heading rendered under an
-    // explicit "Alasan utama" (main reason) label.
-    expect(screen.getByText('Alasan utama')).toBeInTheDocument();
+    // The lead advantage is set apart by its own poster-size heading, outside the list.
+    expect(screen.getByText('Harga Transparan')).toHaveClass('hm-why__lead');
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByRole('heading', { name: 'Harga Transparan' })).toBeInTheDocument();
     expect(screen.getByText('Tidak ada hidden fees.')).toBeInTheDocument();
 
@@ -40,7 +40,7 @@ describe('HomeAdvantages', () => {
   it('renders the lead advantage alone without crashing when it is the only one', () => {
     renderIntl(<HomeAdvantages advantages={[advantages[0]]} />);
 
-    expect(screen.getByText('Alasan utama')).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Harga Transparan' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Timeline Jelas' })).not.toBeInTheDocument();
   });

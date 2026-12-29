@@ -35,7 +35,7 @@ export function HomeProcess({ steps }: HomeProcessProps) {
           </div>
         </header>
 
-        <ol className="hm-chart epic-stagger">
+        <ol className="hm-chart">
           {steps.map((step, index) => {
             const { bar, note } = chartPosition(index, steps.length);
             return (
