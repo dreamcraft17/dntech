@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import FaqPage from '@/app/(site)/[locale]/(public)/faq/page';
 import enPages from '@/messages/en/pages.json';
@@ -75,5 +75,56 @@ describe('FaqPage search from URL', () => {
     expect(screen.getByRole('searchbox')).toHaveValue('payroll');
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(requestedSearch(1)).toBe('payroll');
+  });
+});
+
+describe('FaqPage list', () => {
+  const data = [
+    { id: 'q1', question: 'What does it cost?', answer: 'It depends.', category: 'Pricing' },
+    { id: 'q2', question: 'How long does it take?', answer: 'Months.', category: 'Process' },
+  ];
+
+  beforeEach(() => {
+    mockQuery = new URLSearchParams();
+    window.location.hash = '';
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValue({ json: async () => ({ data }) });
+    global.fetch = fetchMock as unknown as typeof fetch;
+  });
+
+  it('keeps every topic available after one is picked', async () => {
+    renderFaq();
+    fireEvent.click(await screen.findByRole('button', { name: /Pricing/ }));
+
+    expect(screen.getByText('What does it cost?')).toBeInTheDocument();
+    expect(screen.queryByText('How long does it take?')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Process/ })).toBeInTheDocument();
+  });
+
+  it('opens the question named in the URL hash', async () => {
+    const scrollIntoView = jest.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.location.hash = '#q2';
+    renderFaq();
+
+    const question = await screen.findByText('How long does it take?');
+    await waitFor(() => expect(question.closest('details')).toHaveAttribute('open'));
+    expect(screen.getByText('What does it cost?').closest('details')).not.toHaveAttribute('open');
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the empty message only after the response arrives', async () => {
+    fetchMock.mockResolvedValue({ json: async () => ({ data: [] }) });
+    renderFaq();
+
+    expect(screen.queryByText(/No FAQs matched/)).not.toBeInTheDocument();
+    expect(await screen.findByText(/No FAQs matched/)).toBeInTheDocument();
+  });
+
+  it('says so when the questions could not be loaded', async () => {
+    fetchMock.mockRejectedValue(new Error('offline'));
+    renderFaq();
+
+    expect(await screen.findByText(/could not be loaded/)).toBeInTheDocument();
   });
 });
