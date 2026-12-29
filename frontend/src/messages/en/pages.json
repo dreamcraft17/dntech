@@ -27,7 +27,8 @@
       "whatsappPrefill": "Hello DN Tech, I'd like to book a consultation.",
       "briefKicker": "Project brief",
       "briefHeading": "Walk us through your scope and workflow",
-      "briefDuration": "± 3 minutes"
+      "briefDuration": "± 3 minutes",
+      "stepsLabel": "Brief steps"
     },
     "faq": {
       "kicker": "Help centre",
