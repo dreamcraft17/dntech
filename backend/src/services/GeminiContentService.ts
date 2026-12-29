@@ -2,6 +2,7 @@ import { z } from 'zod';
 import prisma from '../config/database';
 import { AppError, slugify } from '../utils/helpers';
 import { createMediaFromBuffer } from './AdminMediaService';
+import { BLOG_CATEGORIES } from '../utils/blog-category';
 
 const generateBlogSchema = z.object({
   topic: z.string().min(3).max(240),
@@ -417,7 +418,7 @@ Aturan positioning DN Tech:
 
 Aturan:
 - Fokus pada masalah pembaca dan langkah yang bisa diterapkan.
-- Tulis seluruh output editorial (title, excerpt, content, category, tags, seoTitle, dan seoDescription) dalam Bahasa output yang diminta secara eksplisit. Jika Bahasa output tidak diberikan, deteksi bahasa utama judul/topik; jangan mencampur bahasa, kecuali istilah teknis, nama merek, URL, atau kutipan yang memang perlu dipertahankan.
+- Tulis seluruh output editorial (title, excerpt, content, tags, seoTitle, dan seoDescription) dalam Bahasa output yang diminta secara eksplisit. Jika Bahasa output tidak diberikan, deteksi bahasa utama judul/topik; jangan mencampur bahasa, kecuali istilah teknis, nama merek, URL, atau kutipan yang memang perlu dipertahankan.
 - Jangan membuat klaim statistik, harga, studi kasus, atau nama klien tanpa sumber dari hasil riset internet di atas atau dari input.
 - Gunakan HTML sederhana yang aman: <p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <em>, dan <a href="...">.
 - Jangan memakai markdown, script, style, iframe, atau atribut HTML selain href pada link.
@@ -427,6 +428,7 @@ Aturan:
 - Panjang artikel wajib minimal ${BLOG_MIN_WORDS} kata. Targetkan ${BLOG_TARGET_WORD_RANGE} kata agar hasil tidak terlalu pendek atau melebar.
 - Hitung kata pada field content saja (teks di dalam HTML), bukan title, excerpt, tags, atau metadata. Jangan mengakhiri artikel sebelum batas minimal terpenuhi.
 - Kembalikan JSON valid saja, tanpa markdown fence, dengan field: title, slug, excerpt, content, category, tags, seoTitle, seoDescription.
+- category wajib dipilih persis dari daftar ini, jangan membuat kategori baru: ${BLOG_CATEGORIES.map((item) => item.id).join('; ')}.
 - slug harus lowercase, singkat, dan memakai tanda hubung.
 - seoTitle maksimal 60 karakter; seoDescription sekitar 140-160 karakter.
 `.trim();
