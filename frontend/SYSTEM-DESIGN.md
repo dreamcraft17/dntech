@@ -7,7 +7,7 @@ Satu sistem visual untuk semua halaman publik. Homepage sudah memakai sistem ini
 
 Sumber token: `src/styles/site-v4.css` pada `.public-shell--v4`.
 Potongan katalog: `src/styles/site-system.css`.
-Homepage tetap punya layout khususnya di `src/styles/homepage-v5.css`.
+Layout khusus homepage: `src/styles/homepage.css`, semua di bawah kelas `.hm`.
 
 Folder `docs/` di root repo di-ignore Git, jadi dokumen ini disimpan di frontend supaya ikut ter-commit.
 
@@ -16,7 +16,7 @@ Folder `docs/` di root repo di-ignore Git, jadi dokumen ini disimpan di frontend
 | Token | Nilai | Pakai untuk |
 | --- | --- | --- |
 | `--primary` | `#1e3a8a` | Navy. Tombol, tautan aktif, band penutup |
-| `--hero` | `#16357a` | Latar hero homepage |
+| `--hero` | `#16357a` | Panggung benang di pembuka homepage |
 | `--ink` | `#0f274f` | Footer dan teks utama |
 | `--foreground` | `#0f274f` | Judul dan teks di latar terang |
 | `--secondary` | `#1d4ed8` | Nomor urut dan label kecil |
@@ -68,6 +68,24 @@ Urutan yang dipakai berulang:
 - **Penutup.** `.dn-convert-band`. Navy, rata kiri, satu tombol utama dan satu tautan kedua.
 - **Footer.** Ink, judul kolom warna aksen.
 
+## Homepage
+
+Judul "Bisnis Makin Tumbuh, Sistem Jangan Ikut Berantakan" digambar langsung: benang yang kusut keluar sebagai tiga jalur lurus.
+
+| Urutan | Section | Bidang | Bentuk |
+| --- | --- | --- | --- |
+| 1 | Hero | Putih | Judul besar dua baris, teks dan tombol di bawahnya |
+| 2 | Jalur masalah | `--hero` | Benang SVG (`HomeStrands`) yang turun ke tiga kolom tautan |
+| 3 | Produk | Putih, panel warna | Panel selebar layar. Produk unggulan terbuka, panel lain terbuka saat disorot |
+| 4 | Layanan | Sheet | Nama layanan menyambung ke penjelasannya |
+| 5 | Proses | Navy | Jadwal 12 kolom, satu batang per langkah |
+| 6 | Keunggulan | Putih | Satu alasan seukuran poster, sisanya kecil |
+| 7 | Harga | Sheet | Paket pertama lebar dan navy, lainnya putih |
+| 8 | FAQ | Putih | Dua kolom yang membuka sendiri-sendiri |
+| 9 | Kontak | Navy | Judul besar dan satu bar kanal kontak |
+
+Posisi keluar benang di `HomeStrands.tsx` (`RAILS`) harus sama dengan `.hm-path__rails` di `homepage.css`.
+
 ## Status halaman
 
 | Halaman | Status |
@@ -82,4 +100,3 @@ Halaman detail `/services/[slug]` masih memakai pembuka dan panel lama. Warnanya
 ## Yang tidak diubah
 
 - Admin tidak memakai `.public-shell--v4`, jadi tidak ikut skala dan palet publik.
-- Urutan section homepage tidak diubah oleh dokumen ini.

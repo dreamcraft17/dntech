@@ -1,61 +1,54 @@
 {
   "home": {
     "hero": {
-      "brandRole": "Indonesian Software House",
-      "locationIndex": "Jakarta, Indonesia",
-      "promise": "Clear scope · written timeline · direct communication",
-      "asideLabel": "What we focus on",
-      "briefLabel": "Project brief",
-      "briefIntro": "The work that usually has to happen before software actually gets used:",
-      "briefFootnote": "We start from the operational problem, not from a feature list."
+      "brandRole": "Indonesian Software House"
     },
     "jobPaths": {
-      "kicker": "Start with the problem",
       "title": "Which one are you trying to solve?",
       "subtitle": "No need to pick from a long service menu. Choose the situation closest to yours.",
       "cta": "See this path",
+      "sources": {
+        "spreadsheet": "Spreadsheets",
+        "chat": "WhatsApp chats",
+        "receipts": "Paper receipts",
+        "attendance": "Manual attendance",
+        "legacy": "Old apps"
+      },
       "build": {
-        "label": "01 / Build a product",
+        "label": "Build a product",
         "title": "Got an MVP or a critical feature that has to ship?",
         "description": "We start with scope, trade-offs, and milestones you can actually talk through."
       },
       "workflow": {
-        "label": "02 / Fix the workflow",
+        "label": "Fix the workflow",
         "title": "Are your systems and processes still scattered?",
         "description": "Map the flow, the approvals, and the integrations before deciding what to build."
       },
       "evaluate": {
-        "label": "03 / Evaluate a product",
+        "label": "Evaluate a product",
         "title": "Need software that already exists and works?",
         "description": "Explore DN Tech's own products — release status, features, and how they work."
       }
     },
     "products": {
-      "kicker": "Products",
-      "featuredBadge": "Featured",
       "viewProduct": "Explore {name}",
       "viewAll": "All products"
     },
     "services": {
-      "kicker": "Services",
       "title": "Need a website, an app, or an internal system?",
       "subtitle": "Start with the workflow that slows you down. We will help you find the software that genuinely fits your team.",
-      "viewService": "View service",
       "viewAll": "See all services"
     },
     "process": {
-      "kicker": "How we work",
       "title": "What does working with us look like?",
       "subtitle": "A clear process — from the first conversation through launch and support",
       "stepLabel": "Step {step}"
     },
     "advantages": {
-      "kicker": "Why us",
       "title": "Why choose DN Tech?",
       "leadLabel": "The main reason"
     },
     "faq": {
-      "kicker": "FAQ",
       "title": "Frequently asked questions",
       "moreQuestions": "Still have questions?",
       "allFaqLink": "See the full FAQ",
@@ -63,7 +56,6 @@
       "contactLink": "get in touch"
     },
     "pricing": {
-      "kicker": "Pricing & packages",
       "title": "Our service packages",
       "subtitle": "Transparent pricing — exact numbers once we scope your project in a free consultation",
       "scopeNote": "Custom Project (1–4 months) applies to locked scope (e.g. a landing page, one module, a single integration). A multi-module MVP is usually 3–6 months — see the timeline FAQ.",

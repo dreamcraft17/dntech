@@ -1,48 +1,51 @@
 import { useTranslations } from 'next-intl';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { HomeStrands } from '@/components/homepage/HomeStrands';
 
-const paths = [
-  { key: 'build', href: '/services', n: '01' },
-  { key: 'workflow', href: '/contact?intent=workflow-integration', n: '02' },
-  { key: 'evaluate', href: '/products', n: '03' },
+const PATHS = [
+  { key: 'build', href: '/services' },
+  { key: 'workflow', href: '/contact?intent=workflow-integration' },
+  { key: 'evaluate', href: '/products' },
 ] as const;
 
+const SOURCES = ['spreadsheet', 'chat', 'receipts', 'attendance', 'legacy'] as const;
+
+/** Second half of the opening scene: the tangle, and the three ways out of it. */
 export function HomeJobPaths() {
   const t = useTranslations('home.jobPaths');
 
   return (
-    <section
-      className="home-section-alt home-section--paths v5-band v5-band--sheet"
-      aria-labelledby="job-paths-heading"
-    >
-      <div className="dn-container v5-index">
-        <header className="v5-index__rail epic-reveal">
-          <span className="v5-index__num" aria-hidden="true">
-            01
-          </span>
-          <p className="dn-kicker mt-3">{t('kicker')}</p>
-          <h2 id="job-paths-heading" className="dn-display dn-h2 mt-3">
-            {t('title')}
-          </h2>
-          <p className="mt-4 text-base leading-7 text-[var(--muted)]">{t('subtitle')}</p>
+    <section className="hm-stage" aria-labelledby="job-paths-heading">
+      <div className="dn-container">
+        <header className="hm-stage__head">
+          <h2 id="job-paths-heading">{t('title')}</h2>
+          <p>{t('subtitle')}</p>
         </header>
 
-        <ul className="v5-paths epic-stagger">
-          {paths.map(({ key, href, n }) => (
-            <li key={key} className="epic-stagger-item">
-              <Link href={href} className="v5-path">
-                <span className="v5-path__n" aria-hidden="true">
-                  {n}
-                </span>
-                <span>
-                  <span className="v5-path__label">{t(`${key}.label`)}</span>
-                  <h3>{t(`${key}.title`)}</h3>
-                </span>
-                <p className="v5-path__desc">{t(`${key}.description`)}</p>
-                <span className="v5-path__cta">
-                  {t('cta')}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <div className="hm-stage__sources" aria-hidden="true">
+          {SOURCES.map((source) => (
+            <span key={source} className={`hm-stage__source hm-stage__source--${source}`}>
+              {t(`sources.${source}`)}
+            </span>
+          ))}
+        </div>
+        <HomeStrands />
+
+        <ul className="hm-paths">
+          {PATHS.map(({ key, href }) => (
+            <li key={key} className={`hm-path hm-path--${key}`}>
+              <span className="hm-path__rails" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <Link href={href} className="hm-path__link">
+                <span className="hm-path__label">{t(`${key}.label`)}</span>
+                <h3>{t(`${key}.title`)}</h3>
+                <p>{t(`${key}.description`)}</p>
+                <span className="hm-path__cta">
+                  {t('cta')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
             </li>

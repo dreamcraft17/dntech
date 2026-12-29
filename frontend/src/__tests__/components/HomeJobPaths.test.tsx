@@ -24,4 +24,15 @@ describe('HomeJobPaths', () => {
     expect(links[1]).toHaveAttribute('href', '/id/contact?intent=workflow-integration');
     expect(links[2]).toHaveAttribute('href', '/id/products');
   });
+
+  it('draws one bundle of strands per path and hides the drawing from assistive tech', () => {
+    const { container } = renderIntl(<HomeJobPaths />);
+
+    const drawing = container.querySelector('.hm-strands');
+    expect(drawing).toHaveAttribute('aria-hidden', 'true');
+    expect(drawing?.querySelectorAll('.hm-strands__bundle')).toHaveLength(3);
+    drawing?.querySelectorAll('path').forEach((path) => {
+      expect(path.getAttribute('d')).toMatch(/^M[\d.]+ 0C.+V320$/);
+    });
+  });
 });

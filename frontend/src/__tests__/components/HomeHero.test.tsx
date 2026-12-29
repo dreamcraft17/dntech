@@ -15,15 +15,17 @@ function renderIntl(ui: React.ReactElement) {
 
 
 describe('HomeHero', () => {
-  it('shows text-led hero with hero_bg on depth layer and no floating logo', () => {
+  it('leads with the headline and both calls to action, without imagery', () => {
     renderIntl(<HomeHero content={resolveHomeContent({})} />);
 
     const section = screen.getByRole('heading', { level: 1 }).closest('section');
-    expect(section).toHaveClass('scene-hero');
-    const depth0 = section?.querySelector('[data-depth="0"]');
-    expect(depth0).toHaveStyle({ backgroundImage: "url('/hero_bg.png')" });
     expect(section?.querySelectorAll('img').length).toBe(0);
-    expect(screen.getByRole('complementary', { name: 'Fokus layanan' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Bisnis Makin Tumbuh, Sistem Jangan Ikut Berantakan',
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Konsultasi Gratis/ })).toHaveAttribute(
       'href',
       '/id/contact',

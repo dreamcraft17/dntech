@@ -2,8 +2,8 @@
 @import "tailwindcss";
 @import "../styles/site-v4.css";
 @import "../styles/site-epic.css";
-@import "../styles/homepage-v5.css";
 @import "../styles/site-system.css";
+@import "../styles/homepage.css";
 
 :root {
   /* Plus Jakarta Sans is self-hosted from @fontsource-variable, so builds never fetch from Google Fonts. */

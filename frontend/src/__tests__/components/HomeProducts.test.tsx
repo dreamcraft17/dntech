@@ -41,14 +41,15 @@ describe('productMark', () => {
   it('uses initials that distinguish sibling dn* products', () => {
     expect(productMark('dnPeople')).toBe('DP');
     expect(productMark('dnCore')).toBe('DC');
-    expect(productMark('dnShop Finance')).toBe('DF');
+    expect(productMark('dnShop Finance')).toBe('DS');
+    expect(productMark('dnFinance')).toBe('DF');
     expect(productMark('Trusted Jurist')).toBe('TJ');
   });
 });
 
 describe('HomeProducts', () => {
-  it('renders a featured panel plus a side rail, not a 3-column services clone', () => {
-    const { container } = renderIntl(
+  it('renders one linked panel per product with the featured product first', () => {
+    renderIntl(
       <HomeProducts
         products={[
           product({
@@ -65,15 +66,16 @@ describe('HomeProducts', () => {
     );
 
     expect(screen.getByRole('heading', { name: 'Produk yang Membuktikan Cara Kami Bekerja' })).toBeInTheDocument();
-    expect(screen.getByText('Unggulan')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'dnPeople',
+      'dnCore',
+    ]);
     expect(screen.getByRole('link', { name: /Lihat dnPeople/ })).toHaveAttribute(
       'href',
       '/id/products/dnpeople',
     );
     expect(screen.getByRole('link', { name: /dnCore/ })).toHaveAttribute('href', '/id/products/dncore');
     expect(screen.queryByText('★')).not.toBeInTheDocument();
-    expect(container.querySelector('.lg\\:grid-cols-3')).not.toBeInTheDocument();
-    expect(container.querySelector('.lg\\:grid-cols-12')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Semua produk' })).toHaveAttribute('href', '/id/products');
   });
 });

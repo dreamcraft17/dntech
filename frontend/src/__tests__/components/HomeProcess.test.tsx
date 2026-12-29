@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { HomeProcess } from '@/components/homepage/HomeProcess';
+import { HomeProcess, chartPosition } from '@/components/homepage/HomeProcess';
 import type { HomeStep } from '@/lib/homepage-content';
 
 import { NextIntlClientProvider } from 'next-intl';
@@ -19,6 +19,19 @@ const steps: HomeStep[] = [
   { step: 2, title: 'Scope & Quote', description: 'Kami buat proposal.' },
   { step: 3, title: 'Kick-off', description: 'Development dimulai.' },
 ];
+
+describe('chartPosition', () => {
+  it.each([1, 2, 3, 4, 5, 6, 8])('keeps bars and notes inside 12 columns for %i steps', (total) => {
+    for (let index = 0; index < total; index += 1) {
+      const { bar, note } = chartPosition(index, total);
+      expect(bar).toBeGreaterThanOrEqual(1);
+      expect(bar + 2).toBeLessThanOrEqual(12);
+      expect(note).toBeGreaterThanOrEqual(1);
+      expect(note + 3).toBeLessThanOrEqual(12);
+      expect(note > bar + 2 || note + 3 < bar).toBe(true);
+    }
+  });
+});
 
 describe('HomeProcess', () => {
   it('renders every step, in order, with its number and description', () => {

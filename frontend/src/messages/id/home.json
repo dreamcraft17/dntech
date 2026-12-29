@@ -1,61 +1,54 @@
 {
   "home": {
     "hero": {
-      "brandRole": "Software House Indonesia",
-      "locationIndex": "Jakarta, Indonesia",
-      "promise": "Scope jelas · timeline tertulis · komunikasi langsung",
-      "asideLabel": "Fokus layanan",
-      "briefLabel": "Project brief",
-      "briefIntro": "Bantuan yang biasanya dibutuhkan sebelum software benar-benar dipakai:",
-      "briefFootnote": "Mulai dari masalah operasionalnya, bukan dari daftar fitur."
+      "brandRole": "Software House Indonesia"
     },
     "jobPaths": {
-      "kicker": "Mulai dari masalahnya",
       "title": "Anda sedang mencoba menyelesaikan yang mana?",
       "subtitle": "Tidak perlu memilih layanan dari daftar panjang. Pilih konteks yang paling dekat dengan situasi Anda.",
       "cta": "Lihat jalurnya",
+      "sources": {
+        "spreadsheet": "Spreadsheet",
+        "chat": "Chat WhatsApp",
+        "receipts": "Nota kertas",
+        "attendance": "Absensi manual",
+        "legacy": "Aplikasi lama"
+      },
       "build": {
-        "label": "01 / Bangun produk",
+        "label": "Bangun produk",
         "title": "Punya MVP atau fitur penting yang harus jalan?",
         "description": "Mulai dari scope, trade-off, dan milestone yang bisa dibicarakan dengan jelas."
       },
       "workflow": {
-        "label": "02 / Rapikan workflow",
+        "label": "Rapikan workflow",
         "title": "Sistem dan proses kerja masih terpisah-pisah?",
         "description": "Petakan alur, approval, dan integrasi sebelum memutuskan apa yang perlu dibangun."
       },
       "evaluate": {
-        "label": "03 / Evaluasi produk",
+        "label": "Evaluasi produk",
         "title": "Butuh software yang sudah punya bentuk nyata?",
         "description": "Lihat produk first-party DN Tech, status rilis, fitur, dan cara kerjanya."
       }
     },
     "products": {
-      "kicker": "Produk",
-      "featuredBadge": "Unggulan",
       "viewProduct": "Lihat {name}",
       "viewAll": "Semua produk"
     },
     "services": {
-      "kicker": "Layanan",
       "title": "Butuh website, aplikasi, atau sistem internal?",
       "subtitle": "Mulai dari alur kerja yang bikin repot. Kami bantu menemukan bentuk software yang paling masuk akal untuk tim Anda.",
-      "viewService": "Lihat layanan",
       "viewAll": "Lihat seluruh layanan"
     },
     "process": {
-      "kicker": "Proses Kerja",
       "title": "Gimana Cara Kerjanya?",
       "subtitle": "Proses kerja yang jelas — dari konsultasi awal hingga launch & support",
       "stepLabel": "Langkah {step}"
     },
     "advantages": {
-      "kicker": "Keunggulan",
       "title": "Kenapa Pilih DN Tech?",
       "leadLabel": "Alasan utama"
     },
     "faq": {
-      "kicker": "FAQ",
       "title": "Pertanyaan yang Sering Ditanyakan",
       "moreQuestions": "Masih ada pertanyaan?",
       "allFaqLink": "Lihat semua FAQ",
@@ -63,7 +56,6 @@
       "contactLink": "hubungi kami"
     },
     "pricing": {
-      "kicker": "Harga & Paket",
       "title": "Paket Layanan Kami",
       "subtitle": "Harga transparan — detail akurat setelah diskusi scope di konsultasi gratis",
       "scopeNote": "Paket Custom Project (1–4 bulan) untuk scope sudah terkunci (mis. landing, satu modul, integrasi). MVP multi-modul biasanya 3–6 bulan — penjelasan di FAQ timeline.",
