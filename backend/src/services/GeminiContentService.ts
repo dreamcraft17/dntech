@@ -67,7 +67,8 @@ const OPENAI_TIMEOUT_MS = 20_000;
 const BRAND_CONTEXT_TIMEOUT_MS = 8_000;
 const GEMINI_RESEARCH_TIMEOUT_MS = 30_000;
 const GEMINI_GENERATION_TIMEOUT_MS = 20_000;
-const AI_IMAGE_TIMEOUT_MS = 15_000;
+// Image models regularly need more than 15s. Stay under Nginx's default 60s proxy timeout.
+const AI_IMAGE_TIMEOUT_MS = 55_000;
 const MAX_BRAND_CONTEXT_CHARS = 12_000;
 export const BLOG_MIN_WORDS = 500;
 const BLOG_TARGET_WORD_RANGE = '700-1000';
@@ -132,6 +133,12 @@ function openAIBaseUrl(apiKey: string) {
 function openAIModel(apiKey: string) {
   return process.env.OPENAI_MODEL?.trim()
     || (openAIBaseUrl(apiKey).includes('openrouter') ? 'openai/gpt-4o-mini' : 'gpt-4o-mini');
+}
+
+/** OpenRouter needs the `openai/` prefix and no longer serves gpt-image-1. */
+export function openAIImageModel(apiKey: string) {
+  return process.env.OPENAI_IMAGE_MODEL?.trim()
+    || (openAIBaseUrl(apiKey).includes('openrouter') ? 'openai/gpt-image-2' : 'gpt-image-1');
 }
 
 function extractText(response: GeminiResponse) {
@@ -336,12 +343,17 @@ async function generateOpenAIBlogImage(title: string, excerpt: string, content: 
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1',
+        model: openAIImageModel(apiKey),
         size: resolveOpenAIImageSize(),
         response_format: 'b64_json',
         prompt: blogCoverImagePrompt(title, excerpt, content),
       }),
     });
+  } catch (error) {
+    if ((error as Error)?.name === 'AbortError') {
+      throw new AppError(504, 'AI_IMAGE_TIMEOUT', 'Pembuatan gambar terlalu lama. Silakan coba lagi.');
+    }
+    throw error;
   } finally {
     clearTimeout(timeout);
   }
