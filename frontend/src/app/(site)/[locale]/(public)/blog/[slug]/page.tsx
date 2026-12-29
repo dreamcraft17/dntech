@@ -3,7 +3,6 @@ import { Languages } from 'lucide-react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { estimateReadTime } from '@/lib/read-time';
 import { JsonLd, breadcrumbSchema, articleSchema } from '@/components/seo/JsonLd';
-import { InternalLinks } from '@/components/seo/InternalLinks';
 import { buildMetadata, localePath, SITE_URL } from '@/lib/seo';
 import { getPillarForCategory, getRelatedServiceLinks } from '@/lib/content-pillars';
 import { blogAlternates, getUploadUrl, withLocale } from '@/lib/api';
@@ -130,10 +129,7 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
 
   const pillar = getPillarForCategory(post.category);
   const relatedServices = getRelatedServiceLinks(post.category, services);
-  const internalLinks = [
-    ...(pillar?.links ?? []),
-    ...relatedServices,
-  ].map((link) => ({ ...link, href: localePath(link.href, locale) }));
+  const internalLinks = [...(pillar?.links ?? []), ...relatedServices];
   const readMin = estimateReadTime(post.content || post.excerpt);
   const isPeopleArticle = /hr|people|karyawan|absen|cuti|payroll/i.test(`${post.category || ''} ${post.title}`);
   const articleContent = prepareArticleContent(post.content);
@@ -156,160 +152,148 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
         category: post.category,
       })} />
 
-      <div className="saas-page article-page-bg py-8 sm:py-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm text-gray-500" aria-label={t('breadcrumb.aria')}>
-            <Link href="/" className="hover:text-blue-900">{t('breadcrumb.home')}</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/blog" className="hover:text-blue-900">{t('breadcrumb.blog')}</Link>
+      <article className="dn-article" itemScope itemType="https://schema.org/Article" lang={post.isFallback ? servedLocale : undefined}>
+        <header className="dn-article__intro">
+          <nav className="dn-crumb" aria-label={t('breadcrumb.aria')}>
+            <Link href="/">{t('breadcrumb.home')}</Link>
+            <span aria-hidden="true"> / </span>
+            <Link href="/blog">{t('breadcrumb.blog')}</Link>
             {post.category && (
               <>
-                <span aria-hidden="true">/</span>
-                <Link href={`/blog?category=${encodeURIComponent(post.category)}`} className="hover:text-blue-900">{post.category}</Link>
+                <span aria-hidden="true"> / </span>
+                <Link href={`/blog?category=${encodeURIComponent(post.category)}`}>{post.category}</Link>
               </>
             )}
           </nav>
 
           {post.isFallback && (
-            <div
-              role="note"
-              className="mb-8 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm leading-6 text-amber-900"
-            >
-              <Languages className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-              <p>
-                <span className="font-semibold">{t('blog.fallback.title')}</span>{' '}
+            <p className="dn-article__note" role="note">
+              <Languages aria-hidden="true" />
+              <span>
+                <strong>{t('blog.fallback.title')}</strong>{' '}
                 {t('blog.fallback.body', { language: t(`blog.fallback.language.${servedLocale}`) })}
-              </p>
-            </div>
+              </span>
+            </p>
           )}
 
-          <article itemScope itemType="https://schema.org/Article" lang={post.isFallback ? servedLocale : undefined}>
-            <header className="article-hero-grid">
-              <div className="article-hero-copy">
-                <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-teal-700">
-                  {post.category && <span>{post.category}</span>}
-                  <span className="h-1 w-1 rounded-full bg-teal-500" aria-hidden="true" />
-                  <span className="font-medium text-gray-500">{t('common.readTime', { minutes: readMin })}</span>
-                </div>
-                <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-gray-950 sm:text-6xl" itemProp="headline">{post.title}</h1>
-                {post.excerpt && <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600" itemProp="description">{post.excerpt}</p>}
-                <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-gray-200 pt-5 text-sm text-gray-500">
-                  {post.publishedAt && (
-                    <time itemProp="datePublished" dateTime={post.publishedAt}>
-                      {format.dateTime(new Date(post.publishedAt), { year: 'numeric', month: 'long', day: 'numeric' })}
-                    </time>
-                  )}
-                  {post.author && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span itemProp="author">{t('blog.detail.byAuthor', { name: post.author.name })}</span>
-                    </>
-                  )}
-                </div>
-              </div>
+          <p className="dn-article__meta">
+            {post.category && (
+              <Link href={`/blog?category=${encodeURIComponent(post.category)}`}>{post.category}</Link>
+            )}
+            <span>{t('common.readTime', { minutes: readMin })}</span>
+          </p>
+          <h1 className="dn-display" itemProp="headline">{post.title}</h1>
+          {post.excerpt && <p className="dn-lead" itemProp="description">{post.excerpt}</p>}
+          <p className="dn-article__byline">
+            {post.publishedAt && (
+              <time itemProp="datePublished" dateTime={post.publishedAt}>
+                {format.dateTime(new Date(post.publishedAt), { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+            )}
+            {post.author && <span itemProp="author">{t('blog.detail.byAuthor', { name: post.author.name })}</span>}
+          </p>
 
-              <div className="article-hero-media relative">
-                {post.featuredImage?.url ? (
-                  <>
-                    <Image
-                      src={getUploadUrl(post.featuredImage.url)}
-                      alt={post.featuredImage.altText || post.title}
-                      width={1536}
-                      height={1024}
-                      quality={85}
-                      priority
-                      className="block h-auto w-full object-contain"
-                      sizes="(min-width: 1024px) 48vw, 100vw"
-                      itemProp="image"
-                    />
-                    <Image
-                      src="/apple-icon.png"
-                      alt=""
-                      width={56}
-                      height={56}
-                      aria-hidden="true"
-                      className="article-hero-logo pointer-events-none absolute bottom-5 right-5 h-12 w-12 rounded-full shadow-lg ring-2 ring-white/80"
-                    />
-                  </>
-                ) : (
-                  <div className="flex h-full min-h-[280px] items-end bg-blue-950 p-7 text-white">
-                    <span className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-300">{t('blog.detail.heroFallback')}</span>
-                  </div>
-                )}
-              </div>
-            </header>
+          {post.featuredImage?.url && (
+            <figure className="dn-article__media">
+              <Image
+                src={getUploadUrl(post.featuredImage.url)}
+                alt={post.featuredImage.altText || post.title}
+                width={1536}
+                height={1024}
+                quality={85}
+                priority
+                sizes="(min-width: 900px) 60vw, 100vw"
+                itemProp="image"
+              />
+            </figure>
+          )}
+        </header>
 
-            <div className="article-reading-surface">
-              <div className="article-reading-grid">
-                {articleContent.headings.length >= 2 && (
-                  <aside className="article-toc" aria-label={t('blog.detail.tocAria')}>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">{t('blog.detail.tocTitle')}</p>
-                    <nav className="mt-4 border-l border-gray-200 pl-4">
-                      {articleContent.headings.map((heading) => (
-                        <a key={heading.id} href={`#${heading.id}`} className="article-toc-link">{heading.label}</a>
-                      ))}
-                    </nav>
-                  </aside>
-                )}
-
-                <div className="min-w-0">
-                  {post.excerpt && <p className="article-lead" itemProp="description">{post.excerpt}</p>}
-                  <div className="article-body" itemProp="articleBody" dangerouslySetInnerHTML={{ __html: articleContent.html }} />
-
-                  <div className="article-cta mt-14">
-                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal-300">{t('blog.detail.ctaKicker')}</p>
-                {isPeopleArticle ? (
-                  <>
-                    <h2 className="mt-2 text-2xl font-bold tracking-tight">{t('blog.detail.ctaPeopleTitle')}</h2>
-                    <p className="mt-2 max-w-2xl text-blue-100">{t('blog.detail.ctaPeopleBody')}</p>
-                    <Link href="/products/dnpeople" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-2.5 font-semibold text-blue-950 transition hover:bg-blue-50">{t('blog.detail.ctaPeopleAction')} <span className="ml-2" aria-hidden="true">→</span></Link>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="mt-2 text-2xl font-bold tracking-tight">{t('blog.detail.ctaGenericTitle')}</h2>
-                    <p className="mt-2 max-w-2xl text-blue-100">{t('blog.detail.ctaGenericBody')}</p>
-                    <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-2.5 font-semibold text-blue-950 transition hover:bg-blue-50">{t('blog.detail.ctaGenericAction')} <span className="ml-2" aria-hidden="true">→</span></Link>
-                  </>
-                )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div className="mt-10">
-            <InternalLinks
-              title={t('blog.detail.exploreTitle')}
-              description={t('blog.detail.exploreDescription')}
-              links={internalLinks}
-            />
-          </div>
-
-          {post.relatedPosts && post.relatedPosts.length > 0 && (
-            <div className="mt-10 border-t border-gray-200 pt-10">
-              <h2 className="text-xl font-semibold text-gray-900 mb-6">{t('common.relatedArticles')}</h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {post.relatedPosts.map((related) => (
-                  <Link key={related.id} href={`/blog/${related.slug}`}
-                    className="group rounded-xl border border-gray-200 bg-white transition-colors hover:border-blue-300">
-                    {related.featuredImage?.url && (
-                      <Image
-                        src={getUploadUrl(related.featuredImage.url)}
-                        alt={related.featuredImage.altText || related.title}
-                        width={1536}
-                        height={1024}
-                        className="block h-auto w-full rounded-t-xl object-contain"
-                        sizes="(min-width: 640px) 33vw, 100vw"
-                      />
-                    )}
-                    <div className="p-4"><div className="font-semibold leading-6 text-gray-900">{related.title}</div><span className="mt-3 inline-block text-sm font-semibold text-blue-900">{t('blog.detail.readArticle')}</span></div>
-                  </Link>
+        <div className="dn-article__read">
+          {articleContent.headings.length >= 2 && (
+            <aside className="dn-article__toc" aria-label={t('blog.detail.tocAria')}>
+              <p>{t('blog.detail.tocTitle')}</p>
+              <nav>
+                {articleContent.headings.map((heading) => (
+                  <a key={heading.id} href={`#${heading.id}`}>{heading.label}</a>
                 ))}
-              </div>
-            </div>
+              </nav>
+            </aside>
           )}
+          <div
+            className="dn-article__body"
+            itemProp="articleBody"
+            dangerouslySetInnerHTML={{ __html: articleContent.html }}
+          />
         </div>
-      </div>
+
+        {(internalLinks.length > 0 || (post.relatedPosts && post.relatedPosts.length > 0)) && (
+          <div className="dn-article__more">
+            {internalLinks.length > 0 && (
+              <nav className="dn-article__links" aria-label={t('blog.detail.exploreTitle')}>
+                <h2>{t('blog.detail.exploreTitle')}</h2>
+                <p>{t('blog.detail.exploreDescription')}</p>
+                <ul>
+                  {internalLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
+            {post.relatedPosts && post.relatedPosts.length > 0 && (
+              <section aria-labelledby="related-articles">
+                <h2 id="related-articles">{t('common.relatedArticles')}</h2>
+                <ul className="dn-posts">
+                  {post.relatedPosts.map((related) => (
+                    <li key={related.id}>
+                      <Link href={`/blog/${related.slug}`} className="dn-posts__row">
+                        <div className="dn-posts__media">
+                          {related.featuredImage?.url ? (
+                            <Image
+                              src={getUploadUrl(related.featuredImage.url)}
+                              alt={related.featuredImage.altText || related.title}
+                              fill
+                              sizes="(min-width: 640px) 12rem, 6rem"
+                            />
+                          ) : (
+                            <Image src="/apple-icon.png" alt="" width={32} height={32} aria-hidden="true" className="dn-posts__mark" />
+                          )}
+                        </div>
+                        <div>
+                          {related.category && (
+                            <p className="dn-posts__meta"><strong>{related.category}</strong></p>
+                          )}
+                          <h3>{related.title}</h3>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        )}
+
+        <section className="dn-convert-band" aria-labelledby="article-cta-title">
+          <div className="dn-convert-band__inner">
+            <h2 id="article-cta-title">
+              {isPeopleArticle ? t('blog.detail.ctaPeopleTitle') : t('blog.detail.ctaGenericTitle')}
+            </h2>
+            <p>{isPeopleArticle ? t('blog.detail.ctaPeopleBody') : t('blog.detail.ctaGenericBody')}</p>
+            <div className="dn-convert-band__actions">
+              <Link
+                href={isPeopleArticle ? '/products/dnpeople' : '/contact'}
+                className="dn-btn-primary"
+              >
+                {isPeopleArticle ? t('blog.detail.ctaPeopleAction') : t('blog.detail.ctaGenericAction')}
+              </Link>
+            </div>
+          </div>
+        </section>
+      </article>
     </>
   );
 }
