@@ -475,9 +475,284 @@
 }
 
 /* Closing band sits flush under the catalog, full bleed, same gutter as the footer. */
-.public-shell--v4 .dn-catalog .dn-convert-band {
+.public-shell--v4 .dn-catalog .dn-convert-band,
+.public-shell--v4 .dn-article .dn-convert-band {
   margin-top: 0;
   margin-inline: 0;
   width: auto;
   max-width: none;
 }
+
+/* Article: title and cover on white, the text on sheet, then related reading. */
+.public-shell--v4 .dn-article__intro,
+.public-shell--v4 .dn-article__read,
+.public-shell--v4 .dn-article__more {
+  padding-inline: var(--gutter);
+}
+
+.public-shell--v4 .dn-article__intro {
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.public-shell--v4 .dn-article__intro .dn-crumb {
+  margin-bottom: 1.5rem;
+}
+
+.public-shell--v4 .dn-article__note {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 42rem;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--border);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-article__note svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  color: var(--secondary);
+}
+
+.public-shell--v4 .dn-article__meta,
+.public-shell--v4 .dn-article__byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-article__meta a {
+  font-weight: 700;
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+.public-shell--v4 .dn-article__meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.public-shell--v4 .dn-article__intro h1 {
+  max-width: 22ch;
+  margin: 0.75rem 0 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+}
+
+.public-shell--v4 .dn-article__byline {
+  margin-top: 1.25rem;
+}
+
+.public-shell--v4 .dn-article__media {
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+  max-width: 52rem;
+  background: var(--background);
+}
+
+.public-shell--v4 .dn-article__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.public-shell--v4 .dn-article__read {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background: var(--background);
+}
+
+.public-shell--v4 .dn-article__toc p {
+  margin: 0 0 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-article__toc nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-strong);
+}
+
+.public-shell--v4 .dn-article__toc a {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.public-shell--v4 .dn-article__toc a:hover {
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-article__body {
+  max-width: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-article__body > * + * {
+  margin-top: 1.15rem;
+}
+
+.public-shell--v4 .dn-article__body h2,
+.public-shell--v4 .dn-article__body h3 {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-article__body h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+}
+
+.public-shell--v4 .dn-article__body h2:first-child {
+  margin-top: 0;
+}
+
+.public-shell--v4 .dn-article__body h3 {
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+}
+
+.public-shell--v4 .dn-article__body :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.public-shell--v4 .dn-article__body ul { list-style: disc; }
+.public-shell--v4 .dn-article__body ol { list-style: decimal; }
+
+.public-shell--v4 .dn-article__body li + li {
+  margin-top: 0.4rem;
+}
+
+.public-shell--v4 .dn-article__body a {
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.public-shell--v4 .dn-article__body blockquote {
+  margin-inline: 0;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-article__body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.public-shell--v4 .dn-article__body :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.public-shell--v4 .dn-article :is(a, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.public-shell--v4 .dn-article__more {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(2.25rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.public-shell--v4 .dn-article__more h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-article__links p {
+  margin: 0.4rem 0 0;
+  max-width: 36rem;
+  color: var(--muted);
+}
+
+.public-shell--v4 .dn-article__links ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-strong);
+}
+
+.public-shell--v4 .dn-article__links a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.public-shell--v4 .dn-article__links a:hover {
+  color: var(--primary);
+}
+
+.public-shell--v4 .dn-article__more .dn-posts {
+  margin-top: 0.75rem;
+}
+
+.public-shell--v4 .dn-article__more .dn-posts h3 {
+  margin: 0.3rem 0 0;
+  max-width: 48rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.public-shell--v4 .dn-article__more .dn-posts__row:hover h3,
+.public-shell--v4 .dn-article__more .dn-posts__row:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .public-shell--v4 .dn-article__read:has(.dn-article__toc) {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 42rem);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .public-shell--v4 .dn-article__toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .public-shell--v4 .dn-article__more:has(> :nth-child(2)) {
+    grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+

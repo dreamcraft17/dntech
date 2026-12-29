@@ -95,6 +95,7 @@ Posisi keluar benang di `HomeStrands.tsx` (`RAILS`) harus sama dengan `.hm-path_
 | `/` | Sudah memakai sistem ini |
 | `/services` | Sudah memakai sistem ini |
 | `/blog` | Filter dan daftar artikel sudah memakai sistem ini. Kategori dikelompokkan API ke daftar tetap di `backend/src/utils/blog-category.ts` |
+| `/blog/[slug]` | Sudah memakai sistem ini. Judul dan gambar di kiri, isi di sheet, daftar isi menempel di kiri kalau ada minimal dua subjudul |
 | `/faq` | Sudah memakai sistem ini. Pencarian dan topik di kiri (`.dn-help`), jawaban di kanan. Topik hanya tampil kalau ada lebih dari satu kategori |
 | `/resources` | Sudah memakai sistem ini. Daftar `.dn-register` tanpa nomor. Filter jenis hanya tampil kalau ada lebih dari satu jenis. Newsletter tetap di bawah daftar |
 | Halaman publik lain | Token, header, footer, gutter, dan band penutup sudah ikut. Isi halaman masih layout lama dan akan diselaraskan berikutnya |
