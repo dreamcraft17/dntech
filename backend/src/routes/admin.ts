@@ -161,6 +161,10 @@ router.post('/blog/generate-image', requireWrite('blog'), asyncHandler(async (re
   successResponse(res, await generateBlogCoverImage(req.body, req.user!.id));
 }));
 
+router.post('/blog/authors/from-team', requireWrite('blog'), asyncHandler(async (req: AuthRequest, res) => {
+  successResponse(res, await content.syncBlogAuthorsFromTeam(req.user!.id, req.ip));
+}));
+
 router.post('/blog', requireWrite('blog'), asyncHandler(async (req: AuthRequest, res) => {
   const post = await content.createBlogPost(req.body, req.user!.id, req.ip);
   successResponse(res, post, 201);

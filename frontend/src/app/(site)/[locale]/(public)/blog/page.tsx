@@ -10,6 +10,7 @@ import type { LocalizedContentMeta } from '@/lib/api';
 import type { BlogPost } from '@/types';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
+import { BlogShareButtons } from '@/components/blog/BlogShareButtons';
 import { PublicPageShell } from '@/components/layout/PublicPageShell';
 import { PageEndCta } from '@/components/layout/PageEndCta';
 
@@ -67,6 +68,15 @@ export default async function BlogPage({
     ? posts[0]?.category
     : query.category;
   const base = `${SITE_URL}${localePath('/blog', locale)}`;
+  const shareLabels = {
+    group: t('blog.detail.share'),
+    threads: t('blog.detail.shareThreads'),
+    facebook: t('blog.detail.shareFacebook'),
+    whatsapp: t('blog.detail.shareWhatsapp'),
+    instagram: t('blog.detail.shareInstagram'),
+    instagramCopied: t('blog.detail.shareInstagramCopied'),
+    instagramFailed: t('blog.detail.shareInstagramFailed'),
+  };
 
   return (
     <>
@@ -140,6 +150,11 @@ export default async function BlogPage({
                         {post.excerpt && <p className="dn-posts__excerpt">{post.excerpt}</p>}
                       </div>
                     </Link>
+                    <BlogShareButtons
+                      title={post.title}
+                      url={`${base}/${post.slug}`}
+                      labels={shareLabels}
+                    />
                   </li>
                 );
               })}

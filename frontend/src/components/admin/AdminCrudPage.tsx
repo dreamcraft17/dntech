@@ -22,7 +22,7 @@ type FieldDef = {
 };
 
 export default function AdminCrudPage({
-  title, endpoint, fields, defaultItem, renderExtraActions, publishable = false,
+  title, endpoint, fields, defaultItem, renderExtraActions, renderItemActions, publishable = false,
 }: {
   title: string;
   endpoint: string;
@@ -32,6 +32,7 @@ export default function AdminCrudPage({
     setEditing: (item: Record<string, unknown>) => void;
     defaultItem: Record<string, unknown>;
   }) => ReactNode;
+  renderItemActions?: (item: Item) => ReactNode;
   publishable?: boolean;
 }) {
   const [items, setItems] = useState<Item[]>([]);
@@ -337,6 +338,7 @@ export default function AdminCrudPage({
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right">
+                  {renderItemActions?.(item)}
                   {publishable && item.status !== 'published' && (
                     <button
                       onClick={() => publish(item.id)}

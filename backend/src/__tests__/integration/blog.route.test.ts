@@ -93,6 +93,19 @@ describe('blog route locale behaviour', () => {
       expect(res.body.pagination).toMatchObject({ page: 1, pageSize: 20, total: 1 });
     });
 
+    it('shows the stored team byline instead of the admin account name', async () => {
+      prisma.blogPost.findMany.mockResolvedValueOnce([{
+        ...indonesianPost,
+        authorName: 'Dozer Napitupulu',
+        author: { id: 'admin', name: 'Administrator' },
+      }]);
+      prisma.blogPost.count.mockResolvedValueOnce(1);
+
+      const res = await request(buildApp()).get('/api/v1/blog?locale=id');
+
+      expect(res.body.data[0].author).toEqual({ name: 'Dozer Napitupulu' });
+    });
+
     it('falls back to the Accept-Language header, then to id', async () => {
       prisma.blogPost.findMany.mockResolvedValue([indonesianPost]);
       prisma.blogPost.count.mockResolvedValue(1);

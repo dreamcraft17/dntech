@@ -20,6 +20,10 @@ jest.mock('../../config/database', () => ({
       findMany: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
+      count: jest.fn().mockResolvedValue(0),
+    },
+    teamMember: {
+      findMany: jest.fn().mockResolvedValue([]),
     },
     activityLog: {
       create: jest.fn(),
