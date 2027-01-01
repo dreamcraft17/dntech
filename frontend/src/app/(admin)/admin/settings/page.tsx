@@ -2,15 +2,23 @@
 
 import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
+import {
+  emptySettingsForm,
+  settingsFormFromPayload,
+  settingsPayloadFromForm,
+  type SettingsForm,
+} from '@/lib/site-settings-form';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea } from '@/components/ui/Input';
 import { Card } from '@/components/ui/Card';
 import { Toast } from '@/components/ui/Toast';
+import { SettingsRepeatList } from '@/components/admin/SettingsRepeatList';
 
 export default function AdminSettingsPage() {
-  const [settings, setSettings] = useState<Record<string, string>>({});
+  const [form, setForm] = useState<SettingsForm>(emptySettingsForm);
+  const [preservedHomeContent, setPreservedHomeContent] = useState<Record<string, unknown>>({});
+  const [preservedSocialLinks, setPreservedSocialLinks] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<{ open: boolean; message: string; variant: 'success' | 'error' }>({
     open: false,
@@ -22,95 +30,49 @@ export default function AdminSettingsPage() {
     setToast({ open: true, message, variant });
   }
 
-  function parseJsonField<T>(raw: string, fieldLabel: string, fallback: T): T {
-    try {
-      return JSON.parse(raw || JSON.stringify(fallback)) as T;
-    } catch {
-      throw new Error(`Format JSON tidak valid pada "${fieldLabel}". Periksa tanda kutip, koma, dan kurung kurawal.`);
-    }
+  function patchForm(patch: Partial<SettingsForm>) {
+    setForm((current) => ({ ...current, ...patch }));
   }
 
   useEffect(() => {
-    apiFetch<Record<string, unknown>>('/admin/settings').then((data) => {
-      setSettings({
-        companyName: String(data.companyName || ''),
-        tagline: String(data.tagline || ''),
-        heroDescription: String(data.heroDescription || ''),
-        businessHours: String(data.businessHours || ''),
-        companyEmail: String(data.companyEmail || ''),
-        companyPhone: String(data.companyPhone || ''),
-        companyAddress: String(data.companyAddress || ''),
-        primaryColor: String(data.primaryColor || '#2563eb'),
-        googleAnalyticsId: String(data.googleAnalyticsId || ''),
-        calendlyUrl: String(data.calendlyUrl || ''),
-        leadMagnetUrl: String(data.leadMagnetUrl || ''),
-        crispWebsiteId: String(data.crispWebsiteId || ''),
-        trustBadges: JSON.stringify(data.trustBadges || [], null, 2),
-        clientLogos: JSON.stringify(data.clientLogos || [], null, 2),
-        homeStats: JSON.stringify(data.homeStats || [], null, 2),
-        homeContent: JSON.stringify(data.homeContent || {}, null, 2),
-        resources: JSON.stringify(data.resources || [], null, 2),
-        aboutContent: JSON.stringify(data.aboutContent || {}, null, 2),
-        socialLinks: JSON.stringify(data.socialLinks || {}, null, 2),
-        seoTitleTemplate: String(data.seoTitleTemplate || '%s | DN Tech'),
-        seoDescriptionTemplate: String(data.seoDescriptionTemplate || ''),
-        termsContent: String(data.termsContent || ''),
-        privacyContent: String(data.privacyContent || ''),
+    apiFetch<Record<string, unknown>>('/admin/settings')
+      .then((data) => {
+        const loaded = settingsFormFromPayload(data);
+        setForm(loaded.form);
+        setPreservedHomeContent(loaded.preservedHomeContent);
+        setPreservedSocialLinks(loaded.preservedSocialLinks);
+      })
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err.message : 'Gagal memuat pengaturan');
       });
-    }).catch(console.error);
   }, []);
 
-  async function save() {
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
     setLoading(true);
-    setSaved(false);
     setError(null);
     try {
-      const trustBadges = parseJsonField(settings.trustBadges || '[]', 'Lencana Kepercayaan', []);
-      const clientLogos = parseJsonField(settings.clientLogos || '[]', 'Logo Klien', []);
-      const homeStats = parseJsonField(settings.homeStats || '[]', 'Statistik Beranda', []);
-      const homeContent = parseJsonField(settings.homeContent || '{}', 'Konten Beranda (PRD)', {});
-      const resources = parseJsonField(settings.resources || '[]', 'Sumber Daya', []);
-      const aboutContent = parseJsonField(settings.aboutContent || '{}', 'Konten About', {});
-      const socialLinks = parseJsonField(settings.socialLinks || '{}', 'Tautan Sosial', {});
-
-      await apiFetch('/admin/settings', {
+      const payload = settingsPayloadFromForm(form, { preservedHomeContent, preservedSocialLinks });
+      const saved = await apiFetch<Record<string, unknown>>('/admin/settings', {
         method: 'PATCH',
-        body: JSON.stringify({
-          companyName: settings.companyName,
-          tagline: settings.tagline,
-          heroDescription: settings.heroDescription,
-          businessHours: settings.businessHours,
-          companyEmail: settings.companyEmail,
-          companyPhone: settings.companyPhone,
-          companyAddress: settings.companyAddress,
-          primaryColor: settings.primaryColor,
-          googleAnalyticsId: settings.googleAnalyticsId,
-          calendlyUrl: settings.calendlyUrl,
-          leadMagnetUrl: settings.leadMagnetUrl,
-          crispWebsiteId: settings.crispWebsiteId,
-          trustBadges,
-          clientLogos,
-          homeStats,
-          homeContent,
-          resources,
-          aboutContent,
-          socialLinks,
-          seoTitleTemplate: settings.seoTitleTemplate,
-          seoDescriptionTemplate: settings.seoDescriptionTemplate,
-          termsContent: settings.termsContent,
-          privacyContent: settings.privacyContent,
-        }),
+        body: JSON.stringify(payload),
       });
+      const loaded = settingsFormFromPayload({ ...payload, ...saved });
+      setForm(loaded.form);
+      setPreservedHomeContent(loaded.preservedHomeContent);
+      setPreservedSocialLinks(loaded.preservedSocialLinks);
 
-      // Goes through the authenticated backend, which holds the real
-      // revalidate secret server-side only — nothing sensitive leaves the browser.
-      await apiFetch('/admin/revalidate', {
-        method: 'POST',
-        body: JSON.stringify({ paths: ['/', '/about', '/resources', '/team'] }),
-      }).catch(() => undefined);
-
-      setSaved(true);
-      showToast('Pengaturan berhasil disimpan!', 'success');
+      try {
+        await apiFetch('/admin/revalidate', {
+          method: 'POST',
+          body: JSON.stringify({
+            paths: ['/', '/about', '/contact', '/resources', '/privacy', '/terms', '/services'],
+          }),
+        });
+        showToast('Pengaturan tersimpan dan situs publik sudah diperbarui.', 'success');
+      } catch {
+        showToast('Pengaturan tersimpan, tetapi cache situs gagal diperbarui. Muat ulang halaman publik.', 'error');
+      }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Gagal menyimpan pengaturan';
       setError(message);
@@ -122,142 +84,257 @@ export default function AdminSettingsPage() {
 
   return (
     <div>
+      <h1 className="text-2xl font-bold text-gray-900">Pengaturan Situs</h1>
+      <p className="mt-1 max-w-3xl text-sm text-gray-600">
+        Setiap field di sini tampil di situs publik. Field yang dikosongkan memakai teks bawaan halaman.
+        Teks beranda yang Anda isi dipakai apa adanya di versi Indonesia dan Inggris.
+      </p>
+
+      {error && (
+        <p className="mt-4 text-sm text-red-700" role="alert">
+          {error}
+        </p>
+      )}
+
+      <form onSubmit={handleSave} className="mt-6 space-y-6">
+        <Card title="Identitas" description="Nama dan tagline tampil di footer. Deskripsi hero dipakai jika teks pendukung beranda dikosongkan.">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Input label="Nama Perusahaan" value={form.companyName} onChange={(e) => patchForm({ companyName: e.target.value })} />
+            <Input
+              label="Tagline"
+              helperText="Tampil di footer. Judul hero memakai tagline ini hanya jika judul hero kosong."
+              value={form.tagline}
+              onChange={(e) => patchForm({ tagline: e.target.value })}
+            />
+            <div className="md:col-span-2">
+              <Textarea
+                label="Deskripsi Hero"
+                rows={3}
+                value={form.heroDescription}
+                onChange={(e) => patchForm({ heroDescription: e.target.value })}
+              />
+            </div>
+          </div>
+        </Card>
+
+        <Card title="Kontak" description="Email, WhatsApp, alamat, dan jam kerja tampil di footer, halaman kontak, dan pita kontak beranda.">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Input label="Email" type="email" value={form.companyEmail} onChange={(e) => patchForm({ companyEmail: e.target.value })} />
+            <Input label="Telepon / WhatsApp" value={form.companyPhone} onChange={(e) => patchForm({ companyPhone: e.target.value })} />
+            <Input label="Jam Operasional" value={form.businessHours} onChange={(e) => patchForm({ businessHours: e.target.value })} />
+            <Input label="URL Calendly" value={form.calendlyUrl} onChange={(e) => patchForm({ calendlyUrl: e.target.value })} />
+            <Input
+              label="LinkedIn"
+              helperText="Tampil di pita kontak beranda dan data terstruktur situs."
+              value={form.linkedinUrl}
+              onChange={(e) => patchForm({ linkedinUrl: e.target.value })}
+            />
+            <div className="md:col-span-2">
+              <Textarea label="Alamat" rows={2} value={form.companyAddress} onChange={(e) => patchForm({ companyAddress: e.target.value })} />
+            </div>
+          </div>
+        </Card>
+
+        <Card title="Beranda" description="Judul, tombol, langkah kerja, keunggulan, dan paket harga di halaman utama.">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <Input label="Judul hero" value={form.heroTitle} onChange={(e) => patchForm({ heroTitle: e.target.value })} />
+              <Input label="Subjudul hero" value={form.heroSubtitle} onChange={(e) => patchForm({ heroSubtitle: e.target.value })} />
+              <div className="md:col-span-2">
+                <Textarea
+                  label="Teks pendukung hero"
+                  rows={3}
+                  value={form.heroSupporting}
+                  onChange={(e) => patchForm({ heroSupporting: e.target.value })}
+                />
+              </div>
+              <Input label="Tombol utama — teks" value={form.heroPrimaryLabel} onChange={(e) => patchForm({ heroPrimaryLabel: e.target.value })} />
+              <Input label="Tombol utama — tautan" value={form.heroPrimaryHref} onChange={(e) => patchForm({ heroPrimaryHref: e.target.value })} />
+              <Input label="Tombol kedua — teks" value={form.heroSecondaryLabel} onChange={(e) => patchForm({ heroSecondaryLabel: e.target.value })} />
+              <Input label="Tombol kedua — tautan" value={form.heroSecondaryHref} onChange={(e) => patchForm({ heroSecondaryHref: e.target.value })} />
+              <Input label="Judul bagian produk" value={form.productsTitle} onChange={(e) => patchForm({ productsTitle: e.target.value })} />
+              <Input label="Subjudul bagian produk" value={form.productsSubtitle} onChange={(e) => patchForm({ productsSubtitle: e.target.value })} />
+            </div>
+
+            <SettingsRepeatList
+              title="Label di atas judul hero"
+              items={form.heroBadges.map((label) => ({ label }))}
+              emptyItem={{ label: '' }}
+              addLabel="Tambah label"
+              onChange={(items) => patchForm({ heroBadges: items.map((item) => item.label) })}
+              renderItem={(item, _index, update) => (
+                <Input label="Label" value={item.label} onChange={(e) => update({ label: e.target.value })} />
+              )}
+            />
+
+            <SettingsRepeatList
+              title="Langkah kerja"
+              hint="Nomor langkah diisi otomatis sesuai urutan."
+              items={form.processSteps}
+              emptyItem={{ title: '', description: '' }}
+              addLabel="Tambah langkah"
+              onChange={(processSteps) => patchForm({ processSteps })}
+              renderItem={(item, _index, update) => (
+                <>
+                  <Input label="Judul" value={item.title} onChange={(e) => update({ title: e.target.value })} />
+                  <Textarea label="Deskripsi" rows={2} value={item.description} onChange={(e) => update({ description: e.target.value })} />
+                </>
+              )}
+            />
+
+            <SettingsRepeatList
+              title="Keunggulan"
+              items={form.advantages}
+              emptyItem={{ title: '', description: '' }}
+              addLabel="Tambah keunggulan"
+              onChange={(advantages) => patchForm({ advantages })}
+              renderItem={(item, _index, update) => (
+                <>
+                  <Input label="Judul" value={item.title} onChange={(e) => update({ title: e.target.value })} />
+                  <Textarea label="Deskripsi" rows={2} value={item.description} onChange={(e) => update({ description: e.target.value })} />
+                </>
+              )}
+            />
+
+            <SettingsRepeatList
+              title="Paket harga"
+              hint="Satu baris di kotak isi paket menjadi satu poin."
+              items={form.pricing}
+              emptyItem={{ name: '', price: '', timeline: '', included: '' }}
+              addLabel="Tambah paket"
+              onChange={(pricing) => patchForm({ pricing })}
+              renderItem={(item, _index, update) => (
+                <>
+                  <Input label="Nama paket" value={item.name} onChange={(e) => update({ name: e.target.value })} />
+                  <Input label="Harga" value={item.price} onChange={(e) => update({ price: e.target.value })} />
+                  <Input label="Timeline" value={item.timeline} onChange={(e) => update({ timeline: e.target.value })} />
+                  <Textarea label="Isi paket" rows={3} value={item.included} onChange={(e) => update({ included: e.target.value })} />
+                </>
+              )}
+            />
+
+            <SettingsRepeatList
+              title="Layanan cadangan"
+              hint="Hanya tampil jika daftar layanan di database kosong."
+              items={form.defaultServices}
+              emptyItem={{ name: '', category: '', description: '' }}
+              addLabel="Tambah layanan"
+              onChange={(defaultServices) => patchForm({ defaultServices })}
+              renderItem={(item, _index, update) => (
+                <>
+                  <Input label="Nama" value={item.name} onChange={(e) => update({ name: e.target.value })} />
+                  <Input label="Kategori" value={item.category} onChange={(e) => update({ category: e.target.value })} />
+                  <Textarea label="Deskripsi" rows={2} value={item.description} onChange={(e) => update({ description: e.target.value })} />
+                </>
+              )}
+            />
+          </div>
+        </Card>
+
+        <Card title="Halaman About" description="Cerita, misi, visi, pendiri, nilai, dan pencapaian di /about. Field kosong memakai teks branding atau bawaan.">
+          <div className="space-y-4">
+            <Textarea label="Cerita" rows={4} value={form.aboutStory} onChange={(e) => patchForm({ aboutStory: e.target.value })} />
+            <Textarea label="Misi" rows={3} value={form.aboutMission} onChange={(e) => patchForm({ aboutMission: e.target.value })} />
+            <Textarea label="Visi" rows={3} value={form.aboutVision} onChange={(e) => patchForm({ aboutVision: e.target.value })} />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <Input label="Nama pendiri" value={form.founderName} onChange={(e) => patchForm({ founderName: e.target.value })} />
+              <Input label="Peran pendiri" value={form.founderRole} onChange={(e) => patchForm({ founderRole: e.target.value })} />
+            </div>
+            <Textarea label="Bio pendiri" rows={4} value={form.founderBio} onChange={(e) => patchForm({ founderBio: e.target.value })} />
+
+            <SettingsRepeatList
+              title="Nilai"
+              items={form.aboutValues}
+              emptyItem={{ title: '', description: '' }}
+              addLabel="Tambah nilai"
+              onChange={(aboutValues) => patchForm({ aboutValues })}
+              renderItem={(item, _index, update) => (
+                <>
+                  <Input label="Judul" value={item.title} onChange={(e) => update({ title: e.target.value })} />
+                  <Textarea label="Deskripsi" rows={2} value={item.description} onChange={(e) => update({ description: e.target.value })} />
+                </>
+              )}
+            />
+
+            <SettingsRepeatList
+              title="Pencapaian"
+              items={form.achievements.map((text) => ({ text }))}
+              emptyItem={{ text: '' }}
+              addLabel="Tambah pencapaian"
+              onChange={(items) => patchForm({ achievements: items.map((item) => item.text) })}
+              renderItem={(item, _index, update) => (
+                <Input label="Pencapaian" value={item.text} onChange={(e) => update({ text: e.target.value })} />
+              )}
+            />
+          </div>
+        </Card>
+
+        <Card title="Sumber daya" description="Daftar unduhan di halaman /resources.">
+          <SettingsRepeatList
+            title="Materi"
+            items={form.resources}
+            emptyItem={{ title: '', description: '', type: '', downloadUrl: '' }}
+            addLabel="Tambah materi"
+            onChange={(resources) => patchForm({ resources })}
+            renderItem={(item, _index, update) => (
+              <>
+                <Input label="Judul" value={item.title} onChange={(e) => update({ title: e.target.value })} />
+                <Input label="Jenis" value={item.type} onChange={(e) => update({ type: e.target.value })} />
+                <Input label="URL unduhan" value={item.downloadUrl} onChange={(e) => update({ downloadUrl: e.target.value })} />
+                <Textarea label="Deskripsi" rows={2} value={item.description} onChange={(e) => update({ description: e.target.value })} />
+              </>
+            )}
+          />
+        </Card>
+
+        <Card title="SEO, analitik, dan chat">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Input
+              label="Template Judul SEO"
+              helperText="Gunakan %s sebagai placeholder judul halaman."
+              value={form.seoTitleTemplate}
+              onChange={(e) => patchForm({ seoTitleTemplate: e.target.value })}
+            />
+            <Input
+              label="ID Google Analytics"
+              helperText="Format G-XXXXXXXX. Kosongkan untuk memakai ID bawaan situs."
+              value={form.googleAnalyticsId}
+              onChange={(e) => patchForm({ googleAnalyticsId: e.target.value })}
+            />
+            <div className="md:col-span-2">
+              <Textarea
+                label="Template Deskripsi SEO"
+                rows={2}
+                value={form.seoDescriptionTemplate}
+                onChange={(e) => patchForm({ seoDescriptionTemplate: e.target.value })}
+              />
+            </div>
+            <Input
+              label="Crisp Website ID"
+              value={form.crispWebsiteId}
+              onChange={(e) => patchForm({ crispWebsiteId: e.target.value })}
+            />
+          </div>
+        </Card>
+
+        <Card title="Halaman legal" description="HTML yang tampil di /terms dan /privacy. Kosongkan untuk memakai teks bawaan.">
+          <div className="space-y-4">
+            <Textarea label="Konten Syarat & Ketentuan" rows={8} value={form.termsContent} onChange={(e) => patchForm({ termsContent: e.target.value })} />
+            <Textarea label="Konten Kebijakan Privasi" rows={8} value={form.privacyContent} onChange={(e) => patchForm({ privacyContent: e.target.value })} />
+          </div>
+        </Card>
+
+        <Button type="submit" loading={loading}>
+          Simpan Pengaturan
+        </Button>
+      </form>
+
       <Toast
         open={toast.open}
         message={toast.message}
         variant={toast.variant}
-        onClose={() => setToast((t) => ({ ...t, open: false }))}
+        onClose={() => setToast((current) => ({ ...current, open: false }))}
       />
-
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Pengaturan Situs</h1>
-
-      <div className="space-y-6 max-w-2xl">
-        <Card title="Umum">
-          <div className="space-y-4">
-            <Input label="Nama Perusahaan" value={settings.companyName} onChange={(e) => setSettings({ ...settings, companyName: e.target.value })} />
-            <Input label="Slogan (Tagline)" value={settings.tagline} onChange={(e) => setSettings({ ...settings, tagline: e.target.value })} />
-            <Textarea label="Deskripsi Hero (Beranda)" rows={3} value={settings.heroDescription} onChange={(e) => setSettings({ ...settings, heroDescription: e.target.value })} />
-            <Input label="Email" value={settings.companyEmail} onChange={(e) => setSettings({ ...settings, companyEmail: e.target.value })} />
-            <Input label="Telepon" value={settings.companyPhone} onChange={(e) => setSettings({ ...settings, companyPhone: e.target.value })} />
-            <Input label="Alamat" value={settings.companyAddress} onChange={(e) => setSettings({ ...settings, companyAddress: e.target.value })} />
-            <Input label="Jam Operasional" value={settings.businessHours} onChange={(e) => setSettings({ ...settings, businessHours: e.target.value })} placeholder="Sen - Jum, 9:00 - 18:00 WIB" />
-            <Input label="Warna Utama" type="color" value={settings.primaryColor} onChange={(e) => setSettings({ ...settings, primaryColor: e.target.value })} />
-          </div>
-        </Card>
-
-        <Card title="Beranda">
-          <div className="space-y-4">
-            <Textarea
-              label="Konten Beranda — PRD Indonesia (JSON)"
-              rows={12}
-              value={settings.homeContent}
-              onChange={(e) => setSettings({ ...settings, homeContent: e.target.value })}
-              className="font-mono text-xs"
-              placeholder={'{\n  "heroTitle": "...",\n  "heroPrimaryCta": { "label": "Konsultasi Gratis — 30 Menit", "href": "/contact" },\n  "heroSecondaryCta": { "label": "Lihat Produk", "href": "/products" },\n  "processSteps": [],\n  "advantages": [],\n  "pricing": []\n}'}
-            />
-            <p className="text-xs text-gray-500">
-              Override section homepage per PRD Indonesia Edition. Kosongkan field untuk pakai default di kode.
-            </p>
-            <Textarea
-              label="Statistik Beranda (JSON)"
-              rows={6}
-              value={settings.homeStats}
-              onChange={(e) => setSettings({ ...settings, homeStats: e.target.value })}
-              className="font-mono text-xs"
-              placeholder={'[\n  { "icon": "briefcase", "value": "10+", "label": "Proyek Selesai" }\n]'}
-            />
-            <p className="text-xs text-gray-500">Icon: briefcase, users, award, star (legacy — tidak dipakai homepage baru)</p>
-          </div>
-        </Card>
-
-        <Card title="Tentang Kami">
-          <Textarea
-            label="Konten About (JSON)"
-            rows={10}
-            value={settings.aboutContent}
-            onChange={(e) => setSettings({ ...settings, aboutContent: e.target.value })}
-            className="font-mono text-xs"
-            placeholder={'{\n  "story": "...",\n  "mission": "...",\n  "vision": "...",\n  "founder": { "name": "Dozer Napitupulu", "role": "Founder & Tech Lead", "bio": "..." },\n  "values": [{ "title": "...", "description": "..." }],\n  "achievements": ["..."]\n}'}
-          />
-        </Card>
-
-        <Card title="Sumber Daya">
-          <Textarea
-            label="Daftar Sumber Daya (JSON)"
-            rows={8}
-            value={settings.resources}
-            onChange={(e) => setSettings({ ...settings, resources: e.target.value })}
-            className="font-mono text-xs"
-            placeholder={'[\n  { "title": "...", "description": "...", "type": "PDF", "downloadUrl": "https://..." }\n]'}
-          />
-        </Card>
-
-        <Card title="Kepercayaan & Konversi">
-          <div className="space-y-4">
-            <Input label="URL Calendly" value={settings.calendlyUrl} onChange={(e) => setSettings({ ...settings, calendlyUrl: e.target.value })} placeholder="https://calendly.com/..." />
-            <Input label="URL Lead Magnet" value={settings.leadMagnetUrl} onChange={(e) => setSettings({ ...settings, leadMagnetUrl: e.target.value })} />
-            <Input label="ID Situs Web Crisp Chat" value={settings.crispWebsiteId} onChange={(e) => setSettings({ ...settings, crispWebsiteId: e.target.value })} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
-            <Textarea label="Lencana Kepercayaan (JSON)" rows={5} value={settings.trustBadges} onChange={(e) => setSettings({ ...settings, trustBadges: e.target.value })} className="font-mono text-xs" />
-            <Textarea label="Logo Klien (JSON)" rows={5} value={settings.clientLogos} onChange={(e) => setSettings({ ...settings, clientLogos: e.target.value })} className="font-mono text-xs" />
-          </div>
-        </Card>
-
-        <Card title="SEO">
-          <div className="space-y-4">
-            <Input
-              label="Template Judul (title template)"
-              value={settings.seoTitleTemplate}
-              onChange={(e) => setSettings({ ...settings, seoTitleTemplate: e.target.value })}
-              placeholder="%s | DN Tech"
-            />
-            <p className="text-xs text-gray-500">
-              Pakai <code className="rounded bg-gray-100 px-1">%s</code> untuk judul halaman. Contoh:{' '}
-              <code className="rounded bg-gray-100 px-1">%s | DN Tech</code>
-            </p>
-            <Textarea
-              label="Deskripsi default situs"
-              rows={2}
-              value={settings.seoDescriptionTemplate}
-              onChange={(e) => setSettings({ ...settings, seoDescriptionTemplate: e.target.value })}
-              placeholder="DN Tech — software house Indonesia untuk pengembangan aplikasi kustom..."
-            />
-            <Textarea
-              label="Tautan Sosial (JSON)"
-              rows={5}
-              value={settings.socialLinks}
-              onChange={(e) => setSettings({ ...settings, socialLinks: e.target.value })}
-              className="font-mono text-xs"
-              placeholder={'{\n  "linkedin": "https://...",\n  "github": "https://..."\n}'}
-            />
-            <Input
-              label="ID Google Analytics"
-              value={settings.googleAnalyticsId}
-              onChange={(e) => setSettings({ ...settings, googleAnalyticsId: e.target.value })}
-            />
-          </div>
-        </Card>
-
-        <Card title="Hukum">
-          <Textarea label="Syarat & Ketentuan (HTML)" rows={16} value={settings.termsContent} onChange={(e) => setSettings({ ...settings, termsContent: e.target.value })} />
-          <Textarea label="Kebijakan Privasi (HTML)" rows={16} value={settings.privacyContent} onChange={(e) => setSettings({ ...settings, privacyContent: e.target.value })} className="mt-4" />
-        </Card>
-
-        <div className="sticky bottom-4 z-10 flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          {saved && (
-            <p className="text-sm font-medium text-green-700" role="status">
-              ✓ Perubahan tersimpan ke database.
-            </p>
-          )}
-          {error && (
-            <p className="text-sm font-medium text-red-700" role="alert">
-              {error}
-            </p>
-          )}
-          <Button onClick={save} loading={loading} className="w-full sm:w-auto">
-            Simpan Pengaturan
-          </Button>
-        </div>
-      </div>
     </div>
   );
 }

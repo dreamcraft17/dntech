@@ -12,12 +12,14 @@ function apiCandidates(): string[] {
   return [...new Set(candidates.map((value) => value.replace(/\/$/, '')))];
 }
 
-export async function fetchPublicApi<T>(endpoint: string, revalidate = 60): Promise<T> {
+export async function fetchPublicApi<T>(endpoint: string, revalidate = 60, tags?: string[]): Promise<T> {
   const errors: string[] = [];
 
   for (const apiUrl of apiCandidates()) {
     try {
-      const response = await fetch(`${apiUrl}${endpoint}`, { next: { revalidate } });
+      const response = await fetch(`${apiUrl}${endpoint}`, {
+        next: { revalidate, ...(tags?.length ? { tags } : {}) },
+      });
       if (!response.ok) {
         errors.push(`${apiUrl}: HTTP ${response.status}`);
         continue;
@@ -45,9 +47,9 @@ export async function fetchPublicApiList<T>(endpoint: string, revalidate = 60): 
 }
 
 /** SSR-safe single-resource fetch — returns null when missing or API unreachable. */
-export async function fetchPublicApiSafe<T>(endpoint: string, revalidate = 60): Promise<T | null> {
+export async function fetchPublicApiSafe<T>(endpoint: string, revalidate = 60, tags?: string[]): Promise<T | null> {
   try {
-    return await fetchPublicApi<T>(endpoint, revalidate);
+    return await fetchPublicApi<T>(endpoint, revalidate, tags);
   } catch (error) {
     console.error(`[public-api] Failed to fetch ${endpoint}`, error);
     return null;

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SETTINGS_CACHE_TAG } from '@/lib/revalidate-paths';
 import { fetchPublicApiSafe } from '@/lib/server-api';
 import { sanitizeHtml } from '@/lib/sanitize-html';
 import { getLegalFallback, localizeLegalLinks } from '@/lib/legal-content';
@@ -23,7 +24,7 @@ export async function generateMetadata({
 }
 
 async function getPrivacy(locale: string) {
-  const data = await fetchPublicApiSafe<{ content: string }>('/settings/legal/privacy', 3600);
+  const data = await fetchPublicApiSafe<{ content: string }>('/settings/legal/privacy', 3600, [SETTINGS_CACHE_TAG]);
   return data?.content?.trim() || getLegalFallback('privacy', locale);
 }
 

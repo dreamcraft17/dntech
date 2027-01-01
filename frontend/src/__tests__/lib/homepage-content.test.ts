@@ -45,4 +45,20 @@ describe('homepage-content', () => {
     expect(cms.productsTitle).toBe('Katalog produk');
     expect(cms.productsSubtitle).toBe('HRIS dan ERP dari operasional kami.');
   });
+
+  it('numbers CMS process steps that were saved without a step field', () => {
+    const cms = resolveHomeContent({
+      homeContent: {
+        processSteps: [
+          { title: 'Hubungi', description: 'Kirim pesan.' },
+          { title: 'Scope', description: 'Tulis proposal.' },
+        ],
+      },
+    });
+
+    expect(cms.processSteps).toEqual([
+      { step: 1, title: 'Hubungi', description: 'Kirim pesan.' },
+      { step: 2, title: 'Scope', description: 'Tulis proposal.' },
+    ]);
+  });
 });

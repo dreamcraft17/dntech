@@ -431,7 +431,7 @@ router.get('/activity-logs', requireRole('SuperAdmin'), asyncHandler(async (req,
 // happened via `authenticate` above, so this endpoint carries no secret of
 // its own into client-side code.
 const revalidateBodySchema = z.object({
-  paths: z.array(z.string()).max(20).optional(),
+  paths: z.array(z.string()).max(40).optional(),
 });
 
 router.post('/revalidate', asyncHandler(async (req, res) => {
