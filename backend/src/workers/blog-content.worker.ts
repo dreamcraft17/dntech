@@ -7,6 +7,7 @@ import { getBlogAutomationSetting } from '../services/BlogAutomationSettings';
 import { cacheService } from '../services/CacheService';
 import { uniqueTranslationSlug } from '../utils/blog-locale';
 import { slugify } from '../utils/helpers';
+import { nextTeamAuthorName } from '../utils/blog-author';
 
 type GeneratedDraft = {
   title: string;
@@ -554,6 +555,7 @@ export async function runBlogAutomationOnce(now = new Date()): Promise<WorkerRes
       tags: [...(draft.tags || []), AUTOMATION_TAG, dayTag, slotTag, topicTag, languageTag, pillarTag],
       locale: BASE_LANGUAGE.code,
       authorId,
+      authorName: await nextTeamAuthorName(),
       status: isPublished ? 'published' : 'scheduled',
       publishedAt: isPublished ? now : undefined,
       scheduledAt: isPublished ? undefined : scheduledAt,

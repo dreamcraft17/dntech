@@ -13,6 +13,7 @@ import type { BlogPost, Service } from '@/types';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
+import { BlogShareButtons } from '@/components/blog/BlogShareButtons';
 
 type RouteParams = Promise<{ locale: string; slug: string }>;
 
@@ -134,6 +135,16 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
   const isPeopleArticle = /hr|people|karyawan|absen|cuti|payroll/i.test(`${post.category || ''} ${post.title}`);
   const articleContent = prepareArticleContent(post.content);
   const blogUrl = `${SITE_URL}${localePath('/blog', locale)}`;
+  const articleUrl = `${blogUrl}/${servedSlug}`;
+  const shareLabels = {
+    group: t('blog.detail.share'),
+    threads: t('blog.detail.shareThreads'),
+    facebook: t('blog.detail.shareFacebook'),
+    whatsapp: t('blog.detail.shareWhatsapp'),
+    instagram: t('blog.detail.shareInstagram'),
+    instagramCopied: t('blog.detail.shareInstagramCopied'),
+    instagramFailed: t('blog.detail.shareInstagramFailed'),
+  };
 
   return (
     <>
@@ -194,6 +205,7 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
                 )}
                 {post.author && <span itemProp="author">{t('blog.detail.byAuthor', { name: post.author.name })}</span>}
               </p>
+              <BlogShareButtons title={post.title} url={articleUrl} labels={shareLabels} />
             </div>
 
             {post.featuredImage?.url && (

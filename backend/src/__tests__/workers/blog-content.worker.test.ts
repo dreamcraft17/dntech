@@ -16,7 +16,8 @@ jest.mock('../../config/database', () => ({
   __esModule: true,
   default: {
     user: { findFirst: jest.fn() },
-    blogPost: { findMany: jest.fn(), findFirst: jest.fn(), create: jest.fn(), updateMany: jest.fn() },
+    blogPost: { findMany: jest.fn(), findFirst: jest.fn(), create: jest.fn(), updateMany: jest.fn(), count: jest.fn() },
+    teamMember: { findMany: jest.fn() },
     blogPostTranslation: { findFirst: jest.fn(), create: jest.fn() },
     blogAutomationState: { findUnique: jest.fn(), upsert: jest.fn() },
     siteSettings: { findUnique: jest.fn() },
@@ -40,7 +41,8 @@ jest.mock('../../services/GeminiContentService', () => ({
 
 const db = prisma as unknown as {
   user: { findFirst: jest.Mock };
-  blogPost: { findMany: jest.Mock; findFirst: jest.Mock; create: jest.Mock; updateMany: jest.Mock };
+  blogPost: { findMany: jest.Mock; findFirst: jest.Mock; create: jest.Mock; updateMany: jest.Mock; count: jest.Mock };
+  teamMember: { findMany: jest.Mock };
   blogPostTranslation: { findFirst: jest.Mock; create: jest.Mock };
   blogAutomationState: { findUnique: jest.Mock; upsert: jest.Mock };
   siteSettings: { findUnique: jest.Mock };
@@ -170,6 +172,8 @@ describe('runBlogAutomationOnce dual-language creation', () => {
     db.blogAutomationState.upsert.mockResolvedValue({});
     db.siteSettings.findUnique.mockResolvedValue(null);
     db.user.findFirst.mockResolvedValue({ id: 'author-1' });
+    db.teamMember.findMany.mockResolvedValue([]);
+    db.blogPost.count.mockResolvedValue(0);
 
     generateBlogDraftMock.mockResolvedValue(indonesianDraft);
     translateBlogPostMock.mockResolvedValue(englishTranslation);

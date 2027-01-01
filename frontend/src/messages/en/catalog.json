@@ -203,6 +203,13 @@
       },
       "detail": {
         "byAuthor": "By {name}",
+        "share": "Share",
+        "shareThreads": "Threads",
+        "shareFacebook": "Facebook",
+        "shareWhatsapp": "WhatsApp",
+        "shareInstagram": "Instagram",
+        "shareInstagramCopied": "Link copied. Paste it on Instagram.",
+        "shareInstagramFailed": "The link was not copied. Copy the article address yourself.",
         "heroFallback": "DN Tech · Insights",
         "tocAria": "Article contents",
         "tocTitle": "In this article",

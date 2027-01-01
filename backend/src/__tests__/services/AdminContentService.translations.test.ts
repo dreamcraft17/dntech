@@ -6,6 +6,10 @@ jest.mock('../../config/database', () => ({
       findUnique: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
+      count: jest.fn().mockResolvedValue(0),
+    },
+    teamMember: {
+      findMany: jest.fn().mockResolvedValue([]),
     },
     blogPostTranslation: {
       findFirst: jest.fn(),

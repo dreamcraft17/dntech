@@ -4,6 +4,7 @@ import { asyncHandler, successResponse, getPagination, paginatedResponse, param,
 import { cacheService } from '../services/CacheService';
 import { normalizeLocale, resolveBlogPost, ResolvedBlogPost, SiteLocale } from '../utils/blog-locale';
 import { BLOG_CATEGORIES, blogCategoryKey, blogCategoryLabel, matchBlogCategory } from '../utils/blog-category';
+import { publicBlogAuthorName } from '../utils/blog-author';
 
 const router = Router();
 
@@ -72,9 +73,11 @@ function withSlugFallback(post: ResolvedBlogPost): ResolvedBlogPost {
  */
 function presentPost(post: Parameters<typeof resolveBlogPost>[0], locale: SiteLocale): ResolvedBlogPost {
   const key = blogCategoryKey(post.category);
+  const presented = withSlugFallback(resolveBlogPost(post, locale));
   return {
-    ...withSlugFallback(resolveBlogPost(post, locale)),
+    ...presented,
     category: key ? blogCategoryLabel(key, locale) : null,
+    author: { name: publicBlogAuthorName(post as { authorName?: string | null; author?: { name?: string | null } | null }) },
   };
 }
 
@@ -216,7 +219,7 @@ router.get(
       },
       take: 3,
       orderBy: { publishedAt: 'desc' },
-      include: { featuredImage: true, translations: true },
+      include: { featuredImage: true, translations: true, author: { select: { name: true } } },
     });
 
     successResponse(res, {

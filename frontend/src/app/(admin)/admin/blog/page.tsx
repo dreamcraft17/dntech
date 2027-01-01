@@ -3,9 +3,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bot, Languages, Pencil, RefreshCw, Trash2, UserCheck, X } from 'lucide-react';
 import AdminCrudPage from '@/components/admin/AdminCrudPage';
+import { BlogAuthorSync } from '@/components/admin/BlogAuthorSync';
 import { BlogAutomationToggle } from '@/components/admin/BlogAutomationToggle';
 import { BlogGenerator } from '@/components/admin/BlogGenerator';
 import { apiFetch } from '@/lib/api';
+import { localePath, SITE_URL } from '@/lib/seo';
+import { ADMIN_SHARE_LABELS, BlogShareButtons } from '@/components/blog/BlogShareButtons';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -267,6 +270,16 @@ function BlogTranslationsPanel() {
                     {translation?.slug && (
                       <div className="mt-1 text-xs text-gray-500">/en/blog/{translation.slug}</div>
                     )}
+                    {post.status === 'published' && translation?.slug && (
+                      <div className="mt-2">
+                        <BlogShareButtons
+                          title={translation.title || post.title}
+                          url={`${SITE_URL}${localePath(`/blog/${translation.slug}`, 'en')}`}
+                          labels={ADMIN_SHARE_LABELS}
+                          tone="admin"
+                        />
+                      </div>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-right">
                     {!translation && (
@@ -338,10 +351,25 @@ export default function AdminBlogPage() {
         renderExtraActions={({ setEditing, defaultItem }) => (
           <>
             <BlogAutomationToggle />
+            <BlogAuthorSync />
             <BlogGenerator onGenerated={(draft) => setEditing({ ...defaultItem, ...draft, featuredImageIdUrl: draft.featuredImageUrl })} />
           </>
         )}
         publishable
+        renderItemActions={(item) => {
+          const slug = typeof item.slug === 'string' ? item.slug : '';
+          if (item.status !== 'published' || !slug) return null;
+          return (
+            <div className="mb-2">
+              <BlogShareButtons
+                title={String(item.title)}
+                url={`${SITE_URL}${localePath(`/blog/${slug}`, 'id')}`}
+                labels={ADMIN_SHARE_LABELS}
+                tone="admin"
+              />
+            </div>
+          );
+        }}
       />
       <BlogTranslationsPanel />
     </>

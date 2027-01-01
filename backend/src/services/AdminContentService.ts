@@ -11,6 +11,12 @@ import {
   type SiteLocale,
 } from '../utils/blog-locale';
 import { translateBlogPost, translateService } from './GeminiContentService';
+import {
+  TEAM_AUTHOR_FALLBACK,
+  activeTeamAuthorNames,
+  nextTeamAuthorName,
+  publicBlogAuthorName,
+} from '../utils/blog-author';
 
 /**
  * Admin CRUD logic for the "big 4" CMS content types (services, products,
@@ -517,7 +523,7 @@ export async function listBlogPosts(query: Record<string, unknown>) {
   if (category) where.category = String(category);
   if (search) where.title = { contains: String(search) };
 
-  return prisma.blogPost.findMany({
+  const posts = await prisma.blogPost.findMany({
     where,
     orderBy: { createdAt: 'desc' },
     include: {
@@ -531,6 +537,11 @@ export async function listBlogPosts(query: Record<string, unknown>) {
       },
     },
   });
+
+  return posts.map((post) => ({
+    ...post,
+    author: { name: publicBlogAuthorName(post) },
+  }));
 }
 
 export async function createBlogPost(body: unknown, userId: string, ip?: string) {
@@ -542,6 +553,7 @@ export async function createBlogPost(body: unknown, userId: string, ip?: string)
       slug,
       locale: data.locale ?? DEFAULT_LOCALE,
       authorId: userId,
+      authorName: await nextTeamAuthorName(),
       publishedAt: data.publishedAt
         ? new Date(data.publishedAt)
         : data.status === 'published'
@@ -857,4 +869,45 @@ export async function deleteBlogTranslation(id: string, locale: string, userId: 
   await prisma.blogPostTranslation.delete({ where: { id: existing.id } });
   await logActivity(userId, 'delete', 'blog_translation', existing.id, { postId: param(id), locale: target }, ip);
   cacheService.clear();
+}
+
+/**
+ * Rewrites every blog byline from the active team list.
+ * A post whose current public name already matches a team member keeps that name.
+ * Any other post is assigned the next team member in display order.
+ * With no active members, every byline becomes "Tim DN Tech".
+ */
+export async function syncBlogAuthorsFromTeam(userId: string, ip?: string) {
+  const names = await activeTeamAuthorNames();
+  const posts = await prisma.blogPost.findMany({
+    where: { deletedAt: null },
+    orderBy: { createdAt: 'asc' },
+    select: {
+      id: true,
+      authorName: true,
+      author: { select: { name: true } },
+    },
+  });
+
+  let updated = 0;
+  for (let index = 0; index < posts.length; index += 1) {
+    const post = posts[index];
+    const current = (post.authorName || post.author?.name || '').trim().toLowerCase();
+    const matched = names.find((name) => name.toLowerCase() === current);
+    const nextName = matched || (names.length > 0 ? names[index % names.length] : TEAM_AUTHOR_FALLBACK);
+    if (post.authorName === nextName) continue;
+    await prisma.blogPost.update({
+      where: { id: post.id },
+      data: { authorName: nextName },
+    });
+    updated += 1;
+  }
+
+  await logActivity(userId, 'update', 'blog', 'authors', { updated, total: posts.length }, ip);
+  cacheService.clear();
+  return {
+    updated,
+    total: posts.length,
+    authors: names.length > 0 ? names : [TEAM_AUTHOR_FALLBACK],
+  };
 }

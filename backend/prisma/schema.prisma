@@ -267,6 +267,8 @@ model BlogPost {
   category        String?
   tags            Json?
   authorId        String?    @map("author_id")
+  // Public byline. Filled from active team members; falls back to the admin user name.
+  authorName      String?    @map("author_name")
   status          BlogStatus @default(draft)
   publishedAt     DateTime?  @map("published_at")
   scheduledAt     DateTime?  @map("scheduled_at")
