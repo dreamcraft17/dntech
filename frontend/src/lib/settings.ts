@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { asArray } from '@/lib/api';
+import { SETTINGS_CACHE_TAG } from '@/lib/revalidate-paths';
 import { fetchPublicApiSafe } from '@/lib/server-api';
 
 export interface PublicSettings {
@@ -27,7 +28,7 @@ export interface PublicSettings {
 }
 
 export const getPublicSettings = cache(async function getPublicSettings(): Promise<PublicSettings> {
-  const data = await fetchPublicApiSafe<PublicSettings>('/settings', 300);
+  const data = await fetchPublicApiSafe<PublicSettings>('/settings', 300, [SETTINGS_CACHE_TAG]);
   return data ?? {};
 });
 

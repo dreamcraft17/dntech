@@ -86,18 +86,21 @@ export default async function LocaleRootLayout({
 
   setRequestLocale(locale);
 
-  const ui = await getTranslations({ locale, namespace: 'interactive.ui' });
+  const [ui, settings] = await Promise.all([
+    getTranslations({ locale, namespace: 'interactive.ui' }),
+    getPublicSettings(),
+  ]);
+  const googleAnalyticsId =
+    settings.googleAnalyticsId?.trim() ||
+    process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ||
+    DEFAULT_GOOGLE_ANALYTICS_ID;
 
   return (
     <html lang={locale} className="h-full">
       <body className="min-h-full flex flex-col antialiased font-[family-name:var(--font-sans-dn)]">
         <NextIntlClientProvider>
           <GlobalLoadingIndicator label={ui('loadingData')} waitLabel={ui('pleaseWait')} />
-          <AnalyticsLoader
-            googleAnalyticsId={
-              process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || DEFAULT_GOOGLE_ANALYTICS_ID
-            }
-          />
+          <AnalyticsLoader googleAnalyticsId={googleAnalyticsId} />
           {children}
         </NextIntlClientProvider>
       </body>

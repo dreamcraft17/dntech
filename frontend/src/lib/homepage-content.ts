@@ -135,6 +135,17 @@ function asHomeContent(raw: unknown): HomeContent {
   return raw as HomeContent;
 }
 
+/** CMS steps saved from the settings form always carry a number; older rows may not. */
+function normalizeProcessSteps(steps: HomeStep[]): HomeStep[] {
+  return steps.flatMap((step, index) => {
+    const title = typeof step.title === 'string' ? step.title.trim() : '';
+    const description = typeof step.description === 'string' ? step.description.trim() : '';
+    if (!title || !description) return [];
+    const number = typeof step.step === 'number' && step.step > 0 ? step.step : index + 1;
+    return [{ step: number, title, description }];
+  });
+}
+
 function asCta(raw: unknown, fallback: HomeCta): HomeCta {
   if (!raw || typeof raw !== 'object') return fallback;
   const candidate = raw as Record<string, unknown>;
@@ -191,7 +202,10 @@ export function resolveHomeContent(
     heroSecondaryCta: asCta(cms.heroSecondaryCta, defaults.heroSecondaryCta),
     productsTitle: cms.productsTitle || defaults.productsTitle,
     productsSubtitle: cms.productsSubtitle || defaults.productsSubtitle,
-    processSteps: cms.processSteps?.length ? cms.processSteps : toSteps(defaults.processSteps),
+    processSteps: (() => {
+      const fromCms = cms.processSteps?.length ? normalizeProcessSteps(cms.processSteps) : [];
+      return fromCms.length > 0 ? fromCms : toSteps(defaults.processSteps);
+    })(),
     advantages: cms.advantages?.length ? cms.advantages : defaults.advantages,
     techStack: cms.techStack?.length ? cms.techStack : defaults.techStack,
     pricing: cms.pricing?.length ? cms.pricing : toPricing(defaults.pricing),

@@ -1,5 +1,6 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
+import { SETTINGS_CACHE_TAG, expandRevalidatePaths } from '@/lib/revalidate-paths';
 
 const DEFAULT_PATHS = ['/', '/about'];
 
@@ -19,9 +20,13 @@ export async function POST(request: NextRequest) {
     // use defaults
   }
 
-  for (const path of paths) {
+  const expanded = expandRevalidatePaths(paths);
+  for (const path of expanded) {
     revalidatePath(path);
   }
+  // Settings are read in the public layout, and the fetch itself is cached.
+  revalidatePath('/', 'layout');
+  revalidateTag(SETTINGS_CACHE_TAG, { expire: 0 });
 
-  return NextResponse.json({ success: true, revalidated: paths });
+  return NextResponse.json({ success: true, revalidated: expanded });
 }
