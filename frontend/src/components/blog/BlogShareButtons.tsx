@@ -89,9 +89,9 @@ export function BlogShareButtons({
           {note}
         </p>
       )}
-      {preview && (
+      {(tone !== 'admin' || preview) && (
         <p className={tone === 'admin' ? 'max-w-xs whitespace-pre-wrap text-right text-xs text-gray-500' : 'dn-share__caption'}>
-          {preview}
+          {preview || caption}
         </p>
       )}
     </div>
