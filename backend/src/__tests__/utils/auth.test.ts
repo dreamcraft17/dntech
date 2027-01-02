@@ -4,7 +4,9 @@ import {
   comparePassword,
   generateRefreshToken,
   generateToken,
+  getAuthCookieOptions,
   hasPermission,
+  sessionExpiresIn,
   hashPassword,
   validatePassword,
   verifyRefreshToken,
@@ -34,6 +36,21 @@ describe('auth utils', () => {
     const refreshDecoded = verifyRefreshToken(refresh);
     expect(refreshDecoded.sub).toBe('u_1');
     expect(refreshDecoded.type).toBe('refresh');
+  });
+
+  it('extends the cookie and token window when remember me is on', () => {
+    expect(sessionExpiresIn(false)).toBe('15m');
+    expect(sessionExpiresIn(true)).toBe('7d');
+    expect(getAuthCookieOptions(false).maxAge).toBe(15 * 60 * 1000);
+    expect(getAuthCookieOptions(true).maxAge).toBe(7 * 24 * 60 * 60 * 1000);
+
+    const token = generateToken({
+      sub: 'u_1',
+      email: 'admin@dntech.id',
+      role: UserRole.SuperAdmin,
+    }, sessionExpiresIn(true));
+    const decoded = verifyToken(token) as { exp?: number; iat?: number };
+    expect((decoded.exp ?? 0) - (decoded.iat ?? 0)).toBe(7 * 24 * 60 * 60);
   });
 
   it('validates strong password format', () => {

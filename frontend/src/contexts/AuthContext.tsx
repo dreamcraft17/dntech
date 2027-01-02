@@ -8,7 +8,7 @@ import type { User } from '@/types';
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -48,12 +48,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [loading, user, pathname, router]);
 
-  async function login(email: string, password: string) {
+  async function login(email: string, password: string, rememberMe = false) {
     // Backend sets the auth token as an httpOnly cookie on this response —
-    // nothing to store client-side.
+    // nothing to store client-side. rememberMe asks the API to keep that
+    // cookie for the long session window instead of the short default.
     const data = await apiFetch<{ user: User }>('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, rememberMe }),
     });
     setUser(data.user);
     router.push('/admin/dashboard');

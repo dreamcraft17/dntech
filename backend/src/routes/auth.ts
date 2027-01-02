@@ -11,7 +11,10 @@ import {
   verifyRefreshToken,
   validatePassword,
   AUTH_COOKIE_NAME,
+  REMEMBER_COOKIE_NAME,
   getAuthCookieOptions,
+  getRememberCookieOptions,
+  sessionExpiresIn,
 } from '../utils/auth';
 import { sendPasswordResetEmail } from '../services/EmailService';
 import { asyncHandler, successResponse, AppError } from '../utils/helpers';
@@ -35,7 +38,8 @@ router.post(
   '/login',
   loginLimiter,
   asyncHandler(async (req, res) => {
-    const { email, password } = loginSchema.parse(req.body);
+    const { email, password, rememberMe } = loginSchema.parse(req.body);
+    const persistSession = rememberMe === true;
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user || !user.isActive) {
@@ -54,11 +58,20 @@ router.post(
 
     await logActivity(user.id, 'login', 'user', user.id, undefined, req.ip);
 
-    const token = generateToken({ sub: user.id, email: user.email, role: user.role });
+    const token = generateToken(
+      { sub: user.id, email: user.email, role: user.role },
+      sessionExpiresIn(persistSession),
+    );
     const refreshToken = generateRefreshToken(user.id);
 
     // Primary auth mechanism: httpOnly cookie (immune to XSS token theft).
-    res.cookie(AUTH_COOKIE_NAME, token, getAuthCookieOptions());
+    res.cookie(AUTH_COOKIE_NAME, token, getAuthCookieOptions(persistSession));
+    if (persistSession) {
+      res.cookie(REMEMBER_COOKIE_NAME, '1', getRememberCookieOptions());
+    } else {
+      const { maxAge: _rememberMaxAge, ...rememberCookieOptions } = getRememberCookieOptions();
+      res.clearCookie(REMEMBER_COOKIE_NAME, rememberCookieOptions);
+    }
 
     // access_token/refresh_token are also returned in the body for backward
     // compatibility during the transition away from localStorage-based auth;
@@ -91,8 +104,15 @@ router.post(
       throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Invalid or expired refresh token');
     }
 
-    const accessToken = generateToken({ sub: user.id, email: user.email, role: user.role });
-    res.cookie(AUTH_COOKIE_NAME, accessToken, getAuthCookieOptions());
+    const persistSession = req.cookies?.[REMEMBER_COOKIE_NAME] === '1';
+    const accessToken = generateToken(
+      { sub: user.id, email: user.email, role: user.role },
+      sessionExpiresIn(persistSession),
+    );
+    res.cookie(AUTH_COOKIE_NAME, accessToken, getAuthCookieOptions(persistSession));
+    if (persistSession) {
+      res.cookie(REMEMBER_COOKIE_NAME, '1', getRememberCookieOptions());
+    }
 
     successResponse(res, { access_token: accessToken });
   })
@@ -106,7 +126,9 @@ router.post(
       await logActivity(req.user.id, 'logout', 'user', req.user.id, undefined, req.ip);
     }
     const { maxAge: _maxAge, ...cookieOptions } = getAuthCookieOptions();
+    const { maxAge: _rememberMaxAge, ...rememberCookieOptions } = getRememberCookieOptions();
     res.clearCookie(AUTH_COOKIE_NAME, cookieOptions);
+    res.clearCookie(REMEMBER_COOKIE_NAME, rememberCookieOptions);
     successResponse(res, { message: 'Logged out successfully' });
   })
 );
