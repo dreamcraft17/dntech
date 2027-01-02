@@ -144,6 +144,8 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
     instagram: t('blog.detail.shareInstagram'),
     instagramCopied: t('blog.detail.shareInstagramCopied'),
     instagramFailed: t('blog.detail.shareInstagramFailed'),
+    facebookCopied: t('blog.detail.shareFacebookCopied'),
+    facebookFailed: t('blog.detail.shareFacebookFailed'),
   };
 
   return (
@@ -205,7 +207,14 @@ export default async function BlogDetailPage({ params }: { params: RouteParams }
                 )}
                 {post.author && <span itemProp="author">{t('blog.detail.byAuthor', { name: post.author.name })}</span>}
               </p>
-              <BlogShareButtons title={post.title} url={articleUrl} labels={shareLabels} />
+              <BlogShareButtons
+                title={post.title}
+                url={articleUrl}
+                excerpt={post.excerpt}
+                summary={post.seoDescription}
+                locale={locale === 'en' ? 'en' : 'id'}
+                labels={shareLabels}
+              />
             </div>
 
             {post.featuredImage?.url && (

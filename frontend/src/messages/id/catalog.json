@@ -210,6 +210,8 @@
         "shareInstagram": "Instagram",
         "shareInstagramCopied": "Tautan disalin. Tempel di Instagram.",
         "shareInstagramFailed": "Tautan belum tersalin. Salin alamat artikel secara manual.",
+        "shareFacebookCopied": "Caption disalin. Tempel di kotak status Facebook.",
+        "shareFacebookFailed": "Caption belum tersalin. Salin teks di bawah secara manual.",
         "heroFallback": "DN Tech · Wawasan",
         "tocAria": "Daftar isi artikel",
         "tocTitle": "Dalam artikel",

@@ -532,7 +532,7 @@ export async function listBlogPosts(query: Record<string, unknown>) {
       // Summary only. The admin blog page used to request each post's
       // translations separately, and 100+ posts exhausted the 100 req/min limit.
       translations: {
-        select: { locale: true, slug: true, isMachine: true },
+        select: { locale: true, slug: true, title: true, excerpt: true, seoDescription: true, isMachine: true },
         orderBy: { locale: 'asc' },
       },
     },

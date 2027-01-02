@@ -76,6 +76,8 @@ export default async function BlogPage({
     instagram: t('blog.detail.shareInstagram'),
     instagramCopied: t('blog.detail.shareInstagramCopied'),
     instagramFailed: t('blog.detail.shareInstagramFailed'),
+    facebookCopied: t('blog.detail.shareFacebookCopied'),
+    facebookFailed: t('blog.detail.shareFacebookFailed'),
   };
 
   return (
@@ -153,6 +155,9 @@ export default async function BlogPage({
                     <BlogShareButtons
                       title={post.title}
                       url={`${base}/${post.slug}`}
+                      excerpt={post.excerpt}
+                      summary={post.seoDescription}
+                      locale={locale === 'en' ? 'en' : 'id'}
                       labels={shareLabels}
                     />
                   </li>
