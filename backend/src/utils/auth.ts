@@ -20,6 +20,10 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '15m';
 const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || `${JWT_SECRET}-refresh`;
 const JWT_REFRESH_EXPIRES_IN = process.env.JWT_REFRESH_EXPIRES_IN || '7d';
+/** Long-lived admin session when "Ingat saya" is checked. Matches the refresh window. */
+export const REMEMBER_EXPIRES_IN = JWT_REFRESH_EXPIRES_IN;
+const SESSION_COOKIE_MAX_AGE_MS = parseDurationMs(JWT_EXPIRES_IN, 15 * 60 * 1000);
+const REMEMBER_COOKIE_MAX_AGE_MS = parseDurationMs(REMEMBER_EXPIRES_IN, 7 * 24 * 60 * 60 * 1000);
 
 export interface JwtPayload {
   sub: string;
@@ -40,8 +44,12 @@ export async function comparePassword(password: string, hash: string): Promise<b
   return bcrypt.compare(password, hash);
 }
 
-export function generateToken(payload: JwtPayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN } as jwt.SignOptions);
+export function generateToken(payload: JwtPayload, expiresIn: string = JWT_EXPIRES_IN): string {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn } as jwt.SignOptions);
+}
+
+export function sessionExpiresIn(rememberMe: boolean): string {
+  return rememberMe ? REMEMBER_EXPIRES_IN : JWT_EXPIRES_IN;
 }
 
 export function verifyToken(token: string): JwtPayload {
@@ -62,6 +70,7 @@ export function verifyRefreshToken(token: string): RefreshTokenPayload {
 }
 
 export const AUTH_COOKIE_NAME = 'token';
+export const REMEMBER_COOKIE_NAME = 'remember';
 
 /** Parses simple "15m" / "7d" / "1h" durations (as used by JWT_EXPIRES_IN) into milliseconds. */
 function parseDurationMs(duration: string, fallbackMs: number): number {
@@ -72,13 +81,23 @@ function parseDurationMs(duration: string, fallbackMs: number): number {
   return value * unitMs;
 }
 
-export function getAuthCookieOptions() {
+export function getAuthCookieOptions(rememberMe = false) {
   return {
     httpOnly: true,
     secure: isProduction,
     sameSite: 'lax' as const,
     path: '/',
-    maxAge: parseDurationMs(JWT_EXPIRES_IN, 15 * 60 * 1000),
+    maxAge: rememberMe ? REMEMBER_COOKIE_MAX_AGE_MS : SESSION_COOKIE_MAX_AGE_MS,
+  };
+}
+
+export function getRememberCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: 'lax' as const,
+    path: '/',
+    maxAge: REMEMBER_COOKIE_MAX_AGE_MS,
   };
 }
 

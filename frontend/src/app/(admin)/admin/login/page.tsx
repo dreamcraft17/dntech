@@ -11,6 +11,7 @@ export default function AdminLoginPage() {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -19,7 +20,7 @@ export default function AdminLoginPage() {
     setError('');
     setLoading(true);
     try {
-      await login(email, password);
+      await login(email, password, rememberMe);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Gagal masuk');
     } finally {
@@ -69,7 +70,12 @@ export default function AdminLoginPage() {
           <fieldset>
             <legend className="sr-only">Preferensi masuk</legend>
             <label className="flex items-center gap-2 text-sm text-gray-600">
-              <input type="checkbox" className="rounded" /> Ingat saya
+              <input
+                type="checkbox"
+                className="rounded"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+              /> Ingat saya
             </label>
           </fieldset>
           <Button type="submit" loading={loading} className="w-full">

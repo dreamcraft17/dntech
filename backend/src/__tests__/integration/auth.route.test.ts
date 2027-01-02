@@ -27,12 +27,21 @@ jest.mock('../../utils/auth', () => ({
   validatePassword: jest.fn().mockReturnValue(true),
   hashPassword: jest.fn().mockResolvedValue('hash'),
   AUTH_COOKIE_NAME: 'token',
-  getAuthCookieOptions: jest.fn().mockReturnValue({
+  REMEMBER_COOKIE_NAME: 'remember',
+  sessionExpiresIn: jest.fn((rememberMe: boolean) => (rememberMe ? '7d' : '15m')),
+  getAuthCookieOptions: jest.fn((rememberMe = false) => ({
     httpOnly: true,
     secure: false,
     sameSite: 'lax',
     path: '/',
-    maxAge: 900000,
+    maxAge: rememberMe ? 604800000 : 900000,
+  })),
+  getRememberCookieOptions: jest.fn().mockReturnValue({
+    httpOnly: true,
+    secure: false,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 604800000,
   }),
 }));
 
@@ -60,6 +69,8 @@ const authUtils = require('../../utils/auth') as {
   validatePassword: jest.Mock;
   generateToken: jest.Mock;
   generateRefreshToken: jest.Mock;
+  getAuthCookieOptions: jest.Mock;
+  sessionExpiresIn: jest.Mock;
 };
 
 function buildApp() {
@@ -95,6 +106,40 @@ describe('auth route integration', () => {
     });
     expect(res.status).toBe(200);
     expect(res.body.data.access_token).toBe('access-token');
+    expect(authUtils.getAuthCookieOptions).toHaveBeenCalledWith(false);
+    expect(authUtils.generateToken).toHaveBeenCalledWith(
+      expect.objectContaining({ sub: 'u1' }),
+      '15m',
+    );
+  });
+
+  it('keeps the auth cookie for the remember-me window', async () => {
+    prisma.user.findUnique.mockResolvedValueOnce({
+      id: 'u1',
+      email: 'admin@dntech.id',
+      name: 'Admin',
+      role: UserRole.SuperAdmin,
+      passwordHash: 'hash',
+      isActive: true,
+    });
+    authUtils.comparePassword.mockResolvedValueOnce(true);
+    prisma.user.update.mockResolvedValueOnce({});
+    const res = await request(buildApp()).post('/api/v1/auth/login').send({
+      email: 'admin@dntech.id',
+      password: 'Valid#123',
+      rememberMe: true,
+    });
+    expect(res.status).toBe(200);
+    expect(authUtils.getAuthCookieOptions).toHaveBeenCalledWith(true);
+    expect(authUtils.generateToken).toHaveBeenCalledWith(
+      expect.objectContaining({ sub: 'u1' }),
+      '7d',
+    );
+    const cookies = res.headers['set-cookie'];
+    expect(cookies).toEqual(expect.arrayContaining([
+      expect.stringContaining('token=access-token'),
+      expect.stringContaining('remember=1'),
+    ]));
   });
 
   it('rejects invalid credentials', async () => {
