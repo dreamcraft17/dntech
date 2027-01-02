@@ -222,6 +222,13 @@ export function buildMetadata({
   const allKeywords = [...new Set([...keywords, ...DEFAULT_KEYWORDS])];
   const metaTitle = title.length > 60 ? `${title.slice(0, 57)}...` : title;
   const metaDesc = description.length > 160 ? `${description.slice(0, 157)}...` : description;
+  // Facebook shows og:description under the title. Articles can carry a longer
+  // preview than the 160-character search snippet.
+  const ogDesc = type === 'article' && description.length > 300
+    ? `${description.slice(0, 297)}...`
+    : type === 'article'
+      ? description
+      : metaDesc;
 
   return {
     title: metaTitle,
@@ -231,7 +238,7 @@ export function buildMetadata({
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       title: `${metaTitle} | ${SITE_NAME}`,
-      description: metaDesc,
+      description: ogDesc,
       url,
       siteName: SITE_NAME,
       locale: OG_LOCALES[locale as keyof typeof OG_LOCALES] ?? OG_LOCALES.id,
@@ -242,7 +249,7 @@ export function buildMetadata({
     twitter: {
       card: 'summary_large_image',
       title: `${metaTitle} | ${SITE_NAME}`,
-      description: metaDesc,
+      description: ogDesc,
       images: [ogImage],
     },
     ...(author && type === 'article' ? { authors: [{ name: author }] } : {}),

@@ -820,6 +820,15 @@
   color: var(--muted);
 }
 
+.public-shell--v4 .dn-share__caption {
+  margin: 0.35rem 0 0;
+  max-width: 36rem;
+  white-space: pre-wrap;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .public-shell--v4 .dn-posts .dn-share {
   margin: 0 0 1rem;
   padding-left: 7rem;

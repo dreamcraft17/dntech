@@ -210,6 +210,8 @@
         "shareInstagram": "Instagram",
         "shareInstagramCopied": "Link copied. Paste it on Instagram.",
         "shareInstagramFailed": "The link was not copied. Copy the article address yourself.",
+        "shareFacebookCopied": "Caption copied. Paste it into the Facebook status box.",
+        "shareFacebookFailed": "The caption was not copied. Copy the text below yourself.",
         "heroFallback": "DN Tech · Insights",
         "tocAria": "Article contents",
         "tocTitle": "In this article",

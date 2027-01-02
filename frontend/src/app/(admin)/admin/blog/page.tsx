@@ -275,6 +275,9 @@ function BlogTranslationsPanel() {
                         <BlogShareButtons
                           title={translation.title || post.title}
                           url={`${SITE_URL}${localePath(`/blog/${translation.slug}`, 'en')}`}
+                          excerpt={translation.excerpt}
+                          summary={translation.seoDescription}
+                          locale="en"
                           labels={ADMIN_SHARE_LABELS}
                           tone="admin"
                         />
@@ -364,6 +367,9 @@ export default function AdminBlogPage() {
               <BlogShareButtons
                 title={String(item.title)}
                 url={`${SITE_URL}${localePath(`/blog/${slug}`, 'id')}`}
+                excerpt={typeof item.excerpt === 'string' ? item.excerpt : undefined}
+                summary={typeof item.seoDescription === 'string' ? item.seoDescription : undefined}
+                locale="id"
                 labels={ADMIN_SHARE_LABELS}
                 tone="admin"
               />
